@@ -1,12 +1,12 @@
 // The public pages: the moving example at the top, and the finished checks.
 import { h, statusBar } from "./dom.js";
-import { applyDecisions, CASES, decide } from "./rules.js";
+import { applyDecisions, CASES, decide, whyOf } from "./rules.js";
 
 // Real sentences from the sample documents in examples/, and what a check says about them.
 const EXAMPLES = [
   {
     tab: "Tender", link: "app.html#check-tender",
-    asks: { file: "Invitation to Tender", by: "Northmere City Council", place: "page 2, clause 3.2", before: "The Bidder must hold a valid ISO/IEC 27001 certificate that covers managed IT services.", mark: "The Bidder must hold a valid Cyber Essentials Plus certificate on the bid deadline", after: "The Bidder must have had an average turnover of at least £3 million a year." },
+    asks: { file: "Invitation to Tender", by: "Northmere City Council", place: "page 2, clause 3.2", before: "The Bidder must hold a valid ISO/IEC 27001 certificate that covers managed IT services.", mark: "The Bidder must hold a valid Cyber Essentials Plus certificate on the bid deadline", after: "The Bidder must have had an average turnover of at least £3 million a year over its last three financial years." },
     says: { file: "certificate_register.pdf", by: "Your company", place: "page 1", rows: [["Certificate", "Valid until"], ["ISO/IEC 27001:2022", "14 October 2028"], ["Cyber Essentials Plus", "31 January 2027"], ["ISO 14001:2015", "22 May 2028"]], hit: 2 },
     verdict: "conflict", text: "Ends 26 days before the deadline",
   },
@@ -24,9 +24,9 @@ const EXAMPLES = [
   },
   {
     tab: "Supplier code", link: "app.html#check-audit",
-    asks: { file: "Supplier Code of Conduct 2027", by: "Marlowe & Finch plc", place: "page 1, clause 4.2", before: "Waste water from dyeing must be tested at least every three months.", mark: "At least half of the electricity must come from renewable sources by the end of 2027.", after: "The Supplier must report its greenhouse gas emissions every year." },
-    says: { file: "environment_report.pdf", by: "Your factory", place: "page 1", before: "In 2026 we used 2.1 million kWh of electricity.", mark: "38% came from the solar panels on our roof and from a green electricity contract." },
-    verdict: "conflict", text: "Half is asked, 38% found",
+    asks: { file: "Supplier Code of Conduct 2027", by: "Marlowe & Finch plc", place: "page 1, clause 2.3", before: "Workers must be free to leave, and the Supplier must not keep their passports or identity papers.", mark: "The Supplier must have passed an independent social audit in the last 12 months.", after: "The factory must have a valid fire safety certificate." },
+    says: { file: "safety_and_audit_log.md", by: "Your factory", place: "Safety and audit log", rows: [["Date", "Event"], ["12 February 2026", "Social audit by Verity Audits"], ["20 May 2026", "Fire drill"], ["18 November 2026", "Fire drill"]], hit: 1 },
+    verdict: "conflict", text: "14 months old at the deadline",
   },
 ];
 
@@ -67,9 +67,9 @@ if (demo) {
 // --- Finished checks -------------------------------------------------------
 
 const JOBS = [
-  { id: "tender", job: "tender", file: "council_it", who: "Bid managers, sales teams and small firms that sell to public bodies", pain: "A council asks for 38 things on four pages. Four of them can throw the bid out before anybody reads the price.", company: "An IT service company" },
+  { id: "tender", job: "tender", file: "council_it", who: "Bid managers, sales teams and small firms that sell to public bodies", pain: "A council asks for 38 things on four pages. One missing certificate can throw the bid out before anybody reads the price.", company: "An IT service company" },
   { id: "security", job: "security", file: "bank_security", who: "Software companies that sell to banks, hospitals and other careful customers", pain: "The deal is agreed, then the security team sends its list. Every week without an answer is a week without the contract.", company: "A payroll software company" },
-  { id: "grant", job: "grant", file: "energy_grant", who: "Charities, schools, community groups and research teams", pain: "Funders reject applications on formal points. Volunteers find that out after three weekends of writing.", company: "A village hall" },
+  { id: "grant", job: "grant", file: "energy_grant", who: "Charities, schools, community groups and research teams", pain: "One formal point can sink an application, and the volunteers who wrote it hear about it weeks later.", company: "A village hall" },
   { id: "audit", job: "audit", file: "supplier_code", who: "Factories, farms and service firms with big customers", pain: "Each customer has its own code of conduct. The proof is spread over a handbook, a safety log and a report from last year.", company: "A textile factory" },
   { id: "catering", job: "tender", file: "university_catering", who: "A second tender, from another trade", pain: "A caterer bids for a university campus. One old hygiene rating and one insurance date decide everything.", company: "A catering company" },
 ];
@@ -96,7 +96,7 @@ if (cases || jobs) {
         h("div", {}, h("h2", {}, i === 4 ? "Tender, second example" : words.name), h("p", { class: "who" }, item.who), h("p", {}, item.pain),
           h("dl", {}, h("div", {}, h("dt", {}, "You add"), h("dd", {}, words.listHint)), h("div", {}, h("dt", {}, "And your proof"), h("dd", {}, words.proof)))),
         h("a", { class: "example", href: `app.html#check-${item.id}` }, h("small", {}, `${item.company} answers ${review.facts.buyer}`), h("b", { class: `level-${signal.level}` }, signal.title), statusBar(rows),
-          h("ul", {}, rows.filter((row) => row.warning || ["conflict", "missing"].includes(row.verdict)).slice(0, 3).map((row) => h("li", { class: `v-${row.verdict}` }, h("i", { "aria-hidden": "true" }), h("span", {}, h("strong", {}, row.title), " ", row.warning || row.reason)))),
+          h("ul", {}, rows.filter((row) => row.warning || ["conflict", "missing"].includes(row.verdict)).slice(0, 3).map((row) => h("li", { class: `v-${row.verdict}` }, h("i", { "aria-hidden": "true" }), h("span", {}, h("strong", {}, row.title), " ", whyOf(row))))),
           h("em", {}, "Open this check"))));
     }
   });

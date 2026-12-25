@@ -9,7 +9,7 @@ import re
 from datetime import date
 
 from mustmeet.documents import Block
-from mustmeet.evidence import Finding, end_date, with_end_dates
+from mustmeet.evidence import Finding, end_date, too_old, with_end_dates
 from mustmeet.numbers import compare
 from mustmeet.requirements import FACTS, Requirement, short_title
 from mustmeet.search import WordIndex
@@ -90,6 +90,9 @@ def quick_judge(item: Requirement, index: WordIndex, deadline: date | None) -> F
             finding.verdict = "conflict"
             finding.warning = f"Asked: {asked}. Found: {found}."
             finding.reason = "Check that this is the right sentence."
+    if old := too_old(item.full_text, [best], deadline):
+        finding.verdict, finding.warning = "conflict", old
+        finding.reason = "Check that this is the right sentence."
     if ends and deadline and min(ends) < deadline:
         finding.verdict = "conflict"
         finding.warning = f"Expires on {min(ends).day} {min(ends):%B %Y}, before the deadline."

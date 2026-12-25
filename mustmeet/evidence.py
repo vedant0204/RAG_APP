@@ -193,22 +193,41 @@ _RECENT = re.compile(
 )
 
 
-def check_age(finding: Finding, requirement: str, deadline: date | None) -> None:
-    """ "In the last 12 months" is counted back from the deadline by code."""
-    limit = _RECENT.search(requirement)
-    if finding.verdict != "met" or not limit or not deadline:
-        return
-    number = limit["n"].lower()
-    count = int(number) if number.isdigit() else NUMBER_WORDS.get(number)
-    dates = [day for quote in finding.quotes for day in find_dates(quote.text) if day <= deadline]
+_YEARLY = re.compile(r"\b(once a year|(every|each) (year|12 months|twelve months)|yearly|annual(ly)?)\b", re.I)
+_LAST_TIME = re.compile(rf"\blast\b[^.;|]{{0,40}}?\b({'|'.join(_MONTHS.split())}) (\d{{4}})\b", re.I)
+
+
+def too_old(requirement: str, quotes: list[Sentence], deadline: date | None) -> str:
+    """What is wrong if something had to happen "in the last 12 months" or "once a year".
+
+    Counted back from the deadline. For a yearly duty the document has to say
+    itself that this was the last time, as in "last tested in March 2024".
+    """
+    if not deadline:
+        return ""
+    if limit := _RECENT.search(requirement):
+        number, unit = limit["n"].lower(), limit["unit"].lower()
+        count = int(number) if number.isdigit() else NUMBER_WORDS.get(number)
+        dates = [day for quote in quotes for day in find_dates(quote.text) if day <= deadline]
+    elif _YEARLY.search(requirement):
+        number, unit, count = "a", "year", 1
+        last_times = [match for quote in quotes for match in _LAST_TIME.finditer(quote.text)]
+        dates = [date(int(year), _MONTH[month[:3].lower()], 28) for month, year in (m.groups() for m in last_times)]
+    else:
+        return ""
     if not count or not dates:
-        return
-    months = deadline.year * 12 + deadline.month - 1 - count * (12 if limit["unit"].lower() == "year" else 1)
-    oldest = date(months // 12, months % 12 + 1, min(deadline.day, 28))
-    if max(dates) < oldest:
-        latest = max(dates)
-        finding.verdict = "conflict"
-        finding.warning = f"{latest.day} {latest:%B %Y} is more than {number} {limit['unit'].lower()}s before the deadline."
+        return ""
+    months = deadline.year * 12 + deadline.month - 1 - count * (12 if unit == "year" else 1)
+    latest = max(dates)
+    if latest >= date(months // 12, months % 12 + 1, min(deadline.day, 28)):
+        return ""
+    day = f"{latest:%B %Y}" if number == "a" else f"{latest.day} {latest:%B %Y}"
+    return f"{day} is more than {number} {unit}{'' if count == 1 else 's'} before the deadline."
+
+
+def check_age(finding: Finding, requirement: str, deadline: date | None) -> None:
+    if finding.verdict == "met" and (problem := too_old(requirement, finding.quotes, deadline)):
+        finding.verdict, finding.warning = "conflict", problem
 
 
 _REFERS_BACK = re.compile(r"(this|it|these|the (cover|policy|certificate|licence|accreditation))\b", re.I)

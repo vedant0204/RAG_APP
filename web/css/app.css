@@ -179,7 +179,8 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; accent-
 .taskbuttons { display: grid; gap: 8px; justify-items: start; padding-top: 20px; }
 .answerhead { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-top: 18px; } .answerhead .lead { margin: 0; }
 .answers { margin-top: 18px; } .answers li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 14px 30px; padding: 18px 0; border-top: 1px solid var(--line); }
-.answers li > div { display: flex; flex-wrap: wrap; gap: 4px 14px; align-content: start; align-items: center; } .answers a { font-size: 14.5px; color: var(--quiet); } .answers p { flex-basis: 100%; font: 17px/1.5 var(--serif); color: var(--ink); }
+.answers li > div:first-child { display: flex; flex-wrap: wrap; gap: 4px 14px; align-content: start; align-items: center; } .answers a { font-size: 14.5px; color: var(--quiet); } .answers div:first-child > p { flex-basis: 100%; font: 17px/1.5 var(--serif); color: var(--ink); }
+.answers .from { font-size: 14.5px; color: var(--quiet); margin-top: 6px; } .answers .from b { font-weight: 600; }
 .answers textarea { font-size: 16px; line-height: 1.5; field-sizing: content; min-height: 92px; }
 .sentence { display: grid; grid-template-columns: minmax(0, 80ch) auto; justify-content: space-between; gap: 20px; padding: 9px 0; border-bottom: 1px solid var(--line); } .sentence p { overflow-wrap: anywhere; } .rest section > h2 { font-size: 16px; color: var(--quiet); margin-bottom: 4px; }
 
@@ -189,7 +190,7 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; accent-
 @media (max-width: 1080px) {
   .jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .two, .split { grid-template-columns: minmax(0, 1fr); }
-  .rows { max-height: 46vh; } .detail { position: static; max-height: none; }
+  .rows { max-height: 46vh; } .detail { position: static; max-height: none; scroll-margin-top: 48px; }
   .tasks li { grid-template-columns: minmax(0, 1fr) 158px; } .task { grid-column: 1 / -1; } .taskbuttons { grid-column: 1 / -1; grid-auto-flow: column; padding-top: 0; justify-content: start; gap: 18px; }
   .filters { flex-direction: column; align-items: stretch; } .filters input { flex: none !important; width: 100% !important; }
 }

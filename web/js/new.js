@@ -2,9 +2,9 @@
 import { h, plural, statusBar } from "./dom.js";
 import { startCheck, warmUp } from "./engine.js";
 import { applyDecisions, CASES } from "./rules.js";
-import { keepFiles } from "./app.js";
+import { keepFiles, saveCheck, saveCheckFiles } from "./app.js";
 
-const TYPES = ".pdf,.docx,.txt,.md";
+const TYPES = ".pdf,.docx,.xlsx,.txt,.md";
 const MODEL = "gemma4:e4b";
 const form = { job: "tender", list: null, papers: [], library: new Set(), engine: "quick", keep: false, error: "", url: "http://localhost:11434", model: MODEL, key: "", from: null };
 let running = null;
@@ -14,7 +14,7 @@ const accepted = (file) => TYPES.split(",").some((type) => file.name.toLowerCase
 
 /** Start again with the files of an earlier check. */
 export async function prepareAgain(app, check) {
-  const files = check.files || (await sampleFiles(check.file));
+  const files = check.sample ? await sampleFiles(check.file) : check.files;
   Object.assign(form, { job: check.job, list: files[0], papers: files.slice(1), library: new Set(), error: "", from: check });
   app.go("new-again");
 }
@@ -37,11 +37,11 @@ export function newPage(app, route) {
       ondragover: (e) => { e.preventDefault(); e.currentTarget.classList.add("over"); },
       ondragleave: (e) => e.currentTarget.classList.remove("over"),
       ondrop: (e) => { e.preventDefault(); take([...e.dataTransfer.files], onfiles); },
-    }, h("b", {}, title), h("span", {}, hint), h("em", {}, multiple ? "Choose files" : "Choose a file", h("small", {}, "or drop them here. PDF, Word, text or Markdown")),
+    }, h("b", {}, title), h("span", {}, hint), h("em", {}, multiple ? "Choose files" : "Choose a file", h("small", {}, "or drop them here. PDF, Word, Excel or text")),
       h("input", { type: "file", accept: TYPES, multiple, onchange: (e) => take([...e.target.files], onfiles) }));
   const take = async (files, onfiles) => {
     const good = files.filter(accepted);
-    form.error = good.length < files.length ? "Only PDF, Word (.docx), text and Markdown files work. Old .doc files must be saved as .docx first." : "";
+    form.error = good.length < files.length ? "Only PDF, Word (.docx), Excel (.xlsx), text and Markdown files work. Save old .doc and .xls files in the new format first." : "";
     onfiles(await Promise.all(good.map(read)));
     app.draw();
   };
@@ -90,7 +90,7 @@ function engines(app) {
   if (app.server) {
     const { model, local, ready } = app.server;
     return h("div", { class: "engines" }, quick, option("server", "AI check", "Reads the best passages for each requirement, decides whether they prove it, says why, and drafts the answer.",
-      ready ? `${model}${local ? " on this computer. Your files stay here. Expect about 15 seconds for each requirement without a graphics card." : " at Google. Do not use it for confidential files."}` : `Not ready. Start Ollama and run: ollama pull ${model}`, null, !ready));
+      ready ? `${model}${local ? " on this computer. Your files stay here. Expect 10 to 35 seconds for each requirement without a graphics card." : " at Google. Do not use it for confidential files."}` : `Not ready. Start Ollama and run: ollama pull ${model}`, null, !ready));
   }
   const off = app.preview ? "Not possible inside this preview. Use the website or run the app on your computer." : null;
   return h("div", { class: "engines" }, quick,
@@ -124,7 +124,8 @@ async function begin(app) {
       before: from ? Object.fromEntries(applyDecisions(from.review, from.decisions).map((row) => [row.id, row.verdict])) : null,
     };
     app.checks = [check, ...app.checks.filter((other) => other.id !== check.id)];
-    app.saveCheck(check);
+    saveCheck(check);
+    saveCheckFiles(check);
     Object.assign(form, { list: null, papers: [], library: new Set(), from: null, keep: false });
     running = null;
     if (location.hash.startsWith("#new")) app.go(`check-${check.id}`);

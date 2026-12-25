@@ -26,10 +26,19 @@ jobs:
       # Includes the test that uses the two real search models.
       - run: pytest -v
 
-  screen:
-    name: Rules and Excel export
+  website:
+    name: Website in a real browser
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: node --test tests/review.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements.txt
+      - run: node --test tests/rules.test.mjs
+      - run: python -m mustmeet.website dist
+      - run: npm install --no-save --ignore-scripts playwright-core@1.63.0
+      - run: node tests/browser.mjs dist

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { actionList, answerDocument, applyDecisions, buyerQuestion, CASES, colleagueMessage, decide, excelSheets, expiryList, restOf, suggestedDue } from "../web/js/rules.js";
+import { actionList, answerDocument, applyDecisions, buyerQuestion, CASES, colleagueMessage, decide, excelSheets, expiryList, restOf, suggestedDue, whyOf } from "../web/js/rules.js";
 
 const row = (id, verdict, extra = {}) => ({
   id, verdict, kind: "qualify", mandatory: true, title: id, text: id, context: "", page: 1, section: "", chapter: "", ref: "", reason: "", warning: "", quotes: [], ...extra,
@@ -127,4 +127,9 @@ test("every sample is a finished check with the words of its job", () => {
     assert.equal(excelSheets(sample, {}).length, 3);
   }
   for (const { sample } of Object.values(CASES)) if (sample) assert.ok(samples.includes(`${sample}.json`), sample);
+});
+
+test("a rule that overruled the AI is the only reason that is shown", () => {
+  assert.equal(whyOf({ warning: "Expires too early.", reason: "It is valid." }), "Expires too early.");
+  assert.equal(whyOf({ warning: "", reason: "It is valid." }), "It is valid.");
 });

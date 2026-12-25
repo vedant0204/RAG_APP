@@ -1,0 +1,544 @@
+{
+ "tender": "tender.pdf",
+ "evidence": [
+  {
+   "name": "access_control_policy.docx",
+   "sentences": 6
+  },
+  {
+   "name": "operations_handbook.md",
+   "sentences": 5
+  },
+  {
+   "name": "security_overview.pdf",
+   "sentences": 13
+  }
+ ],
+ "model": "gemma4:e4b",
+ "created": "2026-12-25T07:16:38+00:00",
+ "facts": {
+  "title": "Supplier Security Requirements",
+  "buyer": "Harrow Vale Bank",
+  "reference": "HVB-TPR-0488",
+  "deadline": "19 March 2027",
+  "start": "3 May 2027",
+  "value": "£410,000 a year"
+ },
+ "requirements": [
+  {
+   "id": "R1",
+   "text": "The Supplier must send its answers by 19 March 2027.",
+   "context": "",
+   "page": 1,
+   "section": "2 What to send",
+   "chapter": "2 What to send",
+   "ref": "2.1",
+   "mandatory": true,
+   "kind": "submit",
+   "title": "Bid Submission Deadline: 19 March 2027",
+   "verdict": "todo",
+   "reason": "",
+   "warning": "",
+   "quotes": [],
+   "answer": ""
+  },
+  {
+   "id": "R2",
+   "text": "The Supplier must attach the summary of its latest penetration test and a list of all subcontractors that can see Bank data.",
+   "context": "",
+   "page": 1,
+   "section": "2 What to send",
+   "chapter": "2 What to send",
+   "ref": "2.1",
+   "mandatory": true,
+   "kind": "submit",
+   "title": "Bid Submission: Penetration Test & Subcontractors",
+   "verdict": "todo",
+   "reason": "",
+   "warning": "",
+   "quotes": [],
+   "answer": ""
+  },
+  {
+   "id": "R3",
+   "text": "The Supplier must hold a valid ISO/IEC 27001 certificate or a SOC 2 Type II report that is not older than 12 months.",
+   "context": "",
+   "page": 1,
+   "section": "3 Conditions before contract",
+   "chapter": "3 Conditions before contract",
+   "ref": "3.1",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "ISO/IEC 27001 or SOC 2 Type II Certificate",
+   "verdict": "met",
+   "reason": "The document shows a valid ISO/IEC 27001 certificate with an expiry date in the future.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "ISO/IEC 27001:2022 Development and hosting of payroll software 9 April 2028",
+     "file": "security_overview.pdf",
+     "page": 1,
+     "section": "Certificates and insurance",
+     "header": "Item Detail Valid until"
+    }
+   ],
+   "answer": "We hold a valid ISO/IEC 27001:2022 certificate valid until 9 April 2028."
+  },
+  {
+   "id": "R4",
+   "text": "The Supplier must have cyber insurance of at least £5 million.",
+   "context": "",
+   "page": 1,
+   "section": "3 Conditions before contract",
+   "chapter": "3 Conditions before contract",
+   "ref": "3.2",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "Cyber Insurance of at Least £5 Million",
+   "verdict": "conflict",
+   "reason": "The provided cyber insurance coverage is £3 million, which is less than the required £5 million.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "Cyber insurance £3 million for each claim 31 October 2027",
+     "file": "security_overview.pdf",
+     "page": 1,
+     "section": "Certificates and insurance",
+     "header": "Item Detail Valid until"
+    }
+   ],
+   "answer": ""
+  },
+  {
+   "id": "R5",
+   "text": "The Supplier must have a named Data Protection Officer.",
+   "context": "",
+   "page": 1,
+   "section": "3 Conditions before contract",
+   "chapter": "3 Conditions before contract",
+   "ref": "3.3",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "Must Have Named Data Protection Officer",
+   "verdict": "met",
+   "reason": "Sentence 1 explicitly names Dana Whitlock as the Data Protection Officer.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "Dana Whitlock is our Data Protection Officer.",
+     "file": "security_overview.pdf",
+     "page": 1,
+     "section": "People",
+     "header": ""
+    }
+   ],
+   "answer": "We have Dana Whitlock as our Data Protection Officer."
+  },
+  {
+   "id": "R6",
+   "text": "The Supplier must not have had a reportable data breach in the last 24 months.",
+   "context": "",
+   "page": 1,
+   "section": "3 Conditions before contract",
+   "chapter": "3 Conditions before contract",
+   "ref": "3.4",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "No Reportable Data Breach in Last 24 Months",
+   "verdict": "met",
+   "reason": "The company states it has had no reportable data breaches since 2016, which covers the last 24 months.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "We have not had a reportable data breach since the company started in 2016.",
+     "file": "security_overview.pdf",
+     "page": 1,
+     "section": "Incidents",
+     "header": ""
+    }
+   ],
+   "answer": "We have not had a reportable data breach since the company started in 2016."
+  },
+  {
+   "id": "R7",
+   "text": "Multi-factor authentication must be used for all employees, not only for administrators.",
+   "context": "",
+   "page": 2,
+   "section": "4.1 Access",
+   "chapter": "4 Security during the contract",
+   "ref": "4.1.1",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Multi-Factor Authentication for All Employees",
+   "verdict": "met",
+   "reason": "The document states that all employees and contractors sign in with multi-factor authentication.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "All employees and contractors sign in with multi-factor authentication.",
+     "file": "access_control_policy.docx",
+     "page": null,
+     "section": "Signing in",
+     "header": ""
+    }
+   ],
+   "answer": "We have all employees and contractors sign in with multi-factor authentication."
+  },
+  {
+   "id": "R8",
+   "text": "Access rights must be reviewed at least every three months.",
+   "context": "",
+   "page": 2,
+   "section": "4.1 Access",
+   "chapter": "4 Security during the contract",
+   "ref": "4.1.2",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Access Rights Reviewed Every Three Months",
+   "verdict": "conflict",
+   "reason": "The documents state reviews happen every six months, which is less frequent than the required three months.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "Managers review the access rights of their team every six months.",
+     "file": "access_control_policy.docx",
+     "page": null,
+     "section": "Reviews",
+     "header": ""
+    }
+   ],
+   "answer": ""
+  },
+  {
+   "id": "R9",
+   "text": "The Supplier must remove the access of a leaver within 24 hours.",
+   "context": "",
+   "page": 2,
+   "section": "4.1 Access",
+   "chapter": "4 Security during the contract",
+   "ref": "4.1.3",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Supplier must remove leaver access within 24 hours",
+   "verdict": "conflict",
+   "reason": "The policy states access is removed on the last working day, not within 24 hours.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "The access of an employee who leaves is removed on the last working day, no later than 18:00.",
+     "file": "access_control_policy.docx",
+     "page": null,
+     "section": "Joining and leaving",
+     "header": ""
+    }
+   ],
+   "answer": ""
+  },
+  {
+   "id": "R10",
+   "text": "Bank data must be stored in the United Kingdom or the European Union.",
+   "context": "",
+   "page": 2,
+   "section": "4.2 Data",
+   "chapter": "4 Security during the contract",
+   "ref": "4.2.1",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Bank data must be stored in UK or EU",
+   "verdict": "met",
+   "reason": "The data centers are located in Germany and Ireland, which are in the EU.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "The service runs in two data centres in Frankfurt, Germany, and Dublin, Ireland.",
+     "file": "security_overview.pdf",
+     "page": 1,
+     "section": "Hosting",
+     "header": ""
+    }
+   ],
+   "answer": "We run the service in two data centres in Frankfurt, Germany, and Dublin, Ireland."
+  },
+  {
+   "id": "R11",
+   "text": "The Supplier must encrypt Bank data at rest with AES-256 or stronger.",
+   "context": "",
+   "page": 2,
+   "section": "4.2 Data",
+   "chapter": "4 Security during the contract",
+   "ref": "4.2.2",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Supplier must encrypt Bank data at rest with AES-256",
+   "verdict": "met",
+   "reason": "The document states that all stored customer data is encrypted with AES-256.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "All stored customer data is encrypted with AES-256.",
+     "file": "security_overview.pdf",
+     "page": 1,
+     "section": "Hosting",
+     "header": ""
+    }
+   ],
+   "answer": "We encrypt all stored customer data with AES-256."
+  },
+  {
+   "id": "R12",
+   "text": "The Supplier must delete all Bank data within 30 days after the contract ends and must send a deletion certificate.",
+   "context": "",
+   "page": 2,
+   "section": "4.2 Data",
+   "chapter": "4 Security during the contract",
+   "ref": "4.2.3",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Supplier must delete Bank data and send certificate",
+   "verdict": "partly",
+   "reason": "The document confirms data deletion within 30 days but does not specify 'Bank data' or mention a deletion certificate.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "We delete all customer data within 30 days after a contract ends.",
+     "file": "operations_handbook.md",
+     "page": null,
+     "section": "End of a contract",
+     "header": ""
+    }
+   ],
+   "answer": "We delete all customer data within 30 days after a contract ends."
+  },
+  {
+   "id": "R13",
+   "text": "The Supplier must not use Bank data to train artificial intelligence models.",
+   "context": "",
+   "page": 2,
+   "section": "4.2 Data",
+   "chapter": "4 Security during the contract",
+   "ref": "4.2.4",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Supplier must not use Bank data for AI training",
+   "verdict": "missing",
+   "reason": "The documents do not mention the use of Bank data for training artificial intelligence models.",
+   "warning": "",
+   "quotes": [],
+   "answer": ""
+  },
+  {
+   "id": "R14",
+   "text": "The Supplier must be able to restore the service within four hours after a failure.",
+   "context": "",
+   "page": 2,
+   "section": "4.3 Resilience and incidents",
+   "chapter": "4 Security during the contract",
+   "ref": "4.3.1",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Supplier must restore service within four hours after failure",
+   "verdict": "conflict",
+   "reason": "The last recovery test showed a restoration time of six hours, which is longer than the required four hours.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "In the last recovery test, on 6 November 2026, the full service was running again after six hours.",
+     "file": "operations_handbook.md",
+     "page": null,
+     "section": "Backup and recovery",
+     "header": ""
+    }
+   ],
+   "answer": ""
+  },
+  {
+   "id": "R15",
+   "text": "The Supplier must inform the Bank about a security incident within 24 hours.",
+   "context": "",
+   "page": 2,
+   "section": "4.3 Resilience and incidents",
+   "chapter": "4 Security during the contract",
+   "ref": "4.3.2",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Supplier must inform Bank of security incident within 24 hours",
+   "verdict": "conflict",
+   "reason": "The document states customer notification within 48 hours, not bank notification within 24 hours.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "If an incident affects a customer, we inform that customer within 48 hours.",
+     "file": "security_overview.pdf",
+     "page": 1,
+     "section": "Incidents",
+     "header": ""
+    }
+   ],
+   "answer": ""
+  },
+  {
+   "id": "R16",
+   "text": "The Supplier must fix critical vulnerabilities within seven days.",
+   "context": "",
+   "page": 2,
+   "section": "4.3 Resilience and incidents",
+   "chapter": "4 Security during the contract",
+   "ref": "4.3.3",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Supplier must fix critical vulnerabilities within seven days",
+   "verdict": "met",
+   "reason": "The company fixes critical vulnerabilities within five days, which is sooner than the required seven days.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "We fix critical vulnerabilities within five days and all others within 30 days.",
+     "file": "operations_handbook.md",
+     "page": null,
+     "section": "Updates and vulnerabilities",
+     "header": ""
+    }
+   ],
+   "answer": "We fix critical vulnerabilities within five days."
+  },
+  {
+   "id": "R17",
+   "text": "The Supplier should run a phishing exercise with its staff at least twice a year.",
+   "context": "",
+   "page": 2,
+   "section": "4.3 Resilience and incidents",
+   "chapter": "4 Security during the contract",
+   "ref": "4.3.4",
+   "mandatory": false,
+   "kind": "deliver",
+   "title": "Supplier must run phishing exercises twice yearly",
+   "verdict": "met",
+   "reason": "The company runs a phishing exercise every quarter, which is more than the required twice a year.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "We run a phishing exercise with all staff every quarter.",
+     "file": "security_overview.pdf",
+     "page": 1,
+     "section": "People",
+     "header": ""
+    }
+   ],
+   "answer": "We run a phishing exercise with all staff every quarter."
+  }
+ ],
+ "rest": [
+  {
+   "id": "S1",
+   "text": "Payroll software for 6,000 employees",
+   "page": 1,
+   "section": "Supplier Security Requirements",
+   "chapter": "Supplier Security Requirements",
+   "ref": "",
+   "after": ""
+  },
+  {
+   "id": "S2",
+   "text": "Issued by Harrow Vale Bank",
+   "page": 1,
+   "section": "Supplier Security Requirements",
+   "chapter": "Supplier Security Requirements",
+   "ref": "",
+   "after": ""
+  },
+  {
+   "id": "S3",
+   "text": "Answers due by 19 March 2027",
+   "page": 1,
+   "section": "Supplier Security Requirements",
+   "chapter": "Supplier Security Requirements",
+   "ref": "",
+   "after": ""
+  },
+  {
+   "id": "S4",
+   "text": "Planned start 3 May 2027",
+   "page": 1,
+   "section": "Supplier Security Requirements",
+   "chapter": "Supplier Security Requirements",
+   "ref": "",
+   "after": ""
+  },
+  {
+   "id": "S5",
+   "text": "Contract value £410,000 a year",
+   "page": 1,
+   "section": "Supplier Security Requirements",
+   "chapter": "Supplier Security Requirements",
+   "ref": "",
+   "after": ""
+  },
+  {
+   "id": "S6",
+   "text": "Harrow Vale Bank checks every supplier that stores data about its customers or employees.",
+   "page": 1,
+   "section": "1 Purpose",
+   "chapter": "1 Purpose",
+   "ref": "1.1",
+   "after": ""
+  },
+  {
+   "id": "S7",
+   "text": "The Bank will review the answers within 15 working days.",
+   "page": 1,
+   "section": "1 Purpose",
+   "chapter": "1 Purpose",
+   "ref": "1.1",
+   "after": ""
+  },
+  {
+   "id": "S8",
+   "text": "The Bank may visit the Supplier's offices once a year.",
+   "page": 1,
+   "section": "1 Purpose",
+   "chapter": "1 Purpose",
+   "ref": "1.2",
+   "after": ""
+  },
+  {
+   "id": "S9",
+   "text": "The Bank does not sign a contract if one of these conditions is not met.",
+   "page": 1,
+   "section": "3 Conditions before contract",
+   "chapter": "3 Conditions before contract",
+   "ref": "",
+   "after": "R2"
+  }
+ ],
+ "expiries": [
+  {
+   "date": "2027-10-31",
+   "text": "Cyber insurance £3 million for each claim 31 October 2027",
+   "file": "security_overview.pdf",
+   "page": 1,
+   "section": "Certificates and insurance",
+   "header": "Item Detail Valid until"
+  },
+  {
+   "date": "2027-10-31",
+   "text": "Professional indemnity £5 million for each claim 31 October 2027",
+   "file": "security_overview.pdf",
+   "page": 1,
+   "section": "Certificates and insurance",
+   "header": "Item Detail Valid until"
+  },
+  {
+   "date": "2028-04-09",
+   "text": "ISO/IEC 27001:2022 Development and hosting of payroll software 9 April 2028",
+   "file": "security_overview.pdf",
+   "page": 1,
+   "section": "Certificates and insurance",
+   "header": "Item Detail Valid until"
+  }
+ ],
+ "dates": {
+  "deadline": "2027-03-19",
+  "start": "2027-05-03"
+ },
+ "finished": true
+}

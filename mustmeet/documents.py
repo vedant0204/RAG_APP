@@ -5,12 +5,13 @@ import re
 import zipfile
 from collections import Counter
 from dataclasses import dataclass
+from datetime import date, timedelta
 from pathlib import PurePosixPath
 from xml.etree import ElementTree
 
 from pypdf import PdfReader
 
-SUPPORTED_TYPES = ["pdf", "docx", "txt", "md"]
+SUPPORTED_TYPES = ["pdf", "docx", "xlsx", "txt", "md"]
 
 
 class DocumentError(Exception):
@@ -27,7 +28,7 @@ class Block:
     section: str = ""  # the heading above it
     chapter: str = ""  # the main heading above that, such as "3 Conditions"
     ref: str = ""  # its own number in the document, such as 3.2.1
-    marker: str = ""  # the bullet character
+    marker: str = ""  # the bullet character, or "#" and "##" for headings
 
 
 @dataclass
@@ -59,7 +60,15 @@ def _decode(content: bytes) -> str:
 
 
 _W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+_X = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+_RELATION = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
 MAX_XML = 50_000_000  # bytes; a small file can unpack to something huge
+
+
+def _xml(archive: zipfile.ZipFile, name: str) -> ElementTree.Element:
+    if archive.getinfo(name).file_size > MAX_XML:
+        raise ValueError("too large")
+    return ElementTree.fromstring(archive.read(name))
 
 
 def _docx_text(content: bytes) -> str:
@@ -69,16 +78,10 @@ def _docx_text(content: bytes) -> str:
     package that does not run in the browser.
     """
     with zipfile.ZipFile(io.BytesIO(content)) as archive:
-
-        def xml(name: str):
-            if archive.getinfo(name).file_size > MAX_XML:
-                raise ValueError("too large")
-            return ElementTree.fromstring(archive.read(name))
-
-        body = xml("word/document.xml").find(f"{_W}body")
+        body = _xml(archive, "word/document.xml").find(f"{_W}body")
         styles = {}
         if "word/styles.xml" in archive.namelist():
-            for style in xml("word/styles.xml").iter(f"{_W}style"):
+            for style in _xml(archive, "word/styles.xml").iter(f"{_W}style"):
                 name = style.find(f"{_W}name")
                 if name is not None:
                     styles[style.get(f"{_W}styleId")] = (name.get(f"{_W}val") or "").lower()
@@ -115,6 +118,71 @@ def _docx_text(content: bytes) -> str:
     return "\n\n".join(lines)
 
 
+def _number_text(value: str, style: str) -> str:
+    """A number the way Excel shows it: a date, a percentage, an amount of money or a plain number."""
+    number = float(value)
+    if re.search(r"[dmy]", re.sub(r'"[^"]*"|\[[^\]]*\]|\\.', "", style), re.I) and 1 <= number < 100_000:
+        day = date(1899, 12, 30) + timedelta(days=int(number))
+        return f"{day.day} {day:%B %Y}"
+    if "%" in style:
+        return f"{round(number * 100, 2):g}%"
+    text = f"{int(number):,}" if number == int(number) and abs(number) >= 10_000 else f"{round(number, 6):.15g}"
+    money = re.search(r"[£$€]", re.sub(r"\[\$([^\]-]*)[^\]]*\]", r"\1", style))
+    return f"{money[0]}{text}" if money else text
+
+
+# The formats that Excel knows by number and does not write into the file
+_FORMATS = {"9": "0%", "10": "0.00%", **dict.fromkeys(map(str, range(14, 18)), "d/m/y"), "22": "d/m/y"}
+
+
+def _xlsx_text(content: bytes) -> str:
+    """The visible sheets of an Excel file, each row as a Markdown table row."""
+    with zipfile.ZipFile(io.BytesIO(content)) as archive:
+        names = archive.namelist()
+        shared, styles = [], []
+        if "xl/sharedStrings.xml" in names:
+            for item in _xml(archive, "xl/sharedStrings.xml").iter(f"{_X}si"):
+                parts = [*item.findall(f"{_X}t"), *item.findall(f"{_X}r/{_X}t")]
+                shared.append("".join(part.text or "" for part in parts))
+        if "xl/styles.xml" in names:
+            sheet = _xml(archive, "xl/styles.xml")
+            formats = _FORMATS | {f.get("numFmtId"): f.get("formatCode", "") for f in sheet.iter(f"{_X}numFmt")}
+            styles = [formats.get(f.get("numFmtId"), "") for f in sheet.iterfind(f"{_X}cellXfs/{_X}xf")]
+        targets = {
+            link.get("Id"): "xl/" + link.get("Target").removeprefix("/xl/")
+            for link in _xml(archive, "xl/_rels/workbook.xml.rels")
+        }
+
+        def text_of(cell) -> str:
+            value = cell.findtext(f"{_X}v") or ""
+            kind = cell.get("t", "n")
+            if kind == "s":
+                value = shared[int(value)]
+            elif kind == "inlineStr":
+                value = "".join(part.text or "" for part in cell.iter(f"{_X}t"))
+            elif kind == "b":
+                value = "Yes" if value == "1" else "No"
+            elif kind == "e":
+                value = ""
+            elif kind == "n" and value:
+                value = _number_text(value, styles[int(cell.get("s", 0))] if styles else "")
+            return " ".join(value.replace("|", "/").split())
+
+        lines = []
+        for sheet in _xml(archive, "xl/workbook.xml").iter(f"{_X}sheet"):
+            if sheet.get("state", "visible") != "visible":
+                continue
+            lines.append(f"# {sheet.get('name')}")
+            for row in _xml(archive, targets[sheet.get(_RELATION)]).iter(f"{_X}row"):
+                cells = [text for cell in row.iter(f"{_X}c") if (text := text_of(cell))]
+                if len(cells) > 1:
+                    lines.append(f"| {' | '.join(cells)} |")
+                elif cells:  # a line of its own is the title of the rows below it, or a note
+                    title = len(cells[0]) < 80 and not re.search(r"[.?!:;]$", cells[0])
+                    lines += ["", f"## {cells[0]}" if title else cells[0], ""]
+    return "\n".join(lines)
+
+
 def read_pages(name: str, content: bytes) -> list[tuple[int | None, str]]:
     """The text of a file as (page number, text). Only PDFs have page numbers."""
     name = safe_file_name(name)
@@ -128,7 +196,8 @@ def read_pages(name: str, content: bytes) -> list[tuple[int | None, str]]:
                 for number, page in enumerate(PdfReader(io.BytesIO(content)).pages, 1)
             ]
         else:
-            pages = [(None, _docx_text(content) if extension == "docx" else _decode(content))]
+            read = {"docx": _docx_text, "xlsx": _xlsx_text}.get(extension, _decode)
+            pages = [(None, read(content))]
     except Exception as error:  # the parsers raise many types for damaged files
         raise DocumentError(
             f"{name}: the file could not be read. It may be damaged or password-protected."
@@ -250,7 +319,8 @@ def read_blocks(name: str, content: bytes) -> list[Block]:
                 section = line.lstrip("# ").strip()
                 if line.startswith(("# ", "## ")) or not chapter:
                     chapter = section
-                blocks.append(Block("heading", section, page, section, chapter))
+                level = line[: len(line) - len(line.lstrip("#"))]
+                blocks.append(Block("heading", section, page, section, chapter, marker=level))
                 current, previous, first = None, "", False
                 continue
 
@@ -316,8 +386,10 @@ def split_sentences(text: str) -> list[str]:
     return [part.strip() for part in _SPLIT.split(text) if part.strip()]
 
 
-def _table_headers(blocks: list[Block]) -> dict[int, str]:
+def _table_headers(blocks: list[Block], sheet: bool = False) -> dict[int, str]:
     """For each table row, the row with the column names.
+
+    In an Excel sheet that is the first row.
 
     A table looks like three or more short lines in a row that do not end like
     a sentence. The column names are the last line before the first number.
@@ -327,6 +399,15 @@ def _table_headers(blocks: list[Block]) -> dict[int, str]:
         return block.kind == "text" and not block.ref and not SENTENCE_END.search(block.text)
 
     headers: dict[int, str] = {}
+    if sheet:
+        first = ""
+        for i, block in enumerate(blocks):
+            if block.kind == "heading":
+                first = "" if block.marker == "#" else first  # a new sheet
+            elif " | " in block.text:
+                headers[i] = first
+                first = first or block.text
+        return headers
     start = 0
     for end in range(len(blocks) + 1):
         if end < len(blocks) and is_row(blocks[end]) and blocks[end].page == blocks[start].page:
@@ -343,7 +424,7 @@ def read_sentences(name: str, content: bytes) -> list[Sentence]:
     """Every sentence of a file with its page and heading, for use as evidence."""
     name = safe_file_name(name)
     blocks = read_blocks(name, content)
-    headers = _table_headers(blocks)
+    headers = _table_headers(blocks, sheet=name.lower().endswith(".xlsx"))
     return [
         Sentence(text, name, block.page, block.section, headers.get(i, ""))
         for i, block in enumerate(blocks)

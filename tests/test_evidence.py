@@ -123,6 +123,9 @@ def test_no_company_documents():
         ("passed an audit in the last 12 months", "Audit on 12 June 2026: passed", "met"),
         ("a test that is not older than two years", "Tested on 3 March 2025", "conflict"),
         ("no breach in the last 24 months", "No breach since we started", "met"),  # no date, no rule
+        ("must test the plan at least once a year", "The plan was last tested in March 2024.", "conflict"),
+        ("must test the plan at least once a year", "The plan was last tested in June 2026.", "met"),
+        ("must test the plan at least once a year", "We test it every year since March 2019.", "met"),
     ],
 )
 def test_age_is_counted_back_from_the_deadline(requirement, text, verdict):

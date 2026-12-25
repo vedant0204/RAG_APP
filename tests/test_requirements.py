@@ -131,3 +131,15 @@ def test_schema_and_prompt_agree():
 )
 def test_titles_without_a_model(text, title):
     assert short_title(text) == title
+
+
+def test_one_title_for_a_whole_batch_is_not_used():
+    batch = candidates("The Supplier must send a price list. The Supplier must send a signed form.")
+    reply = json.dumps({"items": [{"number": n, "kind": "submit", "title": "Tender deadline"} for n in (1, 2)]})
+
+    class Lazy:
+        def generate(self, prompt, schema=None):
+            return reply
+
+    sort_batch(batch, Lazy())
+    assert [item.title for item in batch] == ["Send a price list", "Send a signed form"]

@@ -7,7 +7,8 @@ hand in, and what is not a requirement for the bidder at all.
 """
 
 import re
-from dataclasses import dataclass
+from collections import Counter
+from dataclasses import dataclass, replace
 
 from mustmeet.documents import Block, split_sentences
 from mustmeet.llm import LanguageModel, read_json
@@ -35,6 +36,13 @@ _SOFT = re.compile(
     r"|ideally|encouraged|welcome)\b",
     re.I,
 )
+# Questionnaires ask instead of demanding: "Do you encrypt stored data?"
+_ASKS_YOU = re.compile(
+    r"^(please (describe|provide|confirm|explain|list|state|attach|give|specify)\b.*"
+    r"|(do|does|did|are|is|have|has|can|will|which|what|how|when|where|who)\b.*\b(you|your)\b.*\?)$",
+    re.I,
+)
+_NUMBER_CELL = re.compile(r"[A-Z]{0,5}[-. ]?\d{1,4}([.-]\d{1,3})*[a-z]?\.?", re.I)
 # A line inside a list that only groups its items, such as "Part A: signed documents:"
 _LABEL = re.compile(r"(part|section|lot|annex|envelope|for)\b", re.I)
 
@@ -85,6 +93,19 @@ def _merge_sub_bullets(blocks: list[Block]) -> list[Block]:
     return merged
 
 
+def _cells(block: Block) -> list[Block]:
+    """The cells of a table row, each with the number from the first cell."""
+    cells = block.text.split(" | ")
+    ref = cells.pop(0) if _NUMBER_CELL.fullmatch(cells[0]) else block.ref
+    return [replace(block, text=cell, ref=ref) for cell in cells]
+
+
+def _asks(sentence: str, in_table: bool) -> bool:
+    if _OBLIGATION.search(sentence) or _ASKS_YOU.match(sentence):
+        return True
+    return in_table and "?" in sentence
+
+
 def find_candidates(blocks: list[Block]) -> list[Requirement]:
     """Every sentence that could be a requirement, found with rules only."""
     found: list[Requirement] = []
@@ -109,6 +130,15 @@ def find_candidates(blocks: list[Block]) -> list[Requirement]:
         if block.kind == "heading":
             lead_in = ""
             continue
+        if " | " in block.text:
+            lead_in, after_lead_in = "", False
+            for cell in _cells(block):
+                # "How often do you test? Please describe it." is one question.
+                whole = "?" in cell.text and not _OBLIGATION.search(cell.text)
+                for sentence in [cell.text] if whole else split_sentences(cell.text):
+                    if len(sentence.split()) > 3 and _asks(sentence, in_table=True):
+                        add(cell, sentence)
+            continue
         in_list = block.kind == "bullet" or block.ref.isdigit() or after_lead_in
         after_lead_in = False
         sentences = split_sentences(block.text)
@@ -126,7 +156,7 @@ def find_candidates(blocks: list[Block]) -> list[Requirement]:
             add(block, block.text, lead_in)
         else:
             for sentence in [block.text] if block.kind == "bullet" else sentences:
-                if _OBLIGATION.search(sentence):
+                if _asks(sentence, in_table=False):
                     add(block, sentence)
     return found
 
@@ -139,7 +169,8 @@ def find_rest(blocks: list[Block], listed: list[Requirement]) -> list[dict]:
     for block in blocks:
         if block.kind == "heading":
             continue
-        for sentence in split_sentences(block.text):
+        parts = _cells(block) if " | " in block.text else [block]
+        for sentence in (sentence for part in parts for sentence in split_sentences(part.text)):
             here = next(
                 (i for i in range(position, len(listed)) if sentence in listed[i].full_text),
                 None,
@@ -235,6 +266,11 @@ def sort_batch(batch: list[Requirement], llm: LanguageModel) -> None:
             if isinstance(title, str) and title.strip():
                 # Small models sometimes repeat the number of the text.
                 item.title = re.sub(r"^\d+\. ", "", title.strip()).rstrip(".")[:90]
+    # Sometimes they give the whole batch one title. That helps nobody.
+    titles = Counter(item.title.lower() for item in batch)
+    for item in batch:
+        if titles[item.title.lower()] > 1:
+            item.title = short_title(item.text)
 
 
 # --- Key facts ----------------------------------------------------------

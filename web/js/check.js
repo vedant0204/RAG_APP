@@ -1,12 +1,11 @@
 // One finished check: overview, requirements, evidence, action plan, answers, rest of the text.
-import { countdown, dayOf, nameOf } from "./app.js";
+import { countdown, dayOf, deleteCheck, nameOf, saveCheck } from "./app.js";
 import { badge, copy, countVerdicts, h, plural, saveFile, svg, toast } from "./dom.js";
 import { prepareAgain } from "./new.js";
 import {
   actionList, addDays, answerDocument, answerFor, applyDecisions, buyerQuestion, CASES, colleagueMessage,
-  decide, excelSheets, expiryList, KINDS, place, restOf, showDate, suggestedDue, VERDICTS,
+  decide, excelSheets, expiryList, KINDS, place, restOf, showDate, suggestedDue, VERDICTS, whyOf,
 } from "./rules.js";
-import { remove } from "./store.js";
 
 const VIEWS = { overview: "Overview", requirements: "Requirements", evidence: "Evidence", actions: "Action plan", answers: "Draft answers", rest: "Rest of the text" };
 const memory = {}; // filters and the open requirement of each check
@@ -22,13 +21,17 @@ export function checkPage(app, check, view, selected) {
 
   const change = (id, values, redraw = true) => {
     check.decisions = { ...check.decisions, [id]: { ...check.decisions[id], ...values } };
-    app.saveCheck(check);
+    saveCheck(check);
     if (redraw) redrawKeepingFocus(app);
   };
   const open = (row) => `#check-${check.id}-requirements-${row.id}`;
   const context = { app, check, review, words, rows, kept, state, quick, change, open };
   const counts = { requirements: kept.length, actions: actionList(rows).length, rest: restOf(review, check.decisions).length, evidence: review.evidence.length };
   const left = countdown(check);
+  queueMicrotask(() => {
+    const tabs = document.querySelector(".tabs");
+    if (tabs) tabs.scrollLeft = tabs.querySelector("[aria-current]").offsetLeft - tabs.offsetLeft - 60;
+  });
 
   return h("div", { class: `page check view-${view}` },
     h("header", { class: "checkhead" },
@@ -83,7 +86,7 @@ function overview({ app, check, review, words, rows, kept, open, change, state }
         h("span", {}, "Tall: pass or fail. Outlined: optional."))),
     h("div", { class: "two" },
       h("section", {}, h("h2", {}, "Fix first"), first.length
-        ? h("ol", { class: "short" }, first.slice(0, 6).map((row) => h("li", {}, h("a", { href: open(row) }, badge(row.verdict), h("b", {}, row.title), h("span", {}, row.warning || row.reason)))))
+        ? h("ol", { class: "short" }, first.slice(0, 6).map((row) => h("li", {}, h("a", { href: open(row) }, badge(row.verdict), h("b", {}, row.title), h("span", {}, whyOf(row))))))
         : h("p", { class: "empty" }, "Nothing is open."),
         first.length > 6 ? h("a", { class: "more", href: `#check-${check.id}-actions` }, `See all ${first.length} points`) : null),
       h("div", {},
@@ -92,7 +95,7 @@ function overview({ app, check, review, words, rows, kept, open, change, state }
         send.length ? h("section", {}, h("h2", {}, `To send (${send.filter((row) => row.verdict === "done").length} of ${send.length} done)`), h("ul", { class: "ticks" }, send.map((row) => h("li", {}, h("label", { class: "tick" },
           h("input", { type: "checkbox", id: `send-${row.id}`, checked: row.verdict === "done", onchange: (e) => change(row.id, { verdict: e.target.checked ? "done" : "todo" }) }), h("span", {}, row.text)))))) : null)),
     h("p", { class: "foot" }, `Checked with ${review.model} against ${plural(review.evidence.length, "document")}. Quotes are copied from the files by the app. A person must confirm each status before anything is sent.`,
-      check.sample ? null : h("button", { type: "button", class: "text", onclick: () => { if (!confirm("Delete this check from this browser?")) return; remove("checks", check.id); app.checks = app.checks.filter((other) => other !== check); app.go("home"); } }, "Delete this check")));
+      check.sample ? null : h("button", { type: "button", class: "text", onclick: () => { if (!confirm("Delete this check from this browser?")) return; deleteCheck(check); app.go("home"); } }, "Delete this check")));
 }
 
 /** Each block is one requirement, in the order of the document. */
@@ -121,7 +124,14 @@ function requirements(context, selected) {
   const text = state.search.toLowerCase();
   const shown = active[2].filter((row) => !text || `${row.title} ${row.context} ${row.text} ${row.owner}`.toLowerCase().includes(text));
   const row = shown.find((item) => item.id === state.row) || shown[0];
-  queueMicrotask(() => { if (selected) document.querySelector(".rows [aria-current]")?.scrollIntoView({ block: "nearest" }); });
+  queueMicrotask(() => {
+    if (!selected) return;
+    const list = document.querySelector(".rows");
+    const item = list?.querySelector("[aria-current]");
+    // Only the list moves. On a small screen the proof is below the list, so the page goes there.
+    if (item) list.scrollTop += item.getBoundingClientRect().top - list.getBoundingClientRect().top - 90;
+    if (matchMedia("(max-width: 1080px)").matches) document.querySelector(".detail")?.scrollIntoView({ block: "start" });
+  });
   return h("div", { class: "requirements" },
     h("div", { class: "filters" },
       h("div", { role: "group", "aria-label": "Show" }, filters.map(([id, label, found]) => h("button", { type: "button", "aria-pressed": String(id === active[0]), onclick: () => { Object.assign(state, { filter: id, row: null }); goto(app, check); } },
@@ -129,7 +139,7 @@ function requirements(context, selected) {
       h("input", { id: "search", type: "search", placeholder: "Search", "aria-label": "Search requirements", value: state.search, oninput: (e) => { state.search = e.target.value; redrawKeepingFocus(app); } })),
     h("div", { class: "split" },
       shown.length ? h("ol", { class: "rows" }, shown.map((item) => h("li", {}, h("a", { class: "item", href: open(item), "aria-current": item === row ? "true" : null },
-        h("span", { class: "id" }, item.after === undefined ? item.id : "Added"), h("span", { class: "what" }, h("b", {}, item.title), h("span", {}, item.warning || item.reason || item.text)),
+        h("span", { class: "id" }, item.after === undefined ? item.id : "Added"), h("span", { class: "what" }, h("b", {}, item.title), h("span", {}, whyOf(item) || item.text)),
         h("span", { class: "state" }, badge(item.verdict), history(item, check), item.owner ? h("small", {}, item.owner) : null))))) : h("p", { class: "empty" }, "Nothing matches."),
       row ? detail(row, context) : h("div", {})));
 }
@@ -142,7 +152,7 @@ function history(row, check) {
   return row.kind !== "none" && !row.mandatory ? h("small", {}, "Optional") : null;
 }
 
-function detail(row, { review, words, change, state }) {
+function detail(row, { review, words, quick, change, state }) {
   const options = row.kind === "submit" ? ["todo", "done", "none"] : ["met", "partly", "conflict", "missing", "check", "none"];
   if (!options.includes(row.verdict)) options.unshift(row.verdict);
   const field = (label, control) => h("label", { class: "field" }, h("span", {}, label), control);
@@ -155,7 +165,7 @@ function detail(row, { review, words, change, state }) {
       ? row.quotes.map((quote, i) => source(i ? "and" : "Your documents say", quote.text, [quote.file, place(quote)].filter(Boolean).join(", "), "says", quote.header))
       : h("p", { class: "nothing" }, row.verdict === "missing" && !row.changed ? "Nothing about this in the documents you added." : "The app has no quote for this one. Check it by hand.") : null,
     row.warning ? h("p", { class: "warning" }, row.warning) : null,
-    row.reason ? h("p", { class: "reason" }, row.reason) : null,
+    row.reason ? h("p", { class: "reason" }, row.warning && !quick ? h("b", {}, "The AI wrote: ") : null, row.reason) : null,
     row.kind === "none" ? h("p", { class: "nothing" }, "The software thinks you do not have to do anything for this sentence. Put it back if you disagree.") : null,
     judged && row.verdict !== "met" ? h("div", { class: "row" }, h("button", { type: "button", class: "button plain", onclick: () => copy(colleagueMessage(row, review), "Message copied") }, "Copy message to a colleague"),
       row.verdict === "conflict" ? h("button", { type: "button", class: "button plain", onclick: () => copy(buyerQuestion(row), "Question copied") }, `Copy question to the ${words.buyer === "Issued by" ? "issuer" : words.buyer.toLowerCase()}`) : null) : null,
@@ -219,7 +229,7 @@ function actions({ review, check, rows, kept, change, open, words }) {
     h("p", { class: "lead" }, deadline ? `Dates are counted back from the deadline, ${showDate(deadline)}: conditions 10 days before, other points 5, papers to send 2.` : "No deadline was found, so there are no suggested dates."),
     groups.map(([title, hint, found]) => h("section", {}, h("h2", {}, title, h("small", {}, hint)),
       h("ul", { class: "tasks" }, found.map((row) => h("li", {},
-        h("div", { class: "task" }, badge(row.verdict), h("a", { href: open(row) }, row.title), h("p", {}, row.kind === "submit" ? row.text : [row.warning, row.reason].filter(Boolean).join(" "))),
+        h("div", { class: "task" }, badge(row.verdict), h("a", { href: open(row) }, row.title), h("p", {}, row.kind === "submit" ? row.text : whyOf(row))),
         h("label", { class: "field" }, h("span", {}, "Owner"), h("input", { id: `task-owner-${row.id}`, value: row.owner, placeholder: "Name", maxlength: 60, onchange: (e) => change(row.id, { owner: e.target.value.trim() }) })),
         h("label", { class: "field" }, h("span", {}, "Due"), h("input", { id: `task-due-${row.id}`, type: "date", value: row.due || suggestedDue(row, deadline, dayOf(check)), onchange: (e) => change(row.id, { due: e.target.value }) })),
         h("div", { class: "taskbuttons" },
@@ -235,11 +245,12 @@ function answers({ check, review, rows, change, open }) {
   const asked = rows.filter((row) => ["qualify", "deliver"].includes(row.kind));
   const ready = asked.filter((row) => answerFor(row)).length;
   return h("div", {},
-    h("div", { class: "answerhead" }, h("p", { class: "lead" }, `${ready} of ${asked.length} answers have a draft. Drafts repeat only what your documents say. Edit them, they are saved as you type.`),
+    h("div", { class: "answerhead" }, h("p", { class: "lead" }, `${ready} of ${asked.length} answers have a draft. Compare each draft with the sentence below it, then edit it. Your changes are saved as you type.`),
       h("button", { type: "button", class: "button", onclick: () => copy(answerDocument(applyDecisions(review, check.decisions), review), "All answers copied") }, "Copy all answers")),
     h("ol", { class: "answers" }, asked.map((row) => h("li", {},
       h("div", {}, h("a", { href: open(row) }, row.ref ? `Clause ${row.ref}` : row.id), badge(row.verdict), h("p", {}, row.context ? `${row.context} ${row.text}` : row.text)),
-      h("textarea", { id: `answer-${row.id}`, rows: 3, "aria-label": `Answer to ${row.title}`, value: answerFor(row), placeholder: row.verdict === "missing" ? "No proof in your documents yet." : "Write the answer. Say what you will change and by when.", oninput: (e) => change(row.id, { answer: e.target.value }, false) })))));
+      h("div", { class: "write" }, h("textarea", { id: `answer-${row.id}`, rows: 3, "aria-label": `Answer to ${row.title}`, value: answerFor(row), placeholder: row.verdict === "missing" ? "No proof in your documents yet." : "Write the answer. Say what you will change and by when.", oninput: (e) => change(row.id, { answer: e.target.value }, false) }),
+        row.quotes.map((quote) => h("p", { class: "from" }, h("b", {}, "From your documents: "), [quote.header, quote.text].filter(Boolean).join(" | "), h("cite", {}, ` (${[quote.file, place(quote)].filter(Boolean).join(", ")})`))))))));
 }
 
 // --- Rest of the text ------------------------------------------------------

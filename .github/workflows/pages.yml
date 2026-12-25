@@ -1,4 +1,4 @@
-# Publishes static/ (the finished example) as a website.
+# Builds the website with the app inside it and publishes it.
 # Does nothing until GitHub Pages is switched on: Settings > Pages > Source: GitHub Actions.
 name: Website
 
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["static/**", ".github/workflows/pages.yml"]
+    paths: ["web/**", "mustmeet/**", "examples/**", "eval/results/**", "requirements.txt", ".github/workflows/pages.yml"]
 
 permissions:
   contents: read
@@ -34,10 +34,18 @@ jobs:
           else
             echo "::notice::GitHub Pages is switched off, so nothing is published."
           fi
+      - uses: actions/setup-python@v5
+        if: steps.pages.outputs.on == 'true'
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - if: steps.pages.outputs.on == 'true'
+        run: pip install -r requirements.txt && python -m mustmeet.website dist
       - uses: actions/upload-pages-artifact@v3
         if: steps.pages.outputs.on == 'true'
         with:
-          path: static
+          path: dist
       - uses: actions/deploy-pages@v4
         id: deploy
         if: steps.pages.outputs.on == 'true'

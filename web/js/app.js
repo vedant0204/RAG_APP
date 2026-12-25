@@ -15,7 +15,7 @@ const SAMPLES = [
 ];
 
 /** Everything the screens share. */
-export const app = { checks: [], library: [], server: null, preview: Boolean(globalThis.claude?.use), draw, go, saveCheck };
+export const app = { checks: [], library: [], server: null, preview: Boolean(globalThis.claude?.use), draw, go };
 
 export function go(route) {
   if (location.hash === `#${route}`) draw();
@@ -24,8 +24,19 @@ export function go(route) {
 
 export function saveCheck(check) {
   // The review of a sample is part of the website; only the decisions are saved.
-  const { review, ...rest } = check;
-  save("checks", check.sample ? { ...rest, files: null } : { ...rest, review });
+  // Files have their own record, so that saving a note stays fast.
+  const { review, files, ...rest } = check;
+  return save("checks", check.sample ? rest : { ...rest, review });
+}
+
+export function saveCheckFiles(check) {
+  return save("checks", { id: `files-${check.id}`, files: check.files });
+}
+
+export function deleteCheck(check) {
+  remove("checks", check.id);
+  remove("checks", `files-${check.id}`);
+  app.checks = app.checks.filter((other) => other !== check);
 }
 
 const rowsOf = (check) => applyDecisions(check.review, check.decisions);
@@ -109,8 +120,8 @@ function library() {
   return h("div", { class: "page" },
     h("header", { class: "title" }, h("h1", {}, "Company documents")),
     h("p", { class: "lead" }, "Papers you use again and again: certificates, insurance, policies, case studies. Keep them here once and every new check can use them. They stay in this browser and are not uploaded."),
-    h("label", { class: "drop" }, h("b", {}, "Add documents"), h("span", {}, "PDF, Word, text or Markdown"),
-      h("input", { type: "file", multiple: true, accept: ".pdf,.docx,.txt,.md", onchange: async (event) => { await keepFiles([...event.target.files]); draw(); toast("Saved in this browser"); } })),
+    h("label", { class: "drop" }, h("b", {}, "Add documents"), h("span", {}, "PDF, Word, Excel or text"),
+      h("input", { type: "file", multiple: true, accept: ".pdf,.docx,.xlsx,.txt,.md", onchange: async (event) => { await keepFiles([...event.target.files]); draw(); toast("Saved in this browser"); } })),
     app.library.length
       ? h("div", { class: "table files", role: "table", "aria-label": "Company documents" },
           h("div", { class: "head", role: "row" }, ["Document", "Size", "Added", ""].map((text) => h("span", { role: "columnheader" }, text))),
@@ -156,9 +167,10 @@ async function start() {
   ]);
   app.server = server;
   app.library = files;
+  const records = Object.fromEntries(saved.map((item) => [item.id, item]));
   const decisions = Object.fromEntries(saved.filter((check) => check.sample).map((check) => [check.id, check.decisions]));
   app.checks = [
-    ...saved.filter((check) => !check.sample).sort((a, b) => b.review.created.localeCompare(a.review.created)),
+    ...saved.filter((check) => check.review).map((check) => ({ ...check, files: records[`files-${check.id}`]?.files || [] })).sort((a, b) => b.review.created.localeCompare(a.review.created)),
     ...SAMPLES.flatMap((sample, i) => (samples[i] ? [{ ...sample, sample: true, review: samples[i], decisions: decisions[sample.id] || {} }] : [])),
   ];
   addEventListener("hashchange", draw);

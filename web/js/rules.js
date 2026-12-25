@@ -112,6 +112,9 @@ export function applyDecisions(review, decisions = {}) {
   });
 }
 
+/** Why a row has its status. A rule that overruled the AI goes first and alone. */
+export const whyOf = (row) => row.warning || row.reason;
+
 /** The sentences that are still not in the list. */
 export const restOf = (review, decisions = {}) => (review.rest || []).filter((item) => (decisions[item.id]?.verdict || "none") === "none");
 
@@ -211,7 +214,7 @@ export function colleagueMessage(row, review) {
     `We are working on "${review.facts.title || review.tender}". It asks for this (${clauseOf(row)}):`,
     `"${asked(row)}"`,
     row.quotes.length ? `What we have now: ${row.quotes.map((quote) => `"${quote.text}" (${where(quote)})`).join(" ")}` : "I found nothing about this in our documents.",
-    row.warning || (row.verdict !== "missing" && row.reason) ? `The problem: ${row.warning || row.reason}` : "",
+    row.warning || (row.verdict !== "missing" && row.reason) ? `The problem: ${whyOf(row)}` : "",
     `Can you send me proof, or tell me what we can promise?${due ? ` I need it by ${showDate(due)}.` : ""}`,
   ].filter(Boolean).join("\n\n");
 }
@@ -268,14 +271,14 @@ export function excelSheets(review, decisions, words = CASES.tender) {
       cell(r.mandatory ? "Yes" : "No"), cell(VERDICTS[r.verdict].label, { backgroundColor: FILLS[r.verdict], fontWeight: "bold" }),
       cell(r.changed ? "Person" : r.kind === "submit" ? "" : "Software, not confirmed"),
       cell(r.quotes.map((q) => `“${q.text}”`).join("\n")), cell(r.quotes.map((q) => [q.file, place(q)].filter(Boolean).join(", ")).join("\n")),
-      cell([r.reason, r.warning].filter(Boolean).join(" ")), cell(answerFor(r)), cell(r.owner), cell(r.note),
+      cell(whyOf(r)), cell(answerFor(r)), cell(r.owner), cell(r.note),
     ]),
   ];
   const actions = [
     head(["ID", "What is missing", "Status", "Why", "Type", "Mandatory", "Owner", "Due", "Note"]),
     ...actionList(rows).map((r) => [
       cell(r.id), cell(r.title), cell(VERDICTS[r.verdict].label, { backgroundColor: FILLS[r.verdict], fontWeight: "bold" }),
-      cell([r.warning, r.reason].filter(Boolean).join(" ")), cell(KINDS[r.kind]), cell(r.mandatory ? "Yes" : "No"), cell(r.owner), cell(showDate(r.due || suggestedDue(r, review.dates?.deadline))), cell(r.note),
+      cell(whyOf(r)), cell(KINDS[r.kind]), cell(r.mandatory ? "Yes" : "No"), cell(r.owner), cell(showDate(r.due || suggestedDue(r, review.dates?.deadline))), cell(r.note),
     ]),
   ];
   const widths = (list) => list.map((width) => ({ width }));

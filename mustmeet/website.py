@@ -14,12 +14,14 @@ import shutil
 import tarfile
 import urllib.request
 import zipfile
+from html import escape
 from pathlib import Path
 
 import pypdf
 
 ROOT = Path(__file__).parent.parent
 WEB = ROOT / "web"
+RESULTS = ROOT / "eval" / "results"
 CACHE = ROOT / ".cache"
 PAGES = {"index": "", "use-cases": "Use cases", "guide": "How to use it", "results": "Results"}
 
@@ -34,11 +36,78 @@ PYODIDE_FILES = ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_s
 BROWSER_MODULES = ["__init__", "answers", "documents", "evidence", "llm", "numbers", "quick", "requirements", "review", "search"]
 
 
+def measured() -> dict[str, str]:
+    """The numbers of the results page. They come from the saved test results, never from hand."""
+
+    def load(name: str):
+        return json.loads((RESULTS / f"{name}.json").read_text(encoding="utf-8"))
+
+    def table(head: list[str], rows: list[list[str]]) -> str:
+        cells = "".join(f"<th>{escape(text)}</th>" for text in head)
+        lines = "".join(
+            f"<tr><th>{escape(row[0])}</th>" + "".join(f'<td class="num">{escape(text)}</td>' for text in row[1:]) + "</tr>"
+            for row in rows
+        )
+        return f'<div class="tablewrap"><table class="grid"><thead><tr>{cells}</tr></thead><tbody>{lines}</tbody></table></div>'
+
+    contracts = {result["model"]: result["scores"] for result in load("contracts")}
+    main = contracts["gemma4:e4b"]
+    tenders = load("real_tenders")
+    last = tenders[0]  # the last one that was tried, after the rules had learned from the others
+    samples = load("samples")
+    new = [case["first_run"] for case in samples if case["first_run"]["counts"]]
+
+    def score(run: dict) -> list[str]:
+        return [
+            f"{run['found']} of {run['requirements']}",
+            f"{run['verdict_right']} of {run['judged']}",
+            f"{run['false_proven']} of {run['really_not_met']}",
+            f"{run['quote_right']} of {run['quote_expected']}",
+        ]
+
+    return {
+        "wrong_proven": f"{main['false_proven']} of {main['not_met']}",
+        "said_proven": f"{main['found_met']} of {main['found_met'] + main['false_proven']}",
+        "found_proof": f"{main['found_met']} of {main['really_met']}",
+        "first_look": f"{last['found_at_first_look']} of {last['required']}",
+        "samples_right": f"{sum(run['verdict_right'] for run in new)} of {sum(run['judged'] for run in new)}",
+        "contracts_table": table(
+            ["Model", "Wrong “Proven”", "Proof found", "Right sentence", "All three answers right"],
+            [
+                [
+                    {"gemma4:e2b": "Gemma 4 E2B, small", "gemma4:e4b": "Gemma 4 E4B, the default"}.get(name, name),
+                    f"{result['false_proven']} of {result['not_met']}",
+                    f"{result['found_met']} of {result['really_met']}",
+                    f"{result['right_sentence']} of {result['sentence_expected']}",
+                    f"{result['right']} of {result['questions']}",
+                ]
+                for name, result in contracts.items()
+            ],
+        ),
+        "tenders_table": table(
+            ["Tender", "Found at first look", "Found after fixing the rules"],
+            [
+                [tender["tender"], f"{tender['found_at_first_look']} of {tender['required']}", f"{tender['found_now']} of {tender['required']}"]
+                for tender in tenders
+            ],
+        ),
+        "samples_table": table(
+            ["Sample, first run", "Demands found", "Status right", "Wrong “Proven”", "Right sentence"],
+            [[case["name"], *score(case["first_run"])] for case in samples],
+        ),
+        "words_table": table(
+            ["Sample, in the browser", "Demands found", "Status right", "Wrong “Proven”", "Right sentence"],
+            [[case["name"], *score(case["words_only"])] for case in samples if case.get("words_only")],
+        ),
+    }
+
+
 def pages() -> dict[str, str]:
     """File name and HTML of every page that uses the shared layout."""
     layout = (WEB / "layout.html").read_text(encoding="utf-8")
+    numbers = measured()
     built = {}
-    for name, label in PAGES.items():
+    for name in PAGES:
         # The first two lines of a page hold its title and description.
         title, description, body = (WEB / "pages" / f"{name}.html").read_text(encoding="utf-8").split("\n", 2)
         links = "".join(
@@ -47,7 +116,7 @@ def pages() -> dict[str, str]:
             if text
         )
         html = layout
-        for mark, value in {"title": title, "description": description, "links": links, "body": body}.items():
+        for mark, value in {"title": title, "description": description, "links": links, "body": body, **numbers}.items():
             html = html.replace(f"{{{{{mark}}}}}", value)
         built[f"{name}.html"] = html
     return built
