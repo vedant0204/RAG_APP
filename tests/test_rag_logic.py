@@ -1,0 +1,188 @@
+import gc
+
+import pytest
+from conftest import FakeLLM, make_docx, make_pdf
+
+import rag_logic
+from rag_logic import (
+    NO_DOCUMENTS,
+    NOT_FOUND,
+    DocumentError,
+    DocumentStore,
+    answer_question,
+    load_document,
+    safe_file_name,
+    small_talk_reply,
+)
+
+REFUND = b"The refund window is thirty days after purchase."
+BANANA = b"Bananas are a yellow fruit."
+
+
+# --- Small talk ---
+
+
+@pytest.mark.parametrize("message", ["hi", "Hello!", "  THANKS ", "Who are you?", "What’s your name?"])
+def test_small_talk_gets_a_canned_reply(message):
+    assert small_talk_reply(message)
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "How does this help patients?",
+        "What does the hello world program print?",
+        "Who says thanks in chapter 2?",
+        "Hi, what is the refund window?",
+        "What is the history of Rome?",
+        "???",
+    ],
+)
+def test_real_questions_are_not_small_talk(message):
+    assert small_talk_reply(message) is None
+
+
+def test_question_containing_help_reaches_the_model(store, fake_llm):
+    store.add_file("a.txt", b"This treatment does help patients sleep.")
+    answer = answer_question("How does this help patients?", store, fake_llm)
+    assert answer.text == "A fake answer."
+    assert len(fake_llm.prompts) == 1
+
+
+# --- Loading files ---
+
+
+@pytest.mark.parametrize(
+    "name, content",
+    [
+        ("a.txt", b"hello text"),
+        ("a.md", b"# Title\n\nhello text"),
+        ("a.docx", make_docx("hello text")),
+        ("a.pdf", make_pdf("hello text")),
+        ("UPPER.TXT", b"hello text"),
+    ],
+)
+def test_loads_every_supported_type(name, content):
+    docs = load_document(name, content)
+    assert "hello text" in docs[0].page_content
+    assert docs[0].metadata["source"] == name
+
+
+def test_pdf_page_numbers_survive_splitting(store):
+    store.add_file("a.pdf", make_pdf("apples " * 300, "", "The refund window is thirty days."))
+    best = store.search("refund window")[0]
+    assert best.metadata == {"source": "a.pdf", "page": 3}
+
+
+def test_docx_tables_are_read():
+    content = make_docx("Prices", [("Item", "Cost"), ("Tea", "2 pounds")])
+    assert "Tea | 2 pounds" in load_document("a.docx", content)[0].page_content
+
+
+@pytest.mark.parametrize(
+    "content", ["café".encode(), "café".encode("cp1252"), "café".encode("utf-16"), "\ufeffcafé".encode()]
+)
+def test_common_text_encodings(content):
+    assert load_document("a.txt", content)[0].page_content == "café"
+
+
+@pytest.mark.parametrize(
+    "name, content",
+    [
+        ("a.exe", b"x"),
+        ("empty.txt", b"  \n"),
+        ("blank.pdf", make_pdf("")),
+        ("broken.pdf", b"not a pdf"),
+        ("broken.docx", b"not a docx"),
+    ],
+)
+def test_unusable_files_give_a_clear_error(store, name, content):
+    with pytest.raises(DocumentError, match=name):
+        store.add_file(name, content)
+    assert store.file_names == []
+
+
+@pytest.mark.parametrize(
+    "name, expected",
+    [
+        ("../../etc/passwd.txt", "passwd.txt"),
+        ("C:\\Users\\me\\cv.pdf", "cv.pdf"),
+        ("a\x00\nb.txt", "ab.txt"),
+        ("..", ".."),
+        ("", "document"),
+    ],
+)
+def test_safe_file_name(name, expected):
+    # Names are only labels: uploads are never written to disk.
+    assert safe_file_name(name) == expected
+
+
+# --- Storage ---
+
+
+def test_same_file_is_indexed_once(store):
+    assert store.add_file("a.txt", REFUND) is True
+    count = store.count()
+    assert store.add_file("a.txt", REFUND) is False
+    assert store.count() == count == 1
+
+
+def test_users_do_not_see_each_others_documents(store, fake_llm):
+    other = DocumentStore()
+    store.add_file("private.txt", REFUND)
+    assert other.search("refund window") == []
+    assert answer_question("refund window", other, fake_llm).text == NO_DOCUMENTS
+    assert fake_llm.prompts == []
+
+
+def test_documents_are_deleted_when_the_session_ends(fake_embeddings):
+    client = rag_logic.get_client()
+    names = lambda: {collection.name for collection in client.list_collections()}
+    gc.collect()
+    before = names()
+    store = DocumentStore()
+    assert len(names() - before) == 1
+    del store
+    gc.collect()
+    assert names() <= before
+
+
+# --- Retrieval and answers ---
+
+
+def test_search_returns_top_k_chunks(store):
+    for i in range(8):
+        store.add_file(f"{i}.txt", REFUND + f" Number {i}.".encode())
+    assert len(store.search("refund window")) == rag_logic.TOP_K
+
+
+def test_weak_chunks_do_not_reach_the_model(store, fake_llm):
+    store.add_file("refund.txt", REFUND)
+    store.add_file("fruit.txt", BANANA)
+    answer = answer_question("Bananas yellow?", store, fake_llm)
+    assert answer.sources == ["fruit.txt"]
+    assert "yellow fruit" in fake_llm.prompts[0]
+    assert "refund" not in fake_llm.prompts[0]
+
+
+def test_unrelated_question_is_refused_without_calling_the_model(store, fake_llm):
+    store.add_file("fruit.txt", BANANA)
+    assert answer_question("Explain quantum gravity", store, fake_llm).text == NOT_FOUND
+    assert fake_llm.prompts == []
+
+
+@pytest.mark.parametrize("reply", ["", "I don't know.", "Not sure"])
+def test_empty_model_answers_become_a_clear_message_without_sources(store, reply):
+    store.add_file("fruit.txt", BANANA)
+    answer = answer_question("Bananas yellow?", store, FakeLLM(reply))
+    assert answer.text == NOT_FOUND
+    assert answer.sources == []
+
+
+def test_real_embedding_model_finds_meaning_not_just_words():
+    """Uses the real MiniLM model (downloaded on first run)."""
+    store = DocumentStore()
+    store.add_file("refund.txt", REFUND)
+    store.add_file("fruit.txt", BANANA)
+    chunks = store.search("How long do I have to get my money back?")
+    assert [chunk.metadata["source"] for chunk in chunks] == ["refund.txt"]

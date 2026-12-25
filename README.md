@@ -9,11 +9,12 @@ This project is a Retrieval-Augmented Generation (RAG)-based application that al
 - Upload support for `.pdf`, `.txt`, `.docx`, and `.md` files.
 - Automatic text extraction, chunking, and vectorization of content.
 - Local vector database (**ChromaDB**) for similarity-based retrieval.
-- Embedding with **all-MiniLM-L6-v2** from HuggingFace.
+- Each browser session has its own documents, kept in memory and never shared with other users.
+- Embedding with **all-MiniLM-L6-v2** (the ONNX version provided by Chroma, so PyTorch is not needed).
 - Answer generation using **Gemma 2B** model running locally via **Ollama**.
 - Source document name is shown along with the generated answer.
 - Predefined responses for greetings and casual interactions.
-- Relevance threshold check to avoid hallucinations or unrelated answers.
+- Weakly related text is filtered out before it reaches the model, to reduce unrelated answers.
 
 ---
 
@@ -22,8 +23,8 @@ This project is a Retrieval-Augmented Generation (RAG)-based application that al
 | Component         | Description                                 |
 |------------------|---------------------------------------------|
 | LLM              | Gemma 2B via Ollama (Local)                  |
-| Embedding Model  | all-MiniLM-L6-v2 via HuggingFace            |
-| Vector Store     | Chroma (Local persistent vector database)    |
+| Embedding Model  | all-MiniLM-L6-v2 (ONNX, via Chroma)         |
+| Vector Store     | Chroma (local, in memory)                    |
 | Text Splitter    | RecursiveCharacterTextSplitter               |
 | UI Framework     | Streamlit (for file upload and chat interface) |
 | RAG Framework    | LangChain                                    |
@@ -40,17 +41,19 @@ This project is a Retrieval-Augmented Generation (RAG)-based application that al
 ### 2. Embedding and Storage
 
 - Each chunk is embedded using MiniLM and stored in ChromaDB.
+- The same file is only processed once per session. Documents are gone when the session ends.
+- PDF page numbers are stored with each chunk.
 
 ### 3. Query Handling
 
 - User submits a natural language query.
-- The system checks for predefined friendly phrases (e.g., “hi”, “thanks”).
-- If it's a valid query, the same embedding model vectorizes the question.
+- If the whole message is a friendly phrase (e.g., “hi”, “thanks”), a predefined reply is given.
+- Otherwise, the same embedding model vectorizes the question.
 
 ### 4. Retrieval and Answer Generation
 
-- Top 3 most relevant chunks are retrieved based on cosine similarity.
-- If similarity score ≥ 0.2, context is passed to the local Gemma model for answer generation.
+- Up to 4 of the most relevant chunks are retrieved based on cosine similarity.
+- Only chunks with a similarity of at least 0.2 are passed to the local Gemma model. If there are none, the app says it could not find an answer.
 - The system also displays the source file name(s) associated with the answer.
 
 ---
@@ -60,17 +63,20 @@ This project is a Retrieval-Augmented Generation (RAG)-based application that al
 ```
 RAG_APP/
 │
-├── data/                      # Uploaded and processed documents
-├── chroma/                    # Vector database storage
 ├── app.py                     # Streamlit frontend
-├── rag_logic.py               # Core document handling and QA logic
+├── rag_logic.py               # Document handling, search and QA logic
+├── llm.py                     # Language model interface (Ollama)
+├── tests/                     # Automated tests
+├── .github/workflows/         # Runs the tests on GitHub
 ├── requirements.txt           # Python dependencies
-├── .env                       # Environment variables (if using external APIs)
+├── requirements-dev.txt       # Extra dependencies for the tests
 ```
 
 ---
 
 ## Installation
+
+You need Python 3.11 or newer and [Ollama](https://ollama.com/download).
 
 ### 1. Create Virtual Environment
 
@@ -85,10 +91,10 @@ source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 3. Run Ollama and Pull Gemma
+### 3. Start Ollama and Pull Gemma
 
 ```bash
-ollama run gemma:2b
+ollama pull gemma:2b
 ```
 
 ### 4. Start the App
@@ -99,4 +105,32 @@ streamlit run app.py
 
 ---
 
-This application runs fully **offline** and does not require any API keys or external LLM services.
+## Settings
+
+These environment variables are optional:
+
+| Variable          | Default                       |
+|-------------------|-------------------------------|
+| `OLLAMA_MODEL`    | `gemma:2b`                    |
+| `OLLAMA_BASE_URL` | Ollama's default local address |
+
+---
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+The tests use a fake language model, so Ollama is not needed. To also test with the real model, start Ollama and run:
+
+```bash
+RUN_OLLAMA_TESTS=1 pytest -m ollama -s
+```
+
+---
+
+## Offline Use
+
+Internet is needed for setup: installing packages, pulling Gemma, and downloading the MiniLM model (about 80 MB) the first time the app starts. After that, documents, search and answers all stay on your machine, and no API keys are needed.
