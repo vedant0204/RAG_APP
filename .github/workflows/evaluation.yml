@@ -49,6 +49,9 @@ jobs:
             contracts-*) python -m eval.contracts "${TASK#contracts-}" --per-label "$PER_LABEL" --part "$PART" --parts 6 --output out/result.json ;;
             *) python -m eval.run "$TASK" --output out/result.json ;;
           esac
+      - name: Show the full result
+        if: always()
+        run: cat out/result.json
       - id: file
         if: always()
         run: echo "name=$TASK-$(echo "$OLLAMA_MODEL" | tr ':' '_')-$PART" >> "$GITHUB_OUTPUT"

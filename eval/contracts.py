@@ -6,6 +6,7 @@ checking a requirement against a company's documents, but the texts and answers
 come from someone else.
 
 python -m eval.contracts test --per-label 40 --output eval/results/contracts.json
+python -m eval.contracts merge part0.json part1.json --output eval/results/contracts.json
 
 Data: Koreeda and Manning (2021), https://stanfordnlp.github.io/contract-nli/,
 CC BY 4.0. It is downloaded at run time from a fixed version and not copied here.
@@ -67,12 +68,27 @@ def scores(answers: list[dict]) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("split", choices=["dev", "test"])
+    parser.add_argument("split", choices=["dev", "test", "merge"])
+    parser.add_argument("files", type=Path, nargs="*", help="results to merge")
     parser.add_argument("--per-label", type=int, default=40)
     parser.add_argument("--part", type=int, default=0, help="which part to run, from 0")
     parser.add_argument("--parts", type=int, default=1, help="split the work over several machines")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+
+    def save(split: str, model: str, answers: list[dict]) -> None:
+        result = {"split": split, "model": model, "scores": scores(answers), "answers": answers}
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    if args.split == "merge":
+        parts = [json.loads(file.read_text(encoding="utf-8")) for file in args.files]
+        assert len({(part["split"], part["model"]) for part in parts}) == 1, "different models or splits"
+        answers = [answer for part in parts for answer in part["answers"]]
+        save(parts[0]["split"], parts[0]["model"], answers)
+        print(json.dumps(scores(answers), indent=1))
+        return
 
     data, llm, answers = load(args.split), get_llm(), []
     indexes: dict[str, EvidenceIndex] = {}
@@ -103,10 +119,7 @@ def main() -> None:
             }
         )
         print(f"[{time.time() - started:5.0f}s] {len(answers)}/{len(questions)} {label} -> {finding.verdict}", flush=True)
-        result = {"split": args.split, "model": llm.model, "scores": scores(answers), "answers": answers}
-        if args.output:
-            args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        save(args.split, llm.model, answers)
     print(json.dumps(scores(answers), indent=1))
 
 
