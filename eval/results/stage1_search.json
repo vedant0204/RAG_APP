@@ -1,0 +1,27 @@
+{
+  "questions": "test",
+  "chunks": 37,
+  "search": {
+    "default": {
+      "answerable": 33,
+      "found": 29,
+      "found_first": 22,
+      "mean_reciprocal_rank": 0.75,
+      "unanswerable": 8,
+      "stopped_before_model": 1,
+      "not_first": {
+        "q02": 4,
+        "q03": 3,
+        "q05": 2,
+        "q13": null,
+        "q16": null,
+        "q17": 3,
+        "q18": 2,
+        "q19": 2,
+        "q21": null,
+        "q22": 3,
+        "q29": null
+      }
+    }
+  }
+}

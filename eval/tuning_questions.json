@@ -1,0 +1,22 @@
+[
+  {"id": "d01", "question": "How long is the notice period after probation?", "file": "employee_handbook.md", "evidence": "After probation it is eight weeks", "answer": ["\\b(8|eight) weeks"]},
+  {"id": "d02", "question": "What yearly training budget does each employee have?", "file": "employee_handbook.md", "evidence": "budget of 900 euros", "answer": ["\\b900\\b"]},
+  {"id": "d03", "question": "What does printer error E-52 mean?", "file": "it_guide.txt", "evidence": "E-52 means the printer has overheated", "answer": ["overheat|too hot"]},
+  {"id": "d04", "question": "Which Wi-Fi network should visitors use?", "file": "it_guide.txt", "evidence": "Visitors use NW-Guest", "answer": ["NW-Guest"]},
+  {"id": "d05", "question": "What does C6 mean on the Aerolite 300?", "file": "aerolite_300_manual.pdf", "page": 6, "evidence": "C6, the sensor has failed", "answer": ["sensor"]},
+  {"id": "d06", "question": "How heavy is the Aerolite 500?", "file": "aerolite_500_manual.pdf", "page": 7, "evidence": "Weight: 11.4 kg", "answer": ["11[.,]4"]},
+  {"id": "d07", "question": "How loud is boost mode?", "file": "aerolite_500_manual.pdf", "page": 3, "evidence": "makes 61 decibels", "answer": ["\\b61\\b"]},
+  {"id": "d08", "question": "When will the shed code change?", "file": "garden_spring_minutes.docx", "evidence": "shed code will change on 1 April", "answer": ["1(st)?( of)? April|April 1"]},
+  {"id": "d09", "question": "How much will the greenhouse cost?", "file": "garden_autumn_minutes.docx", "evidence": "greenhouse will cost 2,300 euros", "answer": ["2[,. ]?300"]},
+  {"id": "d10", "question": "What does it cost to replace a lost badge?", "file": "volunteer_guide.md", "evidence": "lost badge costs 12 euros", "answer": ["\\b12\\b"]},
+  {"id": "d11", "question": "How long does a ward phone stay unlocked before the screen locks?", "file": "phone_and_tablet_policy.txt", "evidence": "screen locks after 2 minutes", "answer": ["\\b(2|two) minutes"]},
+  {"id": "d12", "question": "Where do we meet when the fire alarm goes off?", "file": "building_guide.txt", "evidence": "meet at the bicycle shelter", "answer": ["bicycle|bike"]},
+  {"id": "x01", "question": "How much does the Aerolite 500 cost to buy?", "answerable": false},
+  {"id": "x02", "question": "What is the name of the operations director?", "answerable": false},
+  {"id": "x03", "question": "Can I bring my dog to the clinic?", "answerable": false},
+  {"id": "x04", "question": "What does the code C7 mean on the Aerolite 300?", "answerable": false},
+  {"id": "x05", "question": "How many members does the garden's football team have?", "answerable": false},
+  {"id": "x06", "question": "How do I bake sourdough bread?", "answerable": false},
+  {"id": "x07", "question": "Which bank does the clinic use?", "answerable": false},
+  {"id": "x08", "question": "What is the Wi-Fi password for NW-Staff?", "answerable": false}
+]
