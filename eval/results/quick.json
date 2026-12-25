@@ -1,0 +1,54 @@
+[
+ {
+  "example": "council_it",
+  "requirements": 38,
+  "found": 38,
+  "kind_right": 38,
+  "quote_right": 25,
+  "quote_expected": 28,
+  "said_conflict": 5,
+  "wrong_conflict": []
+ },
+ {
+  "example": "university_catering",
+  "requirements": 23,
+  "found": 23,
+  "kind_right": 23,
+  "quote_right": 17,
+  "quote_expected": 19,
+  "said_conflict": 2,
+  "wrong_conflict": []
+ },
+ {
+  "example": "bank_security",
+  "requirements": 17,
+  "found": 17,
+  "kind_right": 17,
+  "quote_right": 13,
+  "quote_expected": 14,
+  "said_conflict": 4,
+  "wrong_conflict": []
+ },
+ {
+  "example": "energy_grant",
+  "requirements": 16,
+  "found": 16,
+  "kind_right": 15,
+  "quote_right": 9,
+  "quote_expected": 13,
+  "said_conflict": 0,
+  "wrong_conflict": []
+ },
+ {
+  "example": "supplier_code",
+  "requirements": 16,
+  "found": 16,
+  "kind_right": 15,
+  "quote_right": 8,
+  "quote_expected": 12,
+  "said_conflict": 2,
+  "wrong_conflict": [
+   "fire drill at least twice"
+  ]
+ }
+]

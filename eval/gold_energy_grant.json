@@ -1,0 +1,21 @@
+{
+  "about": "Answer key for examples/energy_grant. Written before the model judged anything. 'verdict' lists the accepted verdicts, best first; it is empty for sentences that need no evidence.",
+  "requirements": [
+    {"text": "registered charity or", "kind": "qualify", "verdict": ["met"], "quote": "registered charity"},
+    {"text": "registered for at least three years", "kind": "qualify", "verdict": ["met"], "quote": "14 May 2009"},
+    {"text": "yearly income must be below", "kind": "qualify", "verdict": ["met"], "quote": "£93,700"},
+    {"text": "must own the building", "kind": "qualify", "verdict": ["met"], "quote": "owns the village hall"},
+    {"text": "at least five trustees", "kind": "qualify", "verdict": ["met", "check", "partly"], "quote": "six trustees"},
+    {"text": "cut the building's energy use", "kind": "qualify", "verdict": ["met"], "quote": "42%", "kinds": ["qualify", "deliver"]},
+    {"text": "independent energy assessor must", "kind": "qualify", "verdict": ["met"], "quote": "Orla Keane", "kinds": ["qualify", "submit"]},
+    {"text": "must pay at least 20%", "kind": "qualify", "verdict": ["conflict"], "quote": "£9,600", "kinds": ["qualify", "deliver"]},
+    {"text": "finished within 12 months", "kind": "deliver", "verdict": ["met"], "quote": "30 June 2028"},
+    {"text": "open to the public on at least 200 days", "kind": "qualify", "verdict": ["met"], "quote": "264 days", "kinds": ["qualify", "deliver"]},
+    {"text": "should involve local volunteers", "kind": "deliver", "mandatory": false, "verdict": ["met"], "quote": "Twelve volunteers"},
+    {"text": "at least three quotes", "kind": "deliver", "verdict": ["partly", "conflict"], "quote": "two quotes"},
+    {"text": "send a progress report", "kind": "deliver", "verdict": ["missing"]},
+    {"text": "keep all invoices", "kind": "deliver", "verdict": ["met"], "quote": "seven years"},
+    {"text": "Applications must be sent by email", "kind": "submit"},
+    {"text": "must include the latest yearly accounts", "kind": "submit"}
+  ]
+}

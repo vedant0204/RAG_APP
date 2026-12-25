@@ -1,0 +1,2623 @@
+[
+ {
+  "split": "test",
+  "model": "gemma4:e2b",
+  "scores": {
+   "questions": 120,
+   "right": 59,
+   "really_met": 40,
+   "found_met": 27,
+   "not_met": 80,
+   "false_proven": 19,
+   "table": {
+    "met": {
+     "partly": 6,
+     "met": 27,
+     "missing": 5,
+     "conflict": 2
+    },
+    "conflict": {
+     "conflict": 17,
+     "partly": 8,
+     "missing": 10,
+     "met": 5
+    },
+    "missing": {
+     "met": 14,
+     "missing": 15,
+     "conflict": 7,
+     "partly": 4
+    }
+   },
+   "right_sentence": 46,
+   "sentence_expected": 65
+  },
+  "answers": [
+   {
+    "document": "476",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The documents define Confidential Information broadly as all non-public proprietary information, not exclusively technical information.",
+    "quotes": [
+     "1. \"Confidential Information\" shall mean all non-public proprietary information provided by the Furnishing Party to the Receiving Party, whether or not marked or otherwise specifically designated as confidential."
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "429",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "The documents state that disclosure to third parties is governed by a non-disclosure agreement unless an exception applies.",
+    "quotes": [
+     "However, unless at least one of the exceptions set for in Section 4 below has occurred, the receiving party will continue to treat such confidential Information as the confidential information of the disclosing party and only disclose any such Confidential Information to third parties under the terms of a non-disclosure agreement."
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "23",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "conflict",
+    "verdict": "missing",
+    "reason": "The documents define 'Confidential information' broadly but do not explicitly state that it must be expressly identified by the Disclosing Party.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "549",
+    "statement": "Agreement shall not grant Receiving Party any right to Confidential Information.",
+    "expected": "met",
+    "verdict": "partly",
+    "reason": "The documents state what Confidential Information is and restrictions on its use, but do not explicitly state that the Agreement grants no right to Confidential Information.",
+    "quotes": [
+     "(ii) is developed by other parties, including, but not limited to, subsequent employers of the Employee, independent of the knowledge or resources of the Employee based upon his or her prior access to a Banking Organization’s Confidential Information;",
+     "Employee shall not, directly or indirectly, use any Confidential Information for any purpose other than the benefit of a Banking Organization, and shall not directly or indirectly, disclose, communicate, deliver, exhibit or provide any Confidential Information to any Person, except other Employees or Agents of a Banking Organization who have a need to know such Confidential Information for a proper corporate or business purpose, as required in the normal course of Employee’s service as an employee."
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "38",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The documents state that failure to mark information as confidential does not affect its status as Confidential Information.",
+    "quotes": [
+     "Failure to mark any of the Confidential Information as confidential or proprietary shall not affect its status as Confidential Information."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "25",
+    "statement": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+    "expected": "missing",
+    "verdict": "met",
+    "reason": "Sentence one explicitly states that information shall be returned or destroyed upon request.",
+    "quotes": [
+     "4. All Information exchanged between the Parties pursuant to this Agreement shall upon respective request of the Disclosing Party either be returned to the Disclosing Party or be destroyed."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "392",
+    "statement": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The documents define Confidential Information as information disclosed to the Recipient by the Discloser or its agents or employees, which implies the possibility of sharing.",
+    "quotes": [
+     "1. \"Confidential Information\" shall mean all information disclosed to Recipient by Discloser or its agents or employees in any manner, whether orally, visually or in tangible form (including, without limitation, documents, devices and computer readable media) and all copies thereof, whether created by Discloser or Recipient."
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "46",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The definition of Confidential Information includes non-technical information like group corporate strategy and customer information.",
+    "quotes": [
+     "When used herein, Confidential Information shall mean any information and data (in electronic form, in hard copy or given verbally) of a confidential or proprietary nature which is disclosed by the Disclosing Party to the Receiving Party, including but not limited to, group corporate strategy and initiatives, customer information, Target information, proprietary technical, financial, personnel and/or commercial information with respect to the Proposed Transaction, Transnet or the Target and any information which is disclosed pursuant to this Agreement and marked “Confidential” by the Disclosing Party."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "55",
+    "statement": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The documents state that information obtained from a third party without confidentiality obligations is permitted, and the term of confidentiality is specified.",
+    "quotes": [
+     "(iv) is rightfully obtained by Receiving Party from a third party without any obligation of confidentiality to Disclosing Party.",
+     "For a period of five (5) years following the date of disclosure by Disclosing Party, Receiving Party will hold Disclosing Party’s Confidential Information in strictest confidence and must not use or disclose Disclosing Party’s Confidential Information without the prior written consent of Disclosing Party, which consent will not be unreasonably withheld or delayed."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "555",
+    "statement": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+    "expected": "missing",
+    "verdict": "met",
+    "reason": "The document states the Receiving Party will destroy and certify destruction of Proprietary Information upon a written request.",
+    "quotes": [
+     "3. Promptly upon receipt of a written request by the Disclosing Party at any time (which will be effective if actually received or three days after mailed first class postage prepaid to the Receiving Party’s address herein), the Receiving Party will turn over to the Disclosing Party, or, at its sole discretion, destroy and certify to the Receiving party in writing the destruction of all Proprietary Information of the Disclosing Party and all documents or media containing any such Proprietary Information and any and all copies or extracts thereof; provided, however, the Company and its Representatives shall not be obligated to return or destroy Proprietary Information to the extent otherwise required by law, regulation, rule or practice governing professionals or any internal compliance policy or procedure required by law, regulation rule of practice governing professionals."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "429",
+    "statement": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Sentence five explicitly states that the receiving party will not be liable for disclosing Confidential Information rightfully received from a third party without an obligation of confidentiality.",
+    "quotes": [
+     "(b) rightfully received from a third party without any obligation of confidentiality"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "84",
+    "statement": "Receiving Party shall not solicit some of Disclosing Party's representatives.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The documents state that Confidential Information shall only be disclosed to directors, employees, and consultants who need it for specific tasks, which does not explicitly address the solicitation of representatives.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "190",
+    "statement": "Receiving Party may independently develop information similar to Confidential Information.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Sentence seven directly states that the recipient party independently develops information without using the other party's Information.",
+    "quotes": [
+     "x) independently developed by the recipient party without use of the other party's Information; or"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "181",
+    "statement": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Clause 2.1.3 explicitly permits disclosure to employees who need to know for the Purpose.",
+    "quotes": [
+     "2.1.3. not to disclose any Confidential Information to any person or entity other than to such of its employees who need to know for the Purpose (“Permitted Disclosees”), provided that the Receiving Party shall ensure that its Permitted Disclosees keep all Confidential Information confidential and only use it on the terms of this Agreement, as if such Permitted Disclosees were party to this Agreement."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "50",
+    "statement": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The documents state the Receiving Party must take measures to ensure confidentiality, but do not explicitly grant the right to create copies.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "408",
+    "statement": "Receiving Party may independently develop information similar to Confidential Information.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The documents define Confidential Information and state that Seller Parties will keep it in confidence, but do not explicitly state the Receiving Party's right to independently develop similar information.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "408",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "missing",
+    "verdict": "conflict",
+    "reason": "The documents state that Seller Parties will not use or disclose Confidential Information without prior express written consent of the Buyer Parties.",
+    "quotes": [
+     "During the Restricted Period and at all times thereafter, Seller Parties will keep and hold all Confidential Information (as hereinafter defined) in strict confidence, and will not use or disclose in any way any of such Confidential Information without the prior express written consent of the Buyer Parties."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "66",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "The documents define Proprietary Information broadly to include technical information, but do not explicitly restrict it only to technical information.",
+    "quotes": [
+     "WHEREAS, during the performance of this Purchasing Frame Contract, it will become necessary for the Parties hereto to disclose to each other certain technical, financial or business information of a proprietary or confidential nature, hereinafter referred to as “Proprietary Information”; and",
+     "1. As used in this Agreement the term \"Proprietary Information\" shall mean any information or data disclosed by any Party to the other, pursuant to this Agreement, either in writing or orally, subject to the conditions set forth hereafter, and including without limitation any written or printed documents (plans, drawings, photographs, etc…), samples prototypes, models, technology, know-how, specifications, software, commercial or financial information or any means of disclosing such Proprietary Information that each Party may elect to use during the life of this Agreement."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "336",
+    "statement": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Sentence five indicates that returning documents may be necessary upon resignation or removal, which aligns with the requirement.",
+    "quotes": [
+     "This may include the return and/or distraction of documents, information, files, emails and the like that came to be in his/her possession during his/her tenure as a Board- and/or Committee member, upon resignation or removal from such a position."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "117",
+    "statement": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Sentence two explicitly allows disclosure to employees on a need-to-know basis.",
+    "quotes": [
+     "Recipient may disclose Confidential Information only to its employees, agents, consultants and contractors on a need-to-know basis, and only if such employees, agents, consultants and contractors have executed appropriate written agreements with Recipient sufficient to enable Recipient to enforce all the provisions of this Agreement."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "389",
+    "statement": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The documents state that GSEnergy agrees to maintain information in secrecy for seven years, but do not mention destruction or return upon termination.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "66",
+    "statement": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The documents describe conditions under which the receiving party has no obligations regarding Proprietary Information, not the right to create a copy.",
+    "quotes": [
+     "(a) has come into the public domain prior to, or after the disclosure thereof and in such case through no wrongful act of that receiving Party, or",
+     "(b) is already known to the receiving Party, as evidenced by written documentation in the files of the receiving Party, or",
+     "(c) has been lawfully received from a third party without restrictions or breach of this Agreement, or"
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "310",
+    "statement": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+    "expected": "missing",
+    "verdict": "met",
+    "reason": "The documents state that the Receiving Party shall not disclose any Sensitive Information without prior written approval of the Disclosing Party.",
+    "quotes": [
+     "Receiving Party shall not, without prior written approval of Disclosing Party, use for Receiving Party's own benefit, publish, copy, or otherwise disclose to others, or permit the use by others for their benefit or to the detriment of Disclosing Party, any Sensitive Information."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "51",
+    "statement": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The documents list circumstances under which information is not confidential, but do not mention the Receiving Party's right to create a copy.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "227",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "missing",
+    "reason": "The documents do not specify that Confidential Information must only include technical information.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "157",
+    "statement": "Some obligations of Agreement may survive termination of Agreement.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Sentence one explicitly states that the Receiving Party's duty to protect Confidential Information shall survive expiration or termination of this Agreement.",
+    "quotes": [
+     "The term of this Agreement is two (2) years from the Effective Date, provided that the Receiving Party's duty to protect the Disclosing Party's Confidential Information shall survive expiration or termination of this Agreement and shall expire five (2) years from the date of disclosure."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "42",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "missing",
+    "reason": "The documents list types of information that are *not* confidential, but do not explicitly define what *is* confidential information.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "11",
+    "statement": "Receiving Party shall not reverse engineer any objects which embody Disclosing Party's Confidential Information.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The documents do not explicitly state that the Receiver will not reverse engineer objects.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "8",
+    "statement": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+    "expected": "missing",
+    "verdict": "conflict",
+    "reason": "The document explicitly states that the Recipient agrees not to share the Confidential Information with any Third Party.",
+    "quotes": [
+     "No Use: Recipient agrees not to use the Confidential Information in any way or under any circumstances share the same, in writing or through any other means, with any Third Party."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "11",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "conflict",
+    "verdict": "met",
+    "reason": "The definition of Confidential Information explicitly covers various types of information, implying identification.",
+    "quotes": [
+     "The term “Confidential Information” means any and all tangible and intangible information disclosed to Receiver in oral, written, graphic, recorded, photographic, any machine-readable or in any other medium or form relating to the intellectual property, management, operations, products, inventions, suppliers, customers, financials of VIDAR or any present or contemplated project, contract or relationship between VIDAR and Receiver, including without limitation, any and all plans, Intellectual Property (defined below), know-how, computer programs, software (source and object code), algorithms, computer processing systems, techniques, methodologies, formulae, compilations of information, designs, drawings, schematics, analyses, evaluations, formulations, ingredients, samples, processes, machines, prototypes, mock-ups, product performance data, proposals, job notes, reports, records, specifications, manuals, supplier and customer lists and information, licenses, the prices it obtains or has obtained for the licensing of its software products and services, purchase and sales records, marketing information or any other information concerning the business and goodwill of VIDAR and any information which is identified as being of a confidential or proprietary nature or should be considered confidential under the circumstances."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "59",
+    "statement": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The documents state that disclosures are strictly limited to the stated purpose, which meets the requirement.",
+    "quotes": [
+     "The Buyer acknowledges and agrees that the sole reason for, and the sole purpose of, any disclosures of Confidential Information and/or Confidential Material by Aldes, the Business/es and/or the Seller/s is strictly limited to that stated in clauses 2.1 and 2.2 above (the “Purpose”).",
+     "2.2"
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "336",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "missing",
+    "verdict": "conflict",
+    "reason": "The documents state that external consultants present during in-camera sessions may be required to preserve confidentiality, which does not explicitly grant permission to share information with third parties.",
+    "quotes": [
+     "External consultants present during such in camera sessions may be required to preserve the confidentiality of discussions during such a session."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "97",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "missing",
+    "verdict": "conflict",
+    "reason": "The documents define broad categories of sensitive but unclassified information rather than restricting disclosure solely to technical information.",
+    "quotes": [
+     "As used in this Agreement, sensitive but unclassified information is an over-arching term that covers any information, not otherwise indicated above, which the loss of, misuse of, or unauthorized access to or modification of could adversely affect the national interest or the conduct of Federal programs, or the privacy to which individuals are entitled under Section 552a of Title 5, as amended, but which has not been specifically authorized under criteria established by an Executive Order or an Act of Congress to be kept secret in the interest of national defense or foreign policy.",
+     "This includes information categorized by DHS or other government agencies as: For Official Use Only (FOUO); Official Use Only (OUO); Sensitive Homeland Security Information (SHSI); Limited Official Use (LOU); Law Enforcement Sensitive (LES); Safeguarding Information (SGI); Unclassified Controlled Nuclear Information (UCNI); and any other identifier used by other government agencies to categorize information as sensitive but unclassified."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "129",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "missing",
+    "verdict": "partly",
+    "reason": "The documents state the Receiving Party shall take reasonable measures to protect secrecy, but do not explicitly state that all Confidential Information must be expressly identified by the Disclosing Party.",
+    "quotes": [
+     "The Receiving Party shall take all reasonable measures to protect the secrecy of and avoid disclosure or improper use of the Material, to prevent the material from falling into the public domain, and to protect it from falling into the possession of Third Parties."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "51",
+    "statement": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The documents state exceptions for confidentiality obligations but do not explicitly confirm the Receiving Party's right to retain information after return or destruction.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "293",
+    "statement": "Some obligations of Agreement may survive termination of Agreement.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The document explicitly states that the obligation of confidentiality and non-use does not apply to certain information, but does not address the survival of other obligations.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "8",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "conflict",
+    "verdict": "missing",
+    "reason": "The documents do not explicitly state that all Confidential Information shall be expressly identified by the Disclosing Party.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "36",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "missing",
+    "reason": "The documents do not explicitly state that Confidential Information must only include technical information.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "600",
+    "statement": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The documents explicitly state that copying or reproducing information requires express written authorization from Raphael.",
+    "quotes": [
+     "agrees not to copy, reprint or disseminate the publications, or any information concerning the publication including the articles, graphics or contents without express written authorization from Raphael.",
+     "The List will not be reproduced, transferred, or conveyed to any 3rd party without prior written authorization by Raphael."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "546",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "met",
+    "verdict": "partly",
+    "reason": "The documents show efforts to obtain protective orders for confidential treatment, which relates to sharing, but do not explicitly grant permission to share with third parties.",
+    "quotes": [
+     "(iv) except in the case of public disclosure with respect to any discussions or negotiations concerning a possible Transaction which is required by reason of securities laws or similar requirements related to general disclosure, if so requested by the other party, exercise its commercially reasonable efforts to obtain a protective order or other reliable assurance that confidential treatment will be accorded to such information (and, in any event, if applicable, such party will reasonably cooperate with the other party to obtain such a protective order or other assurance), such efforts to obtain a protective order or confidential treatment to be at the other (requesting) party’s expense."
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "157",
+    "statement": "Confidential Information may include verbally conveyed information.",
+    "expected": "met",
+    "verdict": "missing",
+    "reason": "The requirement is about verbally conveyed information, but the provided text defines what Confidential Information is and conditions for disclosure, not specifically the verbal aspect.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "38",
+    "statement": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+    "expected": "missing",
+    "verdict": "met",
+    "reason": "The documents state that jointly developed information shall be protected and the Recipient must take steps to protect confidentiality.",
+    "quotes": [
+     "(d) jointly or individually developed by State and/or Recipient shall be protected and maintained by the Recipient on a confidential basis and the Recipient shall not use any of the Confidential Information for any purposes (other than as permitted by this Agreement).",
+     "The Recipient shall refrain from directly or indirectly disclosing any of the Confidential Information to any person, firm, fund, or entity, or knowingly making any Confidential Information available to any others for any use (other than as permitted by this Agreement).",
+     "(c) Take such steps to protect the confidentiality of the Confidential Information as may be taken to protect the Recipient's own confidential materials, but in no event shall the Recipient use less than a reasonable degree of care."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "127",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "conflict",
+    "verdict": "met",
+    "reason": "The document defines 'Confidential Information' broadly, which satisfies the requirement to expressly identify it.",
+    "quotes": [
+     "\"Confidential Information\" of a disclosing party (\"Discloser\") means the following, regardless of its form and including copies made by the receiving party (\"Recipient\"), whether the Recipient becomes aware of it before or after the date of this Agreement:"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "432",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "The documents detail restrictions on disclosing various types of confidential information, but do not explicitly limit what is considered 'technical information'.",
+    "quotes": [
+     "(i) the know-how, trade secrets, intellectual property rights, marketing and operating techniques, contacts, customers, suppliers, technology and other aspects of the business of the Target Company and the Related Entities have been, and hereafter will be, of value to the Acquiror, the Target Company and the Related Entities and have provided, and hereafter will provide, the Acquiror, the Target Company and the Related Entities with substantial competitive advantage in the operation of their businesses;"
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "41",
+    "statement": "Some obligations of Agreement may survive termination of Agreement.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The documents do not explicitly state that obligations survive termination.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "68",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "missing",
+    "reason": "The documents state what Confidential Information does not include, but do not explicitly state what it must include.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "392",
+    "statement": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The documents allow the Recipient's counsel to retain a single copy of Confidential Information for specific legal purposes.",
+    "quotes": [
+     "Upon written demand by Discloser at any time, Recipient shall return promptly to Discloser or destroy, at Recipient's option, all tangible materials that disclose or embody Confidential Information except that Recipient's counsel may, upon written notice to Disclosure's counsel, retain a single copy of Confidential Information in its records solely for use in dispute resolution or as otherwise required by law."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "24",
+    "statement": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Clause 4.1 states that disclosure is only to personnel required to consider the information for the Purpose.",
+    "quotes": [
+     "4.1 A Receiving Party shall only disclose or reveal any Conﬁdential Information disclosed to it to those of its Personnel who are required in the course of their duties to receive and consider the same in so far as is necessary to fulﬁl the Purpose."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "18",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "missing",
+    "verdict": "partly",
+    "reason": "The documents define Confidential Information broadly but do not explicitly state that it must be expressly identified by the Disclosing Party.",
+    "quotes": [
+     "Businesses or area of interest ……………………………….……………………………………………………………..",
+     "I acknowledge that The Business Partnership has provided, and/or has agreed to provide in the future, to me information of a confidential or proprietary nature (the Confidential Information) Confidential Information shall mean any information or data relating to any clients of The Business Partnership business or affairs disclosed whether in writing, orally or by any other means."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "596",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "missing",
+    "verdict": "conflict",
+    "reason": "The documents state that personnel shall not communicate or divulge proprietary information in competition with the business, which is a restriction on sharing.",
+    "quotes": [
+     "c. Seller, Key Personnel and Shareholder covenant and agree that each shall not for a period of one (1) year, communicate or divulge to, or use for the benefit of itself or any other person, firm, association or corporation, any information in any way relating to the Proprietary Property, in competition with the business of the Company."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "181",
+    "statement": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The documents focus on not copying or disclosing Confidential Information, not on the Receiving Party creating copies.",
+    "quotes": [
+     "2.1.1. to keep the Confidential Information of the other strictly confidential and not copy, supply or make the same available to any person other than as permitted in Clauses 2.1.2 and 2.1.3 below;",
+     "2.1.2. to use the Confidential Information of the other solely in, and to the extent necessary for the Purpose and not to copy or use any Confidential Information of the other save to the extent necessary for the Purpose;",
+     "2.1.3. not to disclose any Confidential Information to any person or entity other than to such of its employees who need to know for the Purpose (“Permitted Disclosees”), provided that the Receiving Party shall ensure that its Permitted Disclosees keep all Confidential Information confidential and only use it on the terms of this Agreement, as if such Permitted Disclosees were party to this Agreement."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "361",
+    "statement": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+    "expected": "missing",
+    "verdict": "met",
+    "reason": "The documents state that Confidential Information includes information of third parties in VELCO’s possession that VELCO is obligated to keep confidential.",
+    "quotes": [
+     "It includes information of third parties in VELCO’s possession that VELCO is obligated to keep confidential."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "555",
+    "statement": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+    "expected": "met",
+    "verdict": "missing",
+    "reason": "The documents discuss confidentiality and disclosure restrictions but do not explicitly state that the Receiving Party shall not use Confidential Information for unauthorized purposes.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "11",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "met",
+    "verdict": "partly",
+    "reason": "The documents show that Confidential Information can be disclosed to a third party under certain conditions.",
+    "quotes": [
+     "(e) is disclosed to a third party by VIDAR without restrictions against non-disclosure similar to those contained in this Agreement;",
+     "Receiver will not disclose Confidential Information to any party who do not meet the preceding requirements."
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "354",
+    "statement": "Receiving Party shall not reverse engineer any objects which embody Disclosing Party's Confidential Information.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The documents restrict the use of Confidential Information for a 'Permitted Purpose' and require prior written approval for other uses, but do not explicitly mention reverse engineering.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "74",
+    "statement": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+    "expected": "missing",
+    "verdict": "conflict",
+    "reason": "The documents prohibit the VENDOR from disclosing or permitting disclosure of Confidential Information to any other person or entity without express written consent.",
+    "quotes": [
+     "Neither VENDOR nor any of its employees, agents, contractors, or subcontractors shall sell, release, transfer, reprint, duplicate, recreate, disclose or permit the disclosure to any other person or entity of any of the Confidential Information or of any files, compilation, study, report, or analysis or data base containing, based on, or derived from the Confidential Information without the express written consent of UNIVERSITY and in full compliance with applicable state and federal privacy laws."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "552",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "conflict",
+    "verdict": "met",
+    "reason": "The first sentence defines 'Confidential Information' broadly, which implies identification.",
+    "quotes": [
+     "1. “Confidential Information” shall mean the Purpose (including the contemplated transaction), identity of, and any discussions or negotiations between, the Parties, existence of this Agreement, and any and all information whether in oral, written, graphic or electronic form, including but not limited to, data, know-how and any and all subject matter (whether patentable or not, including without limitation any derivatives thereof) pertaining to Verenium’s research, financial data, sales information, inventions, development, materials, technology, trade secrets, work in process, marketing, business plans, regulatory information and strategies, scientific, engineering and/or manufacturing processes or equipment, protocols, assays, strains, compounds, genes, gene pathways, enzymes, peptides, the commercial applications of genes, gene pathways, enzymes, peptides, accessing microbial diversity, manipulating and modifying genes and gene pathways, identifying bioactive compounds through recombinant techniques and any other elements of Verenium’s business which Verenium considers to be of value, including its present or future products, projections, sales, pricing, customers, employees, investors and contractual relationships."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "21",
+    "statement": "Confidential Information may include verbally conveyed information.",
+    "expected": "met",
+    "verdict": "missing",
+    "reason": "The documents define Confidential Information but do not explicitly state that verbally conveyed information is included.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "591",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "missing",
+    "reason": "The provided sentences do not mention what constitutes confidential information or its allowed content.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "429",
+    "statement": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+    "expected": "missing",
+    "verdict": "met",
+    "reason": "The documents state that the receiving party may request the return or destruction of Confidential Information upon termination.",
+    "quotes": [
+     "(c) rightfully known to the receiving party without any limitation on use or disclosure prior to its receipt from the disclosing party"
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "22",
+    "statement": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+    "expected": "missing",
+    "verdict": "met",
+    "reason": "Sentence one explicitly states the obligation to return information and confirm destruction of computerized copies.",
+    "quotes": [
+     "Either Party shall, upon 30 days written request by the other Party, return to the other party all Confidential Information which the latter has disclosed to the former, together with all copies or reproductions thereof together with a confirmation in writing that the Confidential Information in computerized form has been destroyed."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "83",
+    "statement": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+    "expected": "met",
+    "verdict": "partly",
+    "reason": "The documents establish the confidential nature of information and prohibit unauthorized disclosure, but do not explicitly address the disclosure of the agreement's agreement or negotiation.",
+    "quotes": [
+     "WHEREAS, the Parties recognize the confidential nature of the information and that disclosure or unauthorized use of such information to or by third parties could result in damage to Minnesota Power and its customers;",
+     "Power hereby acknowledge that unauthorized disclosure or use of the Information may result in irreparable harm to Minnesota Power."
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "24",
+    "statement": "Receiving Party may independently develop information similar to Confidential Information.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Sentence [3] states that information was otherwise independently acquired or developed by the Receiving Party.",
+    "quotes": [
+     "(d) was otherwise independently acquired or developed by the Receiving Party without violating its obligations hereunder."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "83",
+    "statement": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+    "expected": "conflict",
+    "verdict": "met",
+    "reason": "The agreement specifies that nondisclosure provisions remain in effect for a certain period or as long as the information is confidential.",
+    "quotes": [
+     "Notwithstanding the Parties entering into any further agreement or arrangement, or any other event or occurrence, the provisions of this Agreement relating to nondisclosure (including the provisions relating to the breach of this Agreement) or use of the Information shall remain in full force and effect for ________ years or as long as the Information is confidential and non-public, whichever is less, unless otherwise agreed to in writing by the Parties hereto."
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "21",
+    "statement": "Receiving Party shall not solicit some of Disclosing Party's representatives.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The documents state that the Receiving Party must ensure its Representatives comply with confidentiality obligations, but do not explicitly state that the Receiving Party shall not solicit representatives.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "24",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "missing",
+    "reason": "The documents state that the Receiving Party shall treat and safeguard all Confidential Information as private and confidential, but do not explicitly limit the *type* of information to technical information.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "67",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The documents define Confidential Information broadly to include various forms of information beyond just technical information.",
+    "quotes": [
+     "1.2 “Confidential Information” shall mean all information provided by Disclosing Party with respect to the Invention regardless of whether it is written, oral, audio tapes, video tapes, computer discs, machines, prototypes, designs, specifications, articles of manufacture, drawings, human or machine readable documents.",
+     "design or creation of any method, system, apparatus or device similar to any method, system, apparatus or device embodied in the Confidential Information unless expressly authorized in writing by Disclosing Party; and"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "21",
+    "statement": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The documents explicitly allow sharing of Confidential Information with Representatives.",
+    "quotes": [
+     "a) to its and its Affiliate’s Representatives, provided always that the Receiving Party procures that such Representatives shall comply with the confidentiality obligations as set out in clause 3 of this Agreement, and the Receiving Party agrees to be liable for the actions or omissions of such Representatives in relation to the Confidential Information as if they were the actions or omissions of the Receiving Party; and"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "296",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The documents explicitly state that disclosure to any third party requires prior written consent.",
+    "quotes": [
+     "The party receiving Confidential Information (the “Receiving Party”) shall not disclose Confidential Information to any third party without the prior written consent of the party disclosing such confidential information (the “Disclosing Party”) and shall restrict dissemination of Confidential Information within its own organization to those employees who have a need to have access to the Confidential Information."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "24",
+    "statement": "Receiving Party shall not solicit some of Disclosing Party's representatives.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The document states that the Receiving Party shall not solicit, but the sentence is incomplete.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "127",
+    "statement": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+    "expected": "missing",
+    "verdict": "met",
+    "reason": "The documents state the Recipient must return all Confidential Information within 7 days of a written request by the Discloser.",
+    "quotes": [
+     "Within 7 days of a written request by the Discloser, the Recipient must return all Confidential Information, and provide a signed certificate stating that all Confidential Information in the Recipient's possession or control has been returned."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "412",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "The documents define Confidential Information broadly, but do not explicitly limit it only to technical information.",
+    "quotes": [
+     "NOTWITHSTANDING THE ABOVE, HOWEVER, NO INFORMATION CONSTITUTES CONFIDENTIAL INFORMATION IF IT IS GENERIC INFORMATION OR GENERAL KNOWLEDGE WHICH COVENANTOR WOULD HAVE LEARNED IN",
+     "LAWFULLY AVAILABLE TO COVENANTOR FROM A SOURCE OTHER THAN THE COMPANY, OR IF IT"
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "25",
+    "statement": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+    "expected": "missing",
+    "verdict": "met",
+    "reason": "The documents state that information can become available from other sources or be required to be retained by law, which addresses retention.",
+    "quotes": [
+     "4. All Information exchanged between the Parties pursuant to this Agreement shall upon respective request of the Disclosing Party either be returned to the Disclosing Party or be destroyed.",
+     "On request the Receiving Party shall supply a written certificate signed by any of its directors confirming the destruction of the Information.",
+     "III. becomes available to the Receiving Party (as can be demonstrated by the Receiving Party´s written records or other reasonable evidence) from a source other than the Disclosing Party, which source is not bound by any obligation of confidentiality to the Disclosing Party in relation to such Information; or"
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "212",
+    "statement": "Some obligations of Agreement may survive termination of Agreement.",
+    "expected": "met",
+    "verdict": "partly",
+    "reason": "The documents mention retaining confidential information under applicable laws, which relates to obligations surviving termination.",
+    "quotes": [
+     "Notwithstanding the foregoing, Recipient may retain copies of Confidential Information that it reasonably believes it is required to retain under applicable laws, banking regulations and internal policies of which relate to any services provided to the Disclosing Party."
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "387",
+    "statement": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+    "expected": "missing",
+    "verdict": "conflict",
+    "reason": "The documents state that the Recipient has no right, title, interest or license whatsoever in the Information or Items.",
+    "quotes": [
+     "Nothing herein shall confer upon Recipient any right, title, interest or license whatsoever in or to any Information or Items."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "55",
+    "statement": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Sentence one explicitly states that Confidential Information may only be used for fulfilling obligations and activities within the scope of mutual cooperation.",
+    "quotes": [
+     "(a) Confidential Information of each party (“Disclosing Party”) may be used by the other party (“Receiving Party”) solely for the purpose of fulfilling obligatons and activities within the scope of the Parties mutual cooperation and must not be used for any other purpose (“Purpose”)."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "558",
+    "statement": "Receiving Party shall not solicit some of Disclosing Party's representatives.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The documents do not mention any obligation regarding the solicitation of Disclosing Party's representatives.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "11",
+    "statement": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The documents state that information can be provided to personnel who have a need to know, which covers sharing with employees.",
+    "quotes": [
+     "(iii) provide such information only to those of its personnel who:",
+     "(y) have a need to know the same to further VIDAR’s interests; and"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "591",
+    "statement": "Some obligations of Agreement may survive termination of Agreement.",
+    "expected": "met",
+    "verdict": "missing",
+    "reason": "The agreement's termination is specified, but there is no explicit clause detailing which obligations survive termination.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "451",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "The documents define Confidential Information broadly without explicitly limiting it only to technical information.",
+    "quotes": [
+     "1. Confidential Information.",
+     "The \"Confidential Information\" of the respective pathos disclosed under this Agreement is described as follows:"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "451",
+    "statement": "Some obligations of Agreement may survive termination of Agreement.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The documents explicitly state that confidentiality obligations survive termination.",
+    "quotes": [
+     "In the event of termination of this Agreement, all obligations of confidentiality shall survive and continue to bind Recipient in accordance with their terms.",
+     "This Section shall survive termination of this Agreement."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "42",
+    "statement": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+    "expected": "met",
+    "verdict": "conflict",
+    "reason": "The document restricts disclosure to third parties upon transfer of the agreement, which does not explicitly allow acquiring similar information.",
+    "quotes": [
+     "If one of us transfers this agreement, we will not disclose the other's confidential information to the transferee without the other's consent."
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "496",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The documents define Confidential Information broadly, not limiting it only to technical information.",
+    "quotes": [
+     "(a) \"Confidential Information\" means nonpublic information that a party to this Agreement (\"Disclosing Party\") designates as being confidential to the party that receives such information (\"Receiving Party\") or which, under the circumstances surrounding disclosure ought to be treated as confidential by the Receiving Party."
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "357",
+    "statement": "Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The documents state that the Receiving Party shall give immediate notice of any such request for disclosure.",
+    "quotes": [
+     "e. is required to be disclosed by law, provided however that the Receiving Party shall give immediate notice of any such request for disclosure and cooperate with the Disclosing Party in its efforts to obtain a protective order or other protection from the requirement or consequences of disclosure."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "18",
+    "statement": "Receiving Party shall not solicit some of Disclosing Party's representatives.",
+    "expected": "missing",
+    "verdict": "met",
+    "reason": "Sentence two explicitly states that the individual will not attempt to contact employees of any client.",
+    "quotes": [
+     "I will not attempt to contact the employees, customers, creditors, suppliers or landlords of any client of The Business Partnership at any time."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "11",
+    "statement": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+    "expected": "missing",
+    "verdict": "met",
+    "reason": "Sentence eight explicitly states that the Receiver will not disclose Confidential Information to any party who do not meet the preceding requirements, which includes the requirement to not disclose the agreement details.",
+    "quotes": [
+     "Receiver will not disclose Confidential Information to any party who do not meet the preceding requirements."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "97",
+    "statement": "Receiving Party may independently develop information similar to Confidential Information.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The documents discuss access and protection obligations but do not mention the Receiving Party's ability to independently develop similar information.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "395",
+    "statement": "Receiving Party shall not solicit some of Disclosing Party's representatives.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Sentence 13 explicitly prohibits soliciting or inducing employees of CompuCom.",
+    "quotes": [
+     "(a) Seller agrees that during the Non-Competition Period Seller will not, and will not permit any of its Subsidiaries to:"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "18",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The documents state that Confidential Information includes any information or data relating to clients, which is broader than just technical information.",
+    "quotes": [
+     "I fully understand and agree that all information relating to any client of The Business Partnership and supplied to me will be kept strictly confidential.",
+     "I acknowledge that The Business Partnership has provided, and/or has agreed to provide in the future, to me information of a confidential or proprietary nature (the Confidential Information) Confidential Information shall mean any information or data relating to any clients of The Business Partnership business or affairs disclosed whether in writing, orally or by any other means."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "38",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The definition of Confidential Information includes both technical and non-technical information, which violates the requirement.",
+    "quotes": [
+     "As used in this Agreement, \"Confidential Information\" shall mean any and all technical and non-technical information about State, including, but not limited to data and information processed by State in connection with evaluating the Services."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "22",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "Sentence four explicitly states the Receiving Party will not disclose Confidential Information to any third party except where compelled by law or regulation.",
+    "quotes": [
+     "a) that it shall treat the Confidential Information directly or indirectly disclosed to it by the Disclosing Party as strictly confidential and will not without obtaining the prior written consent of the Disclosing Party disclose any part of the Confidential Information to any third party, except where compelled by law or regulation;"
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "21",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "met",
+    "verdict": "partly",
+    "reason": "The documents state that Representatives may receive the information, but do not explicitly confirm sharing with consultants, agents, or professional advisors.",
+    "quotes": [
+     "a) to its and its Affiliate’s Representatives, provided always that the Receiving Party procures that such Representatives shall comply with the confidentiality obligations as set out in clause 3 of this Agreement, and the Receiving Party agrees to be liable for the actions or omissions of such Representatives in relation to the Confidential Information as if they were the actions or omissions of the Receiving Party; and"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "8",
+    "statement": "Agreement shall not grant Receiving Party any right to Confidential Information.",
+    "expected": "missing",
+    "verdict": "met",
+    "reason": "The documents state that the Recipient agrees not to share the Confidential Information with any Third Party and agrees to use best efforts to prevent disclosure.",
+    "quotes": [
+     "2. Confidentiality:",
+     "No Use: Recipient agrees not to use the Confidential Information in any way or under any circumstances share the same, in writing or through any other means, with any Third Party.",
+     "2.2 No Unauthorized Disclosure: Recipient agrees to use its best efforts to prevent and protect the Confidential Information, or any part thereof, from disclosure to any person(s) or entity (ies), even if authorized or directed under any law, without the express permission of the Discloser."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "446",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The documents show an agreement restricting disclosure of trade secrets, not explicitly granting permission to share with third parties.",
+    "quotes": [
+     "NAVIDEC, INCORPORATED",
+     "____________________ , agrees that, in consideration for being shown or told about certain trade secrets or property belonging to Navidec, Incorporated, ____________________, shall not disclose or cause to be disclosed, disseminated or distributed any information concerning said trade secret or property to any person, entity, business or other individual or company without the prior written permission of Navidec, Incorporated."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "606",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "conflict",
+    "verdict": "met",
+    "reason": "The documents define what Confidential Information is and state that it must be identified as confidential or proprietary at the time of disclosure.",
+    "quotes": [
+     "2. As used herein, “Confidential Information” shall mean all information furnished by the Disclosing Party or its Representatives (defined below) to the Receiving Party or its Representatives, whether orally, in writing, electronically or in other tangible form, and identified as confidential or proprietary at the time of disclosure by the Disclosing Party or otherwise disclosed in a manner such that a reasonable person would understand its confidential nature, including but not limited to, information that is related to:",
+     "Where the Confidential Information has not been reduced to written or other tangible form at the time of disclosure, and such disclosure is made orally or visually, the Disclosing Party agrees to identify it as confidential or proprietary at the time of disclosure.",
+     "Any reproduction of any Confidential Information of a Disclosing Party shall remain the property of the Disclosing Party and shall contain any and all confidential or proprietary notices or legends which appear on the original."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "6",
+    "statement": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Sentence three states that each party is responsible for breaches by employees, which implies a scope for sharing.",
+    "quotes": [
+     "Each Party shall be responsible for any breach of this Agreement by such Party, its employees, agents, officials, representatives or consultants acting within the scope of their engagement or employment."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "429",
+    "statement": "Receiving Party may independently develop information similar to Confidential Information.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Sentence two explicitly states that information can be independently developed by employees of the receiving party.",
+    "quotes": [
+     "(d) independently developed by employees of the receiving party; or"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "36",
+    "statement": "Some obligations of Agreement may survive termination of Agreement.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The documents state that obligations continue for five years from termination, which satisfies the requirement.",
+    "quotes": [
+     "The obligations of each Party shall, notwithstanding any earlier termination of negotiations or discussions between the Parties in relation to the Purpose, continue for a period of five (5) years from the termination of this Agreement."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "471",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "conflict",
+    "verdict": "missing",
+    "reason": "The documents discuss the disclosure of confidential information but do not explicitly address the Receiving Party's right to share it with third parties.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "22",
+    "statement": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+    "expected": "met",
+    "verdict": "conflict",
+    "reason": "The documents focus on confidentiality and use restrictions, not the right to create copies.",
+    "quotes": [
+     "a) that it shall treat the Confidential Information directly or indirectly disclosed to it by the Disclosing Party as strictly confidential and will not without obtaining the prior written consent of the Disclosing Party disclose any part of the Confidential Information to any third party, except where compelled by law or regulation;"
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "21",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "The documents define what Confidential Information is and what it does not include, but do not explicitly limit it only to technical information.",
+    "quotes": [
+     "c) all confidential or proprietary information relating to: the business, affairs, customers, clients, suppliers, plans, business opportunities, finances, pricing, operations, processes, product information, techniques, know-how, technical information, design, trade secrets and findings or analysis derived from Confidential Information, whether in tangible or intangible form.",
+     "2.2. Confidential Information does not include information which:"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "296",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "The documents state that Confidential Information includes terms and conditions of the Agreement, which is a form of confidential information.",
+    "quotes": [
+     "In addition, Confidential Information shall include all terms and conditions of this Agreement including the fact that the parties are having discussions in order to determine the feasibility of a commercial relationship."
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "55",
+    "statement": "Agreement shall not grant Receiving Party any right to Confidential Information.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Sentence ten establishes a five-year period where the Receiving Party must hold information in confidence without prior written consent.",
+    "quotes": [
+     "For a period of five (5) years following the date of disclosure by Disclosing Party, Receiving Party will hold Disclosing Party’s Confidential Information in strictest confidence and must not use or disclose Disclosing Party’s Confidential Information without the prior written consent of Disclosing Party, which consent will not be unreasonably withheld or delayed."
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "36",
+    "statement": "Receiving Party shall not reverse engineer any objects which embody Disclosing Party's Confidential Information.",
+    "expected": "missing",
+    "verdict": "met",
+    "reason": "Sentence 10 explicitly prohibits copying, disclosing, or making available Confidential Information to any third party without written consent.",
+    "quotes": [
+     "(d) not at any time, whether the negotiations proceed or not, to copy, disclose or otherwise make available to any third party without the written consent of the Disclosing Party, any of the Confidential Information of the Disclosing Party other than to its Representatives who are required for the Purpose to receive and consider the Confidential Information provided that the Recipient Party informs its Representatives of the confidential nature of the Confidential Information before disclosure and procures that its Representatives shall, in relation to any Confidential Information disclosed to them, comply with this Agreement as if they were the Recipient Party and the Recipient Party shall at all times be liable for the failure of any Representative to comply with the terms of this Agreement;"
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "11",
+    "statement": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The documents explicitly state that the Receiver shall use the Confidential Information only for the purposes as expressly directed by VIDAR.",
+    "quotes": [
+     "(ii) use the Confidential Information only for the purposes as expressly directed by VIDAR; and",
+     "Receiver will not disclose Confidential Information to any party who do not meet the preceding requirements."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "389",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "The documents require prior written approval and satisfactory NDAs before disclosing Information to individuals not employed by GSEnergy.",
+    "quotes": [
+     "3. If GSEnergy desires to use individuals not employed by GSEnergy, GSEnergy shall not disclose Information to these individuals without obtaining prior written approval from the Company and having appropriate non-disclosure agreements signed in form and substance satisfactory to the Company."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "361",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The documents explicitly allow disclosure to employees or contractors under certain conditions.",
+    "quotes": [
+     "The foregoing notwithstanding, the Recipient may disclose classified information to its employees or contractors (hereafter Representatives) to the extent each such Representative has a need to know such information to conduct the work referenced in the Whereas clauses, and shall comply with Recipient’s obligations under this Agreement."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "301",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "Sentence 2.1.1 explicitly states the Recipient undertakes not to disclose Confidential Information to any third party.",
+    "quotes": [
+     "2.1.1 Receive and keep the Confidential Information secret and confidential and not disclose such Confidential Information to any third party;"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "53",
+    "statement": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+    "expected": "missing",
+    "verdict": "met",
+    "reason": "The documents state the Receiving Party shall return or destroy Information upon request and direction.",
+    "quotes": [
+     "d. at the request and direction of the Disclosing Party, and without delay, return or destroy any Information provided to it pursuant to this Agreement and any copies of such Information, except that one copy may be kept by the Receiving Party for archival purposes and for the purpose of defending itself against any claims arising in connection with this Agreement."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "18",
+    "statement": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+    "expected": "missing",
+    "verdict": "partly",
+    "reason": "The documents state the recipient will not disclose confidential information and will not approach the owner or business, but not explicitly that the agreement was not agreed or negotiated.",
+    "quotes": [
+     "I agree that in respect of the Confidential Information received from The Business Partnership I will:",
+     "Treat it as confidential and make no copies thereof not disclose it to any third party without the prior written consent of The Business Partnership and use it solely for the purpose as agreed between parties",
+     "The Sales Particulars you will receive, and any subsequent commercial information relating to this business, are supplied on the strict understanding that it should be kept confidential and must not be copied or supplied to a third party without the consent of The Business Partnership (TBP)."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "387",
+    "statement": "Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The documents state that the recipient agrees to provide prompt notice if required by legal or civil proceeding to disclose information.",
+    "quotes": [
+     "In the event you are required by any legal or civil proceeding to disclose the Information or Items to a third party, you agree to provide prompt notice to the Disclosing Party, so that we might attempt to secure an appropriate protective order, or waive your compliance with this Agreement."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "301",
+    "statement": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The documents state the use of Confidential Information is limited to the Permitted Purpose and the Recipient undertakes not to disclose it to any third party.",
+    "quotes": [
+     "Use the Confidential Information only for the Permitted Purpose; and",
+     "The Recipient undertakes to the Discloser to:",
+     "2.1.1 Receive and keep the Confidential Information secret and confidential and not disclose such Confidential Information to any third party;"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "585",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "conflict",
+    "verdict": "missing",
+    "reason": "The documents define 'Confidential Information' broadly but do not explicitly state that it must be expressly identified by the Disclosing Party.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "22",
+    "statement": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+    "expected": "met",
+    "verdict": "missing",
+    "reason": "The documents state the Receiving Party shall notify the Disclosing Party if Confidential Information is disclosed to unauthorized persons, but do not explicitly state that the Receiving Party may share it with its own employees.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "138",
+    "statement": "Confidential Information may include verbally conveyed information.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The documents do not explicitly state that verbally conveyed information is included in Confidential Information.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "544",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The documents define Confidential Information broadly, including non-technical aspects, and do not explicitly limit it only to technical information.",
+    "quotes": [
+     "1. For purposes of this Agreement, “Confidential Information” means, with respect to either party, any and all information in written, representational, electronic, verbal or other form relating directly or indirectly to the present or potential business, operation or financial condition of or relating to the disclosing party (including, but not limited to, information identified as being proprietary and/or confidential or pertaining to, pricing, marketing plans or strategy, volumes, services rendered, customers and suppliers lists, financial or technical or service matters or data, employee/agent/ consultant/officer/director related personal or sensitive data and any information which might reasonably be presumed to be proprietary or confidential in nature) excluding any such information which",
+     "The parties shall use the Confidential Information only for the limited purpose of the parties discussing the possibility of offering the services jointly to the carriers/operators in the American region and for no other purpose whatsoever."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "25",
+    "statement": "Receiving Party may independently develop information similar to Confidential Information.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Sentence two explicitly states that 'iv. is independently developed by the Receiving Party', which directly addresses the requirement.",
+    "quotes": [
+     "iv. is independently developed by the Receiving Party;"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "433",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The documents state that the party will hold in strict confidence and not disclose to any third party Confidential Information except as approved in writing by the other party.",
+    "quotes": [
+     "2. Each party agrees that at all times until termination or expiration of this Agreement it will hold in strict confidence and not disclose to any third party Confidential Information of the other, except as approved in writing by the other party to this Agreement, and will use the Confidential Information for no purpose other than evaluating or pursuing a business relationship with the other party to this Agreement."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "357",
+    "statement": "Some obligations of Agreement may survive termination of Agreement.",
+    "expected": "missing",
+    "verdict": "partly",
+    "reason": "The documents state that a party is relieved of its obligation if Confidential Information is explicitly approved for release by written authorization.",
+    "quotes": [
+     "4. Either party will be relieved of its obligation hereunder it, and to the extent, that Confidential Information is explicitly approved for release by written authorization of the Disclosing Party."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "48",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The documents define Confidential Information broadly as any information with commercial value or utility, not strictly technical information.",
+    "quotes": [
+     "For purposes of this Agreement, \"Confidential Information\" shall include all information or material that has or could have commercial value or other utility in the business in which Disclosing Party is engaged."
+    ],
+    "right_sentence": true
+   }
+  ]
+ },
+ {
+  "split": "test",
+  "model": "gemma4:e4b",
+  "scores": {
+   "questions": 120,
+   "right": 62,
+   "really_met": 40,
+   "found_met": 23,
+   "not_met": 80,
+   "false_proven": 4,
+   "table": {
+    "met": {
+     "missing": 6,
+     "check": 2,
+     "met": 23,
+     "partly": 8,
+     "conflict": 1
+    },
+    "conflict": {
+     "partly": 13,
+     "conflict": 14,
+     "missing": 8,
+     "check": 2,
+     "met": 3
+    },
+    "missing": {
+     "partly": 11,
+     "missing": 25,
+     "conflict": 2,
+     "check": 1,
+     "met": 1
+    }
+   },
+   "right_sentence": 51,
+   "sentence_expected": 66
+  },
+  "answers": [
+   {
+    "document": "476",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "The definition of Confidential Information is broad and does not restrict it to only technical information.",
+    "quotes": [
+     "1. \"Confidential Information\" shall mean all non-public proprietary information provided by the Furnishing Party to the Receiving Party, whether or not marked or otherwise specifically designated as confidential.",
+     "The term \"Confidential Information\" does not include information which"
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "429",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "The documents restrict disclosure to employees, parent company, and subsidiaries, and only allow disclosure to third parties under an NDA, which does not explicitly permit sharing with consultants, agents, or professional advisors.",
+    "quotes": [
+     "The receiving party will not disclose any of the disclosing party's Confidential Information to any employees or to any third parties except to the receiving party's employees, parent company and majority-owned subsidiaries who have a need to know and who agree to abide by nondisclosure terms at least as comprehensive as those set forth herein: provided that the receiving party will be liable for breach by any such entity.",
+     "However, unless at least one of the exceptions set for in Section 4 below has occurred, the receiving party will continue to treat such confidential Information as the confidential information of the disclosing party and only disclose any such Confidential Information to third parties under the terms of a non-disclosure agreement."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "23",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The definition of Confidential Information states it includes information regardless of whether it is identified as confidential or not.",
+    "quotes": [
+     "3.5. \"Confidential information\" means any information of whatever form relating to the Project or Discloser or any of its Affiliates or Clients, supplied or made available by Discloser or on its behalf to recipient or Recipient Representatives, copies of any such information regardless of whether such information is identified as confidential or not; and information regarding:"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "549",
+    "statement": "Agreement shall not grant Receiving Party any right to Confidential Information.",
+    "expected": "met",
+    "verdict": "missing",
+    "reason": "The provided sentences discuss ownership and restrictions on using Confidential Information by the Employee, but do not state that the Agreement itself grants no rights to the Receiving Party.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "38",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The document states that failure to mark information as confidential does not affect its status, which contradicts the requirement for express identification.",
+    "quotes": [
+     "Failure to mark any of the Confidential Information as confidential or proprietary shall not affect its status as Confidential Information."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "25",
+    "statement": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+    "expected": "missing",
+    "verdict": "partly",
+    "reason": "Sentence [1] states that information shall be returned or destroyed upon request of the Disclosing Party.",
+    "quotes": [
+     "4. All Information exchanged between the Parties pursuant to this Agreement shall upon respective request of the Disclosing Party either be returned to the Disclosing Party or be destroyed."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "392",
+    "statement": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+    "expected": "met",
+    "verdict": "missing",
+    "reason": "The document defines Confidential Information but does not explicitly permit sharing with employees.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "46",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The definition of Confidential Information includes financial, personnel, and commercial information, not just technical information.",
+    "quotes": [
+     "When used herein, Confidential Information shall mean any information and data (in electronic form, in hard copy or given verbally) of a confidential or proprietary nature which is disclosed by the Disclosing Party to the Receiving Party, including but not limited to, group corporate strategy and initiatives, customer information, Target information, proprietary technical, financial, personnel and/or commercial information with respect to the Proposed Transaction, Transnet or the Target and any information which is disclosed pursuant to this Agreement and marked “Confidential” by the Disclosing Party."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "55",
+    "statement": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+    "expected": "met",
+    "verdict": "check",
+    "reason": "The model said “Proven” but pointed to no sentence.",
+    "quotes": [],
+    "right_sentence": false
+   },
+   {
+    "document": "555",
+    "statement": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+    "expected": "missing",
+    "verdict": "partly",
+    "reason": "The document mentions turning over or destroying Proprietary Information upon request, but does not explicitly state this must happen upon termination of the Agreement.",
+    "quotes": [
+     "3. Promptly upon receipt of a written request by the Disclosing Party at any time (which will be effective if actually received or three days after mailed first class postage prepaid to the Receiving Party’s address herein), the Receiving Party will turn over to the Disclosing Party, or, at its sole discretion, destroy and certify to the Receiving party in writing the destruction of all Proprietary Information of the Disclosing Party and all documents or media containing any such Proprietary Information and any and all copies or extracts thereof; provided, however, the Company and its Representatives shall not be obligated to return or destroy Proprietary Information to the extent otherwise required by law, regulation, rule or practice governing professionals or any internal compliance policy or procedure required by law, regulation rule of practice governing professionals."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "429",
+    "statement": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The document states the receiving party is not liable for disclosure if rightfully received from a third party without confidentiality obligations.",
+    "quotes": [
+     "(b) rightfully received from a third party without any obligation of confidentiality"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "84",
+    "statement": "Receiving Party shall not solicit some of Disclosing Party's representatives.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The provided sentences discuss confidentiality, indemnification, and dispute resolution, but do not mention restrictions on soliciting representatives.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "190",
+    "statement": "Receiving Party may independently develop information similar to Confidential Information.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The document explicitly states that information independently developed by the recipient party without using the other party's information is not considered confidential.",
+    "quotes": [
+     "iv) independently developed by the recipient party without use of the other party's Information; or",
+     "x) independently developed by the recipient party without use of the other party's Information; or"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "181",
+    "statement": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Clause 2.1.3 explicitly permits disclosure to employees who need to know for the Purpose.",
+    "quotes": [
+     "2.1.3. not to disclose any Confidential Information to any person or entity other than to such of its employees who need to know for the Purpose (“Permitted Disclosees”), provided that the Receiving Party shall ensure that its Permitted Disclosees keep all Confidential Information confidential and only use it on the terms of this Agreement, as if such Permitted Disclosees were party to this Agreement."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "50",
+    "statement": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The documents do not mention the right to create copies of Confidential Information under certain circumstances.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "408",
+    "statement": "Receiving Party may independently develop information similar to Confidential Information.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The provided text defines Confidential Information but does not mention the Receiving Party's right to independently develop similar information.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "408",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The documents state that disclosure requires prior express written consent, but do not explicitly grant permission for sharing with third parties like consultants or advisors.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "66",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The definition of Proprietary Information includes financial and business information in addition to technical information.",
+    "quotes": [
+     "1. As used in this Agreement the term \"Proprietary Information\" shall mean any information or data disclosed by any Party to the other, pursuant to this Agreement, either in writing or orally, subject to the conditions set forth hereafter, and including without limitation any written or printed documents (plans, drawings, photographs, etc…), samples prototypes, models, technology, know-how, specifications, software, commercial or financial information or any means of disclosing such Proprietary Information that each Party may elect to use during the life of this Agreement."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "336",
+    "statement": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+    "expected": "met",
+    "verdict": "partly",
+    "reason": "Sentence 5 mentions the return and/or destruction of documents and information upon resignation or removal, which relates to termination.",
+    "quotes": [
+     "This may include the return and/or distraction of documents, information, files, emails and the like that came to be in his/her possession during his/her tenure as a Board- and/or Committee member, upon resignation or removal from such a position."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "117",
+    "statement": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The document states the Recipient may disclose information to its employees on a need-to-know basis.",
+    "quotes": [
+     "Recipient may disclose Confidential Information only to its employees, agents, consultants and contractors on a need-to-know basis, and only if such employees, agents, consultants and contractors have executed appropriate written agreements with Recipient sufficient to enable Recipient to enforce all the provisions of this Agreement."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "389",
+    "statement": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The provided sentences discuss confidentiality, disclosure exceptions, and governing law, but do not mention the requirement to destroy or return information upon termination.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "66",
+    "statement": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+    "expected": "conflict",
+    "verdict": "missing",
+    "reason": "The documents state that information shall be returned upon request, but do not explicitly grant permission to create copies in certain circumstances.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "310",
+    "statement": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The provided text focuses on confidentiality of Sensitive Information, not the non-disclosure of the agreement itself.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "51",
+    "statement": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The document lists exceptions to confidentiality obligations, but does not explicitly grant permission to create copies.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "227",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "check",
+    "reason": "The model said “Conflict” but pointed to no sentence.",
+    "quotes": [],
+    "right_sentence": false
+   },
+   {
+    "document": "157",
+    "statement": "Some obligations of Agreement may survive termination of Agreement.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Sentence [1] explicitly states that the Receiving Party's duty to protect Confidential Information shall survive expiration or termination.",
+    "quotes": [
+     "The term of this Agreement is two (2) years from the Effective Date, provided that the Receiving Party's duty to protect the Disclosing Party's Confidential Information shall survive expiration or termination of this Agreement and shall expire five (2) years from the date of disclosure."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "42",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "missing",
+    "reason": "The document lists types of information that are not confidential, but does not explicitly state that confidential information must *only* be technical information.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "11",
+    "statement": "Receiving Party shall not reverse engineer any objects which embody Disclosing Party's Confidential Information.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The provided sentences do not contain any clause prohibiting reverse engineering.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "8",
+    "statement": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+    "expected": "missing",
+    "verdict": "conflict",
+    "reason": "The agreement states the Recipient cannot share the information with any Third Party.",
+    "quotes": [
+     "No Use: Recipient agrees not to use the Confidential Information in any way or under any circumstances share the same, in writing or through any other means, with any Third Party."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "11",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "The definition of Confidential Information includes information that is identified as being of a confidential or proprietary nature, but it does not state that *all* information must be expressly identified.",
+    "quotes": [
+     "The term “Confidential Information” means any and all tangible and intangible information disclosed to Receiver in oral, written, graphic, recorded, photographic, any machine-readable or in any other medium or form relating to the intellectual property, management, operations, products, inventions, suppliers, customers, financials of VIDAR or any present or contemplated project, contract or relationship between VIDAR and Receiver, including without limitation, any and all plans, Intellectual Property (defined below), know-how, computer programs, software (source and object code), algorithms, computer processing systems, techniques, methodologies, formulae, compilations of information, designs, drawings, schematics, analyses, evaluations, formulations, ingredients, samples, processes, machines, prototypes, mock-ups, product performance data, proposals, job notes, reports, records, specifications, manuals, supplier and customer lists and information, licenses, the prices it obtains or has obtained for the licensing of its software products and services, purchase and sales records, marketing information or any other information concerning the business and goodwill of VIDAR and any information which is identified as being of a confidential or proprietary nature or should be considered confidential under the circumstances."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "59",
+    "statement": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The document states the sole purpose for disclosure is limited to what is stated in clauses 2.1 and 2.2.",
+    "quotes": [
+     "The Buyer acknowledges and agrees that the sole reason for, and the sole purpose of, any disclosures of Confidential Information and/or Confidential Material by Aldes, the Business/es and/or the Seller/s is strictly limited to that stated in clauses 2.1 and 2.2 above (the “Purpose”)."
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "336",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "missing",
+    "verdict": "partly",
+    "reason": "The document mentions external consultants may be required to preserve confidentiality, but does not explicitly grant permission to share information with third parties.",
+    "quotes": [
+     "External consultants present during such in camera sessions may be required to preserve the confidentiality of discussions during such a session."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "97",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "missing",
+    "verdict": "check",
+    "reason": "The model said “Conflict” but pointed to no sentence.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "129",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The provided sentences do not state that Confidential Information must be expressly identified.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "51",
+    "statement": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The provided sentences do not mention the retention of Confidential Information after its return or destruction.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "293",
+    "statement": "Some obligations of Agreement may survive termination of Agreement.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The document only details confidentiality obligations and does not state which obligations survive termination.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "8",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "Sentence 1 mentions information being identified and reduced in writing, but does not state that the Disclosing Party must expressly identify it.",
+    "quotes": [
+     "1. Disclosure: Recipient agrees not to disclose and the Discloser agrees to let the Recipient have the access to the Confidential Information as identified and reduced in writing or provided verbally or in any other way not reduced in writing at the time of such disclosure of the information."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "36",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "missing",
+    "reason": "The provided sentences discuss disclosure, rights, and limitations of confidential information but do not specify that it must only include technical information.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "600",
+    "statement": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+    "expected": "conflict",
+    "verdict": "missing",
+    "reason": "The documents only restrict copying or dissemination without authorization, but do not explicitly grant permission for copying in certain circumstances.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "546",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "met",
+    "verdict": "missing",
+    "reason": "The documents mention sharing with 'Representatives' and 'advisors' but do not explicitly grant permission for the Receiving Party to share Confidential Information with third parties.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "157",
+    "statement": "Confidential Information may include verbally conveyed information.",
+    "expected": "met",
+    "verdict": "check",
+    "reason": "The model said “Partly proven” but pointed to no sentence.",
+    "quotes": [],
+    "right_sentence": false
+   },
+   {
+    "document": "38",
+    "statement": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The provided sentences detail obligations for return, destruction, and ongoing confidentiality but do not explicitly state that the Receiving Party may retain some Confidential Information after return or destruction.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "127",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "The definition of Confidential Information includes information treated as confidential by the Discloser, but it does not state that it must be expressly identified.",
+    "quotes": [
+     "\"Confidential Information\" of a disclosing party (\"Discloser\") means the following, regardless of its form and including copies made by the receiving party (\"Recipient\"), whether the Recipient becomes aware of it before or after the date of this Agreement:"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "432",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The document lists various types of confidential information, including business contacts, client lists, and pricing structure, not just technical information.",
+    "quotes": [
+     "(b) Samples agrees that, except for such disclosure as may be required by applicable law, he shall not, directly or indirectly, for himself or through or on behalf of any other person or entity, at any time after the date hereof, without the prior written consent of the Acquiror, reveal, divulge, disclose or communicate to any person, firm, association, corporation or other entity, or use, in any manner whatsoever any know-how, trade secrets, intellectual property rights, marketing and operating techniques, business contacts, client or customer lists, suppliers, technology, contracts or other confidential or proprietary information of the Target Company, any Related Entity or any of their respective affiliates (except Innco Hospitality, Inc. and any entity controlled by Innco Hospitality, Inc. and Transamerican Properties, Inc. and T.I.P."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "41",
+    "statement": "Some obligations of Agreement may survive termination of Agreement.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The documents mention indemnification and reserved rights, but do not explicitly state which obligations survive termination.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "68",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "missing",
+    "reason": "The document states what Confidential Information does not include, but does not explicitly limit it to only technical information.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "392",
+    "statement": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The document allows the Recipient's counsel to retain a single copy for dispute resolution or legal requirement.",
+    "quotes": [
+     "Upon written demand by Discloser at any time, Recipient shall return promptly to Discloser or destroy, at Recipient's option, all tangible materials that disclose or embody Confidential Information except that Recipient's counsel may, upon written notice to Disclosure's counsel, retain a single copy of Confidential Information in its records solely for use in dispute resolution or as otherwise required by law."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "24",
+    "statement": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The document states that disclosure is limited to personnel required in the course of their duties.",
+    "quotes": [
+     "4.1 A Receiving Party shall only disclose or reveal any Conﬁdential Information disclosed to it to those of its Personnel who are required in the course of their duties to receive and consider the same in so far as is necessary to fulﬁl the Purpose."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "18",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The document defines Confidential Information but does not state that it must be expressly identified.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "596",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The document restricts the Seller from having any interest in a competing enterprise, which implies restrictions on sharing information, but does not explicitly grant permission to share Confidential Information with third parties.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "181",
+    "statement": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "The documents restrict copying unless necessary for the Purpose or to Permitted Disclosees.",
+    "quotes": [
+     "2.1.1. to keep the Confidential Information of the other strictly confidential and not copy, supply or make the same available to any person other than as permitted in Clauses 2.1.2 and 2.1.3 below;",
+     "2.1.2. to use the Confidential Information of the other solely in, and to the extent necessary for the Purpose and not to copy or use any Confidential Information of the other save to the extent necessary for the Purpose;",
+     "2.1.3. not to disclose any Confidential Information to any person or entity other than to such of its employees who need to know for the Purpose (“Permitted Disclosees”), provided that the Receiving Party shall ensure that its Permitted Disclosees keep all Confidential Information confidential and only use it on the terms of this Agreement, as if such Permitted Disclosees were party to this Agreement."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "361",
+    "statement": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+    "expected": "missing",
+    "verdict": "partly",
+    "reason": "The agreement states the Recipient shall not divulge Classified Information to any third party without prior written consent of VELCO.",
+    "quotes": [
+     "3. The Recipient shall exercise reasonable care to maintain the confidentiality and secrecy of the Classified Information, and shall not divulge Classified Information to any third party without the prior written consent of the VELCO."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "555",
+    "statement": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+    "expected": "met",
+    "verdict": "partly",
+    "reason": "The documents state the Receiving Party must hold information in strict confidence and take precautions, but do not explicitly limit use to only the purposes stated in the Agreement.",
+    "quotes": [
+     "(a) to hold the Disclosing Party’s Proprietary Information",
+     "In strict confidence and to take all reasonable precautions to protect such Proprietary Information (including, without limitation, all precautions that Receiving Party employs with respect to its confidential materials),"
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "11",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The document lists agents, consultants, and advisors who may become parties to the agreement, implying permission for sharing.",
+    "quotes": [
+     "An employee, director, officer, manager, member, partner, affiliate, associate, agent, attorney, accountant, consultant, banker, business adviser, financial adviser, scientific adviser or technical adviser of Receiver may become a party to this Agreement by signing a counterpart hereof, a copy of which shall be provided to VIDAR within five days of signature."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "354",
+    "statement": "Receiving Party shall not reverse engineer any objects which embody Disclosing Party's Confidential Information.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The provided sentences discuss disclosure, use, and confidentiality but do not mention reverse engineering.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "74",
+    "statement": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The document prohibits disclosure to any other person or entity without express written consent.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "552",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "conflict",
+    "verdict": "missing",
+    "reason": "The document defines Confidential Information but does not state that it must be expressly identified.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "21",
+    "statement": "Confidential Information may include verbally conveyed information.",
+    "expected": "met",
+    "verdict": "missing",
+    "reason": "The definition of Confidential Information in sentence 1 does not explicitly mention verbally conveyed information.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "591",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "missing",
+    "reason": "The document refers to 'Evaluation Material' and 'confidential information' but does not specify that this information must be limited to technical information.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "429",
+    "statement": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+    "expected": "missing",
+    "verdict": "partly",
+    "reason": "The documents state the receiving party will comply with a request for return or destruction, but do not explicitly state this must happen upon termination.",
+    "quotes": [
+     "(b) request in writing the return or destruction of all or part of its Confidential Information previously disclosed, and all copies thereof, and the receiving party will promptly comply with such request, and certify in writing its compliance."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "22",
+    "statement": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+    "expected": "missing",
+    "verdict": "partly",
+    "reason": "The document mentions returning information upon request but does not explicitly state the action upon termination of the Agreement.",
+    "quotes": [
+     "Either Party shall, upon 30 days written request by the other Party, return to the other party all Confidential Information which the latter has disclosed to the former, together with all copies or reproductions thereof together with a confirmation in writing that the Confidential Information in computerized form has been destroyed."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "83",
+    "statement": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+    "expected": "met",
+    "verdict": "missing",
+    "reason": "The provided sentences discuss the confidentiality of 'Information' but do not specifically prohibit disclosing the fact that the agreement was negotiated.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "24",
+    "statement": "Receiving Party may independently develop information similar to Confidential Information.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Sentence 3 explicitly states that information was independently acquired or developed by the Receiving Party.",
+    "quotes": [
+     "(d) was otherwise independently acquired or developed by the Receiving Party without violating its obligations hereunder."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "83",
+    "statement": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+    "expected": "conflict",
+    "verdict": "met",
+    "reason": "The agreement states nondisclosure provisions remain in force for a period or as long as the information is confidential, which implies retention rights.",
+    "quotes": [
+     "Notwithstanding the Parties entering into any further agreement or arrangement, or any other event or occurrence, the provisions of this Agreement relating to nondisclosure (including the provisions relating to the breach of this Agreement) or use of the Information shall remain in full force and effect for ________ years or as long as the Information is confidential and non-public, whichever is less, unless otherwise agreed to in writing by the Parties hereto."
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "21",
+    "statement": "Receiving Party shall not solicit some of Disclosing Party's representatives.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The provided sentences discuss obligations regarding representatives but do not contain a prohibition against soliciting them.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "24",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "missing",
+    "reason": "The documents mention that disclosure does not imply transfer of rights including trade marks or business secrets, but do not explicitly state that Confidential Information must only be technical information.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "67",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The definition of Confidential Information includes business topics, which is broader than just technical information.",
+    "quotes": [
+     "1.1 “Invention”, the Pipeline Piranha Invention, Patent Pending #103573330A, shall mean all information relating to products, applications, systems, components, technologies and business topics."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "21",
+    "statement": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The document allows sharing with Representatives provided they comply with confidentiality obligations.",
+    "quotes": [
+     "a) to its and its Affiliate’s Representatives, provided always that the Receiving Party procures that such Representatives shall comply with the confidentiality obligations as set out in clause 3 of this Agreement, and the Receiving Party agrees to be liable for the actions or omissions of such Representatives in relation to the Confidential Information as if they were the actions or omissions of the Receiving Party; and"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "296",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "The document states the Receiving Party shall not disclose Confidential Information to any third party without prior written consent.",
+    "quotes": [
+     "The party receiving Confidential Information (the “Receiving Party”) shall not disclose Confidential Information to any third party without the prior written consent of the party disclosing such confidential information (the “Disclosing Party”) and shall restrict dissemination of Confidential Information within its own organization to those employees who have a need to have access to the Confidential Information."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "24",
+    "statement": "Receiving Party shall not solicit some of Disclosing Party's representatives.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The provided text does not contain a clause prohibiting the Receiving Party from soliciting the Disclosing Party's representatives.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "127",
+    "statement": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+    "expected": "missing",
+    "verdict": "partly",
+    "reason": "Sentence 3 requires return within 7 days upon request, and sentence 13 states obligations survive termination, but it does not explicitly state the action upon termination.",
+    "quotes": [
+     "Within 7 days of a written request by the Discloser, the Recipient must return all Confidential Information, and provide a signed certificate stating that all Confidential Information in the Recipient's possession or control has been returned.",
+     "The obligations in this agreement survive the termination or purported termination of this agreement."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "412",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The definition of Confidential Information includes many non-technical items like financial information and business plans.",
+    "quotes": [
+     "Confidential Information includes, but is not limited to, the following types of information and other information of a similar nature (whether or not reduced to writing): trade secrets, inventions, drawings, file data, documentation, diagrams, specifications, know how, processes, formulas, models, flow charts, software in various stages of development, source code, object code, research and development procedures, research or development and test results, marketing techniques and materials, marketing and development plans, price lists, pricing policies, business plans, information relating to customers and/or suppliers' identities, characteristics and agreements, financial information and projections, and employee files."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "25",
+    "statement": "Receiving Party may retain some Confidential Information even after the return or destruction of Confidential Information.",
+    "expected": "missing",
+    "verdict": "conflict",
+    "reason": "The document states that all information shall be returned or destroyed upon request.",
+    "quotes": [
+     "4. All Information exchanged between the Parties pursuant to this Agreement shall upon respective request of the Disclosing Party either be returned to the Disclosing Party or be destroyed."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "212",
+    "statement": "Some obligations of Agreement may survive termination of Agreement.",
+    "expected": "met",
+    "verdict": "partly",
+    "reason": "The agreement states that other provisions remain in full force and effect if one is void, which implies survival.",
+    "quotes": [
+     "12. If any provision of this Agreement is determined to be in violation of applicable law, then such provision shall be void and the other provisions of this Agreement shall remain in full force and effect."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "387",
+    "statement": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+    "expected": "missing",
+    "verdict": "partly",
+    "reason": "The document states the Recipient shall include markings in all copies it makes, but does not explicitly grant permission to create copies in certain circumstances.",
+    "quotes": [
+     "Recipient shall include all such markings in all copies of any Information which it makes."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "55",
+    "statement": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The document states the information may be used solely for fulfilling obligations within the scope of mutual cooperation.",
+    "quotes": [
+     "(a) Confidential Information of each party (“Disclosing Party”) may be used by the other party (“Receiving Party”) solely for the purpose of fulfilling obligatons and activities within the scope of the Parties mutual cooperation and must not be used for any other purpose (“Purpose”)."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "558",
+    "statement": "Receiving Party shall not solicit some of Disclosing Party's representatives.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The provided sentences discuss data handling, return, and confidentiality, but do not mention any restriction on soliciting representatives.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "11",
+    "statement": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The document specifies that information can only be provided to personnel who meet certain conditions, which implies permission is granted under those conditions.",
+    "quotes": [
+     "(iii) provide such information only to those of its personnel who:"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "591",
+    "statement": "Some obligations of Agreement may survive termination of Agreement.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The document states that if a provision is found unenforceable, the remainder of the terms shall remain in full force and effect.",
+    "quotes": [
+     "If any term, provision, covenant or restriction contained in this Agreement is held by any court of competent jurisdiction to be invalid, void or unenforceable, the remainder of the terms, provisions, covenants or restrictions contained in this Agreement shall remain in full force and effect and shall in no way be affected, impaired or invalidated, and if a covenant or provision is determined to be unenforceable by reason of its extent, duration, scope or otherwise, then the Parties intend and hereby request that the court or other authority making that determination shall only modify such extent, duration, scope or other provision to the extent necessary to make it enforceable and enforce them in their modified form for all purposes of this Agreement."
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "451",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The definition of Confidential Information includes any information and materials disclosed in relation to a potential business transaction, which is broader than just technical information.",
+    "quotes": [
+     "Any information and materials disclosed in relation to a potential business transaction between the parties.",
+     "Company: Any information and materials disclosed in relation to a potential business transaction between the parties."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "451",
+    "statement": "Some obligations of Agreement may survive termination of Agreement.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Sentence [2] explicitly states that confidentiality obligations survive termination, and sentence [6] confirms a section survives termination.",
+    "quotes": [
+     "In the event of termination of this Agreement, all obligations of confidentiality shall survive and continue to bind Recipient in accordance with their terms.",
+     "This Section shall survive termination of this Agreement."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "42",
+    "statement": "Receiving Party may acquire information similar to Confidential Information from a third party.",
+    "expected": "met",
+    "verdict": "missing",
+    "reason": "The provided text does not mention the Receiving Party acquiring information from a third party.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "496",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The definition of Confidential Information includes marketing, business policies, and information from others, not just technical information.",
+    "quotes": [
+     "\"Confidential Information\" includes, without limitation, information in tangible or intangible form relating to and/or including released or unreleased Disclosing Party software or hardware products, the marketing or promotion of any Disclosing Party product, Disclosing Party's business policies or practices, and information received from others that Disclosing Party is obligated to treat as confidential.",
+     "(a) \"Confidential Information\" means nonpublic information that a party to this Agreement (\"Disclosing Party\") designates as being confidential to the party that receives such information (\"Receiving Party\") or which, under the circumstances surrounding disclosure ought to be treated as confidential by the Receiving Party."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "357",
+    "statement": "Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Sentence [1] states the Receiving Party shall give immediate notice if disclosure is required by law.",
+    "quotes": [
+     "e. is required to be disclosed by law, provided however that the Receiving Party shall give immediate notice of any such request for disclosure and cooperate with the Disclosing Party in its efforts to obtain a protective order or other protection from the requirement or consequences of disclosure."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "18",
+    "statement": "Receiving Party shall not solicit some of Disclosing Party's representatives.",
+    "expected": "missing",
+    "verdict": "partly",
+    "reason": "Sentence 2 prohibits contacting employees, while sentence 6 prohibits approaching the Owner or Business without consent.",
+    "quotes": [
+     "I will not attempt to contact the employees, customers, creditors, suppliers or landlords of any client of The Business Partnership at any time.",
+     "2. To make no approach directly to the Owner or the Business and or Property either personally, by telephone, or in writing without the consent of TBP."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "11",
+    "statement": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The provided sentences discuss confidentiality of information but do not explicitly state that the fact of the agreement or negotiation must be kept secret.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "97",
+    "statement": "Receiving Party may independently develop information similar to Confidential Information.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The provided sentences discuss obligations to protect information, not the ability to develop similar information independently.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "395",
+    "statement": "Receiving Party shall not solicit some of Disclosing Party's representatives.",
+    "expected": "met",
+    "verdict": "partly",
+    "reason": "Sentence [2] restricts solicitation of former employees of Seller, while sentence [16] restricts solicitation of employees of CompuCom.",
+    "quotes": [
+     "(c) CompuCom shall not solicit or knowingly utilize any of Seller's Confidential Information regarding Seller's Services business from any former employee of Seller.",
+     "(iii) solicit, entice or induce any employee of CompuCom or any Subsidiary of CompuCom to terminate his or her employment with CompuCom or any Subsidiary of CompuCom or hire any person who was or is at any time from the date of execution of the Asset Purchase Agreement to the end of the Non-Competition Period an employee of CompuCom or any Subsidiary of CompuCom."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "18",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The definition of Confidential Information includes any information or data relating to clients, not exclusively technical information.",
+    "quotes": [
+     "I acknowledge that The Business Partnership has provided, and/or has agreed to provide in the future, to me information of a confidential or proprietary nature (the Confidential Information) Confidential Information shall mean any information or data relating to any clients of The Business Partnership business or affairs disclosed whether in writing, orally or by any other means."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "38",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The definition of Confidential Information includes both technical and non-technical information.",
+    "quotes": [
+     "As used in this Agreement, \"Confidential Information\" shall mean any and all technical and non-technical information about State, including, but not limited to data and information processed by State in connection with evaluating the Services."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "22",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "The document states the Receiving Party will not disclose information to any third party without prior written consent.",
+    "quotes": [
+     "a) that it shall treat the Confidential Information directly or indirectly disclosed to it by the Disclosing Party as strictly confidential and will not without obtaining the prior written consent of the Disclosing Party disclose any part of the Confidential Information to any third party, except where compelled by law or regulation;"
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "21",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The document states the Receiving Party must keep information secret to its Representatives, which includes professional advisors and consultants.",
+    "quotes": [
+     "a) to its and its Affiliate’s Representatives, provided always that the Receiving Party procures that such Representatives shall comply with the confidentiality obligations as set out in clause 3 of this Agreement, and the Receiving Party agrees to be liable for the actions or omissions of such Representatives in relation to the Confidential Information as if they were the actions or omissions of the Receiving Party; and"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "8",
+    "statement": "Agreement shall not grant Receiving Party any right to Confidential Information.",
+    "expected": "missing",
+    "verdict": "met",
+    "reason": "The agreement states the Recipient agrees not to use or share the information, which implies no right to it.",
+    "quotes": [
+     "No Use: Recipient agrees not to use the Confidential Information in any way or under any circumstances share the same, in writing or through any other means, with any Third Party."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "446",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "The document only restricts disclosure to any person or entity without prior written permission, but does not explicitly permit sharing with specific third parties like consultants or agents.",
+    "quotes": [
+     "____________________ , agrees that, in consideration for being shown or told about certain trade secrets or property belonging to Navidec, Incorporated, ____________________, shall not disclose or cause to be disclosed, disseminated or distributed any information concerning said trade secret or property to any person, entity, business or other individual or company without the prior written permission of Navidec, Incorporated."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "606",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "The documents state that information must be identified as confidential or proprietary at the time of disclosure, but this is not an absolute requirement for all information.",
+    "quotes": [
+     "2. As used herein, “Confidential Information” shall mean all information furnished by the Disclosing Party or its Representatives (defined below) to the Receiving Party or its Representatives, whether orally, in writing, electronically or in other tangible form, and identified as confidential or proprietary at the time of disclosure by the Disclosing Party or otherwise disclosed in a manner such that a reasonable person would understand its confidential nature, including but not limited to, information that is related to:",
+     "Where the Confidential Information has not been reduced to written or other tangible form at the time of disclosure, and such disclosure is made orally or visually, the Disclosing Party agrees to identify it as confidential or proprietary at the time of disclosure."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "6",
+    "statement": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+    "expected": "met",
+    "verdict": "partly",
+    "reason": "The documents mention responsibility for breaches by employees and the right to seek injunctive relief against employees, but do not explicitly grant permission to share.",
+    "quotes": [
+     "Each Party shall be responsible for any breach of this Agreement by such Party, its employees, agents, officials, representatives or consultants acting within the scope of their engagement or employment.",
+     "7. Each Party agrees that the harm resulting from improper disclosure of Confidential Information may be irreparable; therefore, the Disclosing Party shall be entitled to seek injunctive and other equitable relief to prevent or restrain breaches of any of the provisions of this Agreement by the Receiving Party or any of its employees, agents, officials, representatives or consultants, or to enforce the terms and provisions hereof, by an action instituted in a court of competent jurisdiction, which remedy or remedies are in addition to and not in substitution for any other remedy to which the Disclosing Party may be entitled at law or in equity."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "429",
+    "statement": "Receiving Party may independently develop information similar to Confidential Information.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Sentence [2] explicitly states that information independently developed by employees of the receiving party is an exception.",
+    "quotes": [
+     "(d) independently developed by employees of the receiving party; or"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "36",
+    "statement": "Some obligations of Agreement may survive termination of Agreement.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The documents state that obligations continue for five years after termination and that termination does not affect accrued rights.",
+    "quotes": [
+     "The obligations of each Party shall, notwithstanding any earlier termination of negotiations or discussions between the Parties in relation to the Purpose, continue for a period of five (5) years from the termination of this Agreement.",
+     "6.2 Termination of this Agreement shall not affect any accrued rights or remedies to which either Party is entitled."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "471",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "conflict",
+    "verdict": "met",
+    "reason": "The document allows disclosure to third parties who are under confidentiality obligations to the disclosing party.",
+    "quotes": [
+     "Any Party may also cause such disclosures to be made to the other Party on behalf of the disclosing Party by third parties who are Under obligations of confidentiality to the disclosing Party; such disclosures from third parties shall be deemed to be disclosures by the disclosing Party."
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "22",
+    "statement": "Receiving Party may create a copy of some Confidential Information in some circumstances.",
+    "expected": "met",
+    "verdict": "partly",
+    "reason": "The document states the Receiving Party cannot disclose any part of the Confidential Information to any third party without prior written consent, but does not explicitly grant permission to create copies in certain circumstances.",
+    "quotes": [
+     "a) that it shall treat the Confidential Information directly or indirectly disclosed to it by the Disclosing Party as strictly confidential and will not without obtaining the prior written consent of the Disclosing Party disclose any part of the Confidential Information to any third party, except where compelled by law or regulation;"
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "21",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "Sentence 1 lists many types of information, including business, finances, and pricing, not just technical information.",
+    "quotes": [
+     "c) all confidential or proprietary information relating to: the business, affairs, customers, clients, suppliers, plans, business opportunities, finances, pricing, operations, processes, product information, techniques, know-how, technical information, design, trade secrets and findings or analysis derived from Confidential Information, whether in tangible or intangible form."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "296",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "The document states what Confidential Information includes, but does not state that it must be expressly identified.",
+    "quotes": [
+     "In addition, Confidential Information shall include all terms and conditions of this Agreement including the fact that the parties are having discussions in order to determine the feasibility of a commercial relationship."
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "55",
+    "statement": "Agreement shall not grant Receiving Party any right to Confidential Information.",
+    "expected": "met",
+    "verdict": "conflict",
+    "reason": "The agreement allows the Receiving Party to use the information for a specific purpose and requires confidentiality, which implies rights.",
+    "quotes": [
+     "(a) Confidential Information of each party (“Disclosing Party”) may be used by the other party (“Receiving Party”) solely for the purpose of fulfilling obligatons and activities within the scope of the Parties mutual cooperation and must not be used for any other purpose (“Purpose”).",
+     "For a period of five (5) years following the date of disclosure by Disclosing Party, Receiving Party will hold Disclosing Party’s Confidential Information in strictest confidence and must not use or disclose Disclosing Party’s Confidential Information without the prior written consent of Disclosing Party, which consent will not be unreasonably withheld or delayed."
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "36",
+    "statement": "Receiving Party shall not reverse engineer any objects which embody Disclosing Party's Confidential Information.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The documents detail disclosure restrictions but do not contain a specific clause prohibiting reverse engineering.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "11",
+    "statement": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The document states the receiver shall use the Confidential Information only for the purposes as expressly directed by VIDAR.",
+    "quotes": [
+     "(ii) use the Confidential Information only for the purposes as expressly directed by VIDAR; and"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "389",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "conflict",
+    "verdict": "met",
+    "reason": "The document requires prior written approval and NDAs for using individuals not employed by GSEnergy.",
+    "quotes": [
+     "3. If GSEnergy desires to use individuals not employed by GSEnergy, GSEnergy shall not disclose Information to these individuals without obtaining prior written approval from the Company and having appropriate non-disclosure agreements signed in form and substance satisfactory to the Company."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "361",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "met",
+    "verdict": "partly",
+    "reason": "The agreement restricts disclosure to third parties without prior written consent, but allows disclosure to employees or contractors with a need to know.",
+    "quotes": [
+     "3. The Recipient shall exercise reasonable care to maintain the confidentiality and secrecy of the Classified Information, and shall not divulge Classified Information to any third party without the prior written consent of the VELCO.",
+     "The foregoing notwithstanding, the Recipient may disclose classified information to its employees or contractors (hereafter Representatives) to the extent each such Representative has a need to know such information to conduct the work referenced in the Whereas clauses, and shall comply with Recipient’s obligations under this Agreement."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "301",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The agreement states the Recipient must not disclose Confidential Information to any third party.",
+    "quotes": [
+     "2.1.1 Receive and keep the Confidential Information secret and confidential and not disclose such Confidential Information to any third party;"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "53",
+    "statement": "Receiving Party shall destroy or return some Confidential Information upon the termination of Agreement.",
+    "expected": "missing",
+    "verdict": "partly",
+    "reason": "The document states the Receiving Party must return or destroy Information upon request, but does not explicitly mention termination.",
+    "quotes": [
+     "d. at the request and direction of the Disclosing Party, and without delay, return or destroy any Information provided to it pursuant to this Agreement and any copies of such Information, except that one copy may be kept by the Receiving Party for archival purposes and for the purpose of defending itself against any claims arising in connection with this Agreement."
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "18",
+    "statement": "Receiving Party shall not disclose the fact that Agreement was agreed or negotiated.",
+    "expected": "missing",
+    "verdict": "partly",
+    "reason": "Sentence 8 confirms no contact will be made with the vendor or company direct, but does not explicitly state that the fact of the agreement or negotiation must not be disclosed.",
+    "quotes": [
+     "I confirm that I have funds or access to funds to enter negotiations for the business for which I have expressed an interest I confirm that no contact will be made with the vendor"
+    ],
+    "right_sentence": null
+   },
+   {
+    "document": "387",
+    "statement": "Receiving Party shall notify Disclosing Party in case Receiving Party is required by law, regulation or judicial process to disclose any Confidential Information.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The document states notification is required for legal or civil proceedings, which covers the requirement.",
+    "quotes": [
+     "In the event you are required by any legal or civil proceeding to disclose the Information or Items to a third party, you agree to provide prompt notice to the Disclosing Party, so that we might attempt to secure an appropriate protective order, or waive your compliance with this Agreement."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "301",
+    "statement": "Receiving Party shall not use any Confidential Information for any purpose other than the purposes stated in Agreement.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "The agreement states use is limited to the Permitted Purpose, which is defined as the purposes the Discloser sought the Recipient for.",
+    "quotes": [
+     "Use the Confidential Information only for the Permitted Purpose; and",
+     "1.3 “Permitted Purpose” or “the Purpose” means any such purposes which the Discloser has sought the services of the Recipient and includes but is not limited to the reviewing of contracts and documents."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "585",
+    "statement": "All Confidential Information shall be expressly identified by the Disclosing Party.",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "The definition of Confidential Information states that it can be provided whether or not the specific words \"confidential\" or \"proprietary\" are used, which does not mandate express identification.",
+    "quotes": [
+     "a. \"Confidential Information\" shall mean all confidential or proprietary written, recorded, electronic or oral information or data (including without limitation research, developmental, engineering, manufacturing, technical, marketing, sales, financial, operating, performance, cost, business and process information or data, trade secrets, discoveries, ideas, designs, data, source code, object code, processes, computer programs, developments, flow diagrams, know-how, and computer programming and other software and software techniques) provided (whether such confidentiality or proprietary status is indicated orally or in writing, whether or not the specific words \"confidential\" or \"proprietary\" are used) to a Party (the “Receiving Party”) by the other Party (the “Disclosing Party”) in the course of the exchange of such information or data between the Parties."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "22",
+    "statement": "Receiving Party may share some Confidential Information with some of Receiving Party's employees.",
+    "expected": "met",
+    "verdict": "partly",
+    "reason": "The document restricts disclosure to any third party without prior written consent, but does not explicitly permit sharing with employees.",
+    "quotes": [
+     "a) that it shall treat the Confidential Information directly or indirectly disclosed to it by the Disclosing Party as strictly confidential and will not without obtaining the prior written consent of the Disclosing Party disclose any part of the Confidential Information to any third party, except where compelled by law or regulation;"
+    ],
+    "right_sentence": false
+   },
+   {
+    "document": "138",
+    "statement": "Confidential Information may include verbally conveyed information.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The document refers to 'Proprietary Information' but does not specify that verbally conveyed information is included.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "544",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "check",
+    "reason": "The model said “Conflict” but pointed to no sentence.",
+    "quotes": [],
+    "right_sentence": false
+   },
+   {
+    "document": "25",
+    "statement": "Receiving Party may independently develop information similar to Confidential Information.",
+    "expected": "met",
+    "verdict": "met",
+    "reason": "Sentence [2] explicitly states that information can be independently developed by the Receiving Party.",
+    "quotes": [
+     "iv. is independently developed by the Receiving Party;"
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "433",
+    "statement": "Receiving Party may share some Confidential Information with some third-parties (including consultants, agents and professional advisors).",
+    "expected": "conflict",
+    "verdict": "partly",
+    "reason": "The document states that disclosure to any third party requires prior written approval from the other party.",
+    "quotes": [
+     "2. Each party agrees that at all times until termination or expiration of this Agreement it will hold in strict confidence and not disclose to any third party Confidential Information of the other, except as approved in writing by the other party to this Agreement, and will use the Confidential Information for no purpose other than evaluating or pursuing a business relationship with the other party to this Agreement."
+    ],
+    "right_sentence": true
+   },
+   {
+    "document": "357",
+    "statement": "Some obligations of Agreement may survive termination of Agreement.",
+    "expected": "missing",
+    "verdict": "missing",
+    "reason": "The provided sentences do not explicitly state which obligations survive termination of the Agreement.",
+    "quotes": [],
+    "right_sentence": null
+   },
+   {
+    "document": "48",
+    "statement": "Confidential Information shall only include technical information.",
+    "expected": "conflict",
+    "verdict": "conflict",
+    "reason": "The definition of Confidential Information includes all information with commercial value, not just technical information.",
+    "quotes": [
+     "For purposes of this Agreement, \"Confidential Information\" shall include all information or material that has or could have commercial value or other utility in the business in which Disclosing Party is engaged.",
+     "1. Definition of Confidential Information."
+    ],
+    "right_sentence": true
+   }
+  ]
+ }
+]

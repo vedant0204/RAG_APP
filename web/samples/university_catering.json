@@ -1,0 +1,739 @@
+{
+ "tender": "tender.pdf",
+ "evidence": [
+  {
+   "name": "about_us.docx",
+   "sentences": 12
+  },
+  {
+   "name": "insurance_certificate.pdf",
+   "sentences": 5
+  },
+  {
+   "name": "kitchen_operations.md",
+   "sentences": 12
+  }
+ ],
+ "model": "gemma4:e4b",
+ "created": "2026-12-25T07:16:15+00:00",
+ "facts": {
+  "title": "Request for Proposals: Campus Catering",
+  "buyer": "Eastmarsh University",
+  "reference": "EMU/2027/031",
+  "deadline": "15 March 2027",
+  "start": "1 August 2027",
+  "value": "£900,000 a year"
+ },
+ "requirements": [
+  {
+   "id": "R1",
+   "text": "The University must approve all prices before each term.",
+   "context": "",
+   "page": 1,
+   "section": "1 Introduction",
+   "chapter": "1 Introduction",
+   "ref": "1.2",
+   "mandatory": true,
+   "kind": "none",
+   "title": "University approval of prices before each term",
+   "verdict": "none",
+   "reason": "",
+   "warning": "",
+   "quotes": [],
+   "answer": ""
+  },
+  {
+   "id": "R2",
+   "text": "Proposals must reach the Procurement Office by email no later than 15 March 2027.",
+   "context": "",
+   "page": 1,
+   "section": "2 Sending your proposal",
+   "chapter": "2 Sending your proposal",
+   "ref": "2.1",
+   "mandatory": true,
+   "kind": "submit",
+   "title": "Proposal submission deadline and method",
+   "verdict": "todo",
+   "reason": "",
+   "warning": "",
+   "quotes": [],
+   "answer": ""
+  },
+  {
+   "id": "R3",
+   "text": "The proposal must contain a sample menu for four weeks and a signed declaration of honour.",
+   "context": "",
+   "page": 1,
+   "section": "2 Sending your proposal",
+   "chapter": "2 Sending your proposal",
+   "ref": "2.2",
+   "mandatory": true,
+   "kind": "submit",
+   "title": "Proposal content requirements: menu and declaration",
+   "verdict": "todo",
+   "reason": "",
+   "warning": "",
+   "quotes": [],
+   "answer": ""
+  },
+  {
+   "id": "R4",
+   "text": "It should not be longer than 30 pages.",
+   "context": "",
+   "page": 1,
+   "section": "2 Sending your proposal",
+   "chapter": "2 Sending your proposal",
+   "ref": "2.2",
+   "mandatory": false,
+   "kind": "submit",
+   "title": "Proposal length limitation",
+   "verdict": "todo",
+   "reason": "",
+   "warning": "",
+   "quotes": [],
+   "answer": ""
+  },
+  {
+   "id": "R5",
+   "text": "a food hygiene rating of 5 at every site it runs;",
+   "context": "The Caterer must have:",
+   "page": 1,
+   "section": "3 Minimum requirements for caterers",
+   "chapter": "3 Minimum requirements for caterers",
+   "ref": "",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "Caterer must have food hygiene rating of 5",
+   "verdict": "conflict",
+   "reason": "One site has a rating of 4, which is not a 5.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "Dunmore College | 5 | March 2026",
+     "file": "about_us.docx",
+     "page": null,
+     "section": "Quality",
+     "header": "Site | Food hygiene rating | Last inspection"
+    },
+    {
+     "text": "Ashby High School | 4 | June 2026",
+     "file": "about_us.docx",
+     "page": null,
+     "section": "Quality",
+     "header": "Site | Food hygiene rating | Last inspection"
+    },
+    {
+     "text": "Other seven sites | 5 | 2025 and 2026",
+     "file": "about_us.docx",
+     "page": null,
+     "section": "Quality",
+     "header": "Site | Food hygiene rating | Last inspection"
+    }
+   ],
+   "answer": ""
+  },
+  {
+   "id": "R6",
+   "text": "public liability insurance of at least £10 million;",
+   "context": "The Caterer must have:",
+   "page": 1,
+   "section": "3 Minimum requirements for caterers",
+   "chapter": "3 Minimum requirements for caterers",
+   "ref": "",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "Caterer must have £10 million liability insurance",
+   "verdict": "conflict",
+   "reason": "The document states the public liability cover is £10 million, which meets the minimum requirement.",
+   "warning": "Expires on 28 February 2027, before the deadline.",
+   "quotes": [
+    {
+     "text": "Public liability: £10 million.",
+     "file": "insurance_certificate.pdf",
+     "page": 1,
+     "section": "Certificate of insurance",
+     "header": ""
+    },
+    {
+     "text": "This cover is valid until 28 February 2027.",
+     "file": "insurance_certificate.pdf",
+     "page": 1,
+     "section": "Certificate of insurance",
+     "header": ""
+    }
+   ],
+   "answer": ""
+  },
+  {
+   "id": "R7",
+   "text": "a valid ISO 22000 certificate;",
+   "context": "The Caterer must have:",
+   "page": 1,
+   "section": "3 Minimum requirements for caterers",
+   "chapter": "3 Minimum requirements for caterers",
+   "ref": "",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "Caterer must have valid ISO 22000 certificate",
+   "verdict": "met",
+   "reason": "The document explicitly states the ISO 22000 certificate is valid until a future date.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "Our ISO 22000 certificate is valid until 30 November 2028.",
+     "file": "about_us.docx",
+     "page": null,
+     "section": "Quality",
+     "header": ""
+    }
+   ],
+   "answer": "We have an ISO 22000 certificate valid until 30 November 2028."
+  },
+  {
+   "id": "R8",
+   "text": "at least five years of experience in catering for schools or universities.",
+   "context": "The Caterer must have:",
+   "page": 1,
+   "section": "3 Minimum requirements for caterers",
+   "chapter": "3 Minimum requirements for caterers",
+   "ref": "",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "Caterer must have five years experience",
+   "verdict": "met",
+   "reason": "The company has been cooking for schools and colleges since 2015, which is more than five years.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "Copperleaf Kitchens has cooked for schools and colleges since 2015.",
+     "file": "about_us.docx",
+     "page": null,
+     "section": "About Copperleaf Kitchens Ltd",
+     "header": ""
+    }
+   ],
+   "answer": "We have cooked for schools and colleges since 2015."
+  },
+  {
+   "id": "R9",
+   "text": "The Caterer must have served at least 1,500 meals a day at one site.",
+   "context": "",
+   "page": 1,
+   "section": "3 Minimum requirements for caterers",
+   "chapter": "3 Minimum requirements for caterers",
+   "ref": "",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "Caterer must serve 1,500 meals daily",
+   "verdict": "conflict",
+   "reason": "The largest site serves 1,150 meals a day, which is less than the required 1,500.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "Our largest site, Dunmore College, serves 1,150 meals a day.",
+     "file": "about_us.docx",
+     "page": null,
+     "section": "About Copperleaf Kitchens Ltd",
+     "header": ""
+    }
+   ],
+   "answer": ""
+  },
+  {
+   "id": "R10",
+   "text": "The kitchen manager must hold a Level 4 Award in Food Safety.",
+   "context": "",
+   "page": 1,
+   "section": "3 Minimum requirements for caterers",
+   "chapter": "3 Minimum requirements for caterers",
+   "ref": "",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "Kitchen manager needs Level 4 Food Safety Award",
+   "verdict": "conflict",
+   "reason": "The documents state that kitchen managers hold a Level 3 Award, not a Level 4 Award.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "Our kitchen managers hold the Level 3 Award in Food Safety.",
+     "file": "about_us.docx",
+     "page": null,
+     "section": "Staff",
+     "header": ""
+    }
+   ],
+   "answer": ""
+  },
+  {
+   "id": "R11",
+   "text": "A Fairtrade licence would be desirable.",
+   "context": "",
+   "page": 1,
+   "section": "3 Minimum requirements for caterers",
+   "chapter": "3 Minimum requirements for caterers",
+   "ref": "",
+   "mandatory": false,
+   "kind": "qualify",
+   "title": "Fairtrade licence is desirable for caterers",
+   "verdict": "met",
+   "reason": "The documents state the company holds a Fairtrade licence.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "We hold a Fairtrade licence for coffee, tea and sugar.",
+     "file": "about_us.docx",
+     "page": null,
+     "section": "Quality",
+     "header": ""
+    }
+   ],
+   "answer": "We hold a Fairtrade licence for coffee, tea and sugar."
+  },
+  {
+   "id": "R12",
+   "text": "The Caterer must offer at least two vegan main dishes every day.",
+   "context": "",
+   "page": 1,
+   "section": "4.1 Food",
+   "chapter": "4 The service",
+   "ref": "",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Caterer must offer two vegan main dishes daily",
+   "verdict": "met",
+   "reason": "The document states there are three vegan main dishes every day, which meets the requirement.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "Every daily menu has three vegan main dishes and one dish with fish.",
+     "file": "kitchen_operations.md",
+     "page": null,
+     "section": "Menus",
+     "header": ""
+    }
+   ],
+   "answer": "We offer three vegan main dishes every daily menu."
+  },
+  {
+   "id": "R13",
+   "text": "At least 30% of the ingredients must come from farms within 50 miles of the campus.",
+   "context": "",
+   "page": 1,
+   "section": "4.1 Food",
+   "chapter": "4 The service",
+   "ref": "",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "30% ingredients must be from local farms",
+   "verdict": "conflict",
+   "reason": "The document states that only 22% of ingredients came from local farms in 2026.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "In 2026, 22% of our ingredients came from farms within 50 miles of our sites.",
+     "file": "kitchen_operations.md",
+     "page": null,
+     "section": "Menus",
+     "header": ""
+    }
+   ],
+   "answer": ""
+  },
+  {
+   "id": "R14",
+   "text": "The Caterer shall show the 14 main allergens on every label.",
+   "context": "",
+   "page": 1,
+   "section": "4.1 Food",
+   "chapter": "4 The service",
+   "ref": "",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Show 14 main allergens on every food label",
+   "verdict": "met",
+   "reason": "The document states that every label shows the ingredients and the 14 main allergens.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "Every label shows the ingredients and the 14 main allergens.",
+     "file": "kitchen_operations.md",
+     "page": null,
+     "section": "Menus",
+     "header": ""
+    }
+   ],
+   "answer": "We show the ingredients and the 14 main allergens on every label."
+  },
+  {
+   "id": "R15",
+   "text": "All eggs must be free-range.",
+   "context": "",
+   "page": 1,
+   "section": "4.1 Food",
+   "chapter": "4 The service",
+   "ref": "",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "All eggs provided must be free-range",
+   "verdict": "met",
+   "reason": "The document states that all eggs are free-range.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "All eggs are free-range and come from two farms in the county.",
+     "file": "kitchen_operations.md",
+     "page": null,
+     "section": "Menus",
+     "header": ""
+    }
+   ],
+   "answer": "We use eggs that are free-range and come from two farms in the county."
+  },
+  {
+   "id": "R16",
+   "text": "The Caterer should offer a halal dish every day.",
+   "context": "",
+   "page": 1,
+   "section": "4.1 Food",
+   "chapter": "4 The service",
+   "ref": "",
+   "mandatory": false,
+   "kind": "deliver",
+   "title": "Caterer should offer a halal dish daily",
+   "verdict": "conflict",
+   "reason": "The documents mention vegan and fish dishes but do not mention any halal dishes.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "Every daily menu has three vegan main dishes and one dish with fish.",
+     "file": "kitchen_operations.md",
+     "page": null,
+     "section": "Menus",
+     "header": ""
+    }
+   ],
+   "answer": ""
+  },
+  {
+   "id": "R17",
+   "text": "The main restaurant must be open from 08:00 to 20:00 on every day of the week during term.",
+   "context": "",
+   "page": 2,
+   "section": "4.2 Opening hours and staff",
+   "chapter": "4 The service",
+   "ref": "",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Restaurant opening hours requirement",
+   "verdict": "conflict",
+   "reason": "The stated hours are 08:00 to 18:00, Monday to Friday, which is less than the required hours and days.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "Our restaurants are open from 08:00 to 18:00, Monday to Friday.",
+     "file": "kitchen_operations.md",
+     "page": null,
+     "section": "Opening hours",
+     "header": ""
+    },
+    {
+     "text": "We can open for events in the weekend.",
+     "file": "kitchen_operations.md",
+     "page": null,
+     "section": "Opening hours",
+     "header": ""
+    }
+   ],
+   "answer": ""
+  },
+  {
+   "id": "R18",
+   "text": "All staff who handle food must have a Level 2 food hygiene certificate.",
+   "context": "",
+   "page": 2,
+   "section": "4.2 Opening hours and staff",
+   "chapter": "4 The service",
+   "ref": "",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "Food hygiene certificate requirement",
+   "verdict": "met",
+   "reason": "Sentence 1 confirms that all kitchen and serving staff have the required Level 2 certificate.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "All kitchen and serving staff pass the Level 2 food hygiene certificate before their first shift.",
+     "file": "about_us.docx",
+     "page": null,
+     "section": "Staff",
+     "header": ""
+    }
+   ],
+   "answer": "We ensure all kitchen and serving staff pass the Level 2 food hygiene certificate before their first shift."
+  },
+  {
+   "id": "R19",
+   "text": "The Caterer must pay all staff at least the real Living Wage.",
+   "context": "",
+   "page": 2,
+   "section": "4.2 Opening hours and staff",
+   "chapter": "4 The service",
+   "ref": "",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Paying staff the Living Wage",
+   "verdict": "met",
+   "reason": "The document states the company is an accredited real Living Wage employer.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "We are an accredited real Living Wage employer.",
+     "file": "about_us.docx",
+     "page": null,
+     "section": "Staff",
+     "header": ""
+    }
+   ],
+   "answer": "We are an accredited real Living Wage employer."
+  },
+  {
+   "id": "R20",
+   "text": "The Caterer must not use single-use plastic cutlery or cups.",
+   "context": "",
+   "page": 2,
+   "section": "4.3 Environment",
+   "chapter": "4 The service",
+   "ref": "",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "No single-use plastic cutlery",
+   "verdict": "conflict",
+   "reason": "The documents state that single-use plastic cups are still used for cold drinks.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "Our cold drinks are still served in single-use plastic cups.",
+     "file": "kitchen_operations.md",
+     "page": null,
+     "section": "Environment",
+     "header": ""
+    }
+   ],
+   "answer": ""
+  },
+  {
+   "id": "R21",
+   "text": "Food waste must be weighed every day and reported every month.",
+   "context": "",
+   "page": 2,
+   "section": "4.3 Environment",
+   "chapter": "4 The service",
+   "ref": "",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Daily food waste reporting",
+   "verdict": "conflict",
+   "reason": "The documents state food waste is weighed weekly, not daily, and do not mention monthly reporting.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "We weigh food waste once a week.",
+     "file": "kitchen_operations.md",
+     "page": null,
+     "section": "Environment",
+     "header": ""
+    }
+   ],
+   "answer": ""
+  },
+  {
+   "id": "R22",
+   "text": "The Caterer must collect used cooking oil for recycling.",
+   "context": "",
+   "page": 2,
+   "section": "4.3 Environment",
+   "chapter": "4 The service",
+   "ref": "",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Collecting used cooking oil",
+   "verdict": "met",
+   "reason": "The document states a licensed company collects used cooking oil every two weeks for biofuel.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "A licensed company collects used cooking oil every two weeks and turns it into biofuel.",
+     "file": "kitchen_operations.md",
+     "page": null,
+     "section": "Environment",
+     "header": ""
+    }
+   ],
+   "answer": "We have a licensed company that collects used cooking oil every two weeks and turns it into biofuel."
+  },
+  {
+   "id": "R23",
+   "text": "The tills must accept contactless cards and the student card.",
+   "context": "",
+   "page": 2,
+   "section": "4.4 Payment and complaints",
+   "chapter": "4 The service",
+   "ref": "",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Tills must accept contactless cards",
+   "verdict": "partly",
+   "reason": "Only contactless card acceptance is mentioned, student card acceptance is not mentioned.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "All tills accept contactless cards.",
+     "file": "kitchen_operations.md",
+     "page": null,
+     "section": "Tills and complaints",
+     "header": ""
+    }
+   ],
+   "answer": "We ensure all tills accept contactless cards."
+  },
+  {
+   "id": "R24",
+   "text": "The Caterer must answer complaints within two working days.",
+   "context": "",
+   "page": 2,
+   "section": "4.4 Payment and complaints",
+   "chapter": "4 The service",
+   "ref": "",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Answering complaints within two days",
+   "verdict": "met",
+   "reason": "The company states they answer complaints within one working day, which is faster than the required two working days.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "We answer every complaint within one working day.",
+     "file": "kitchen_operations.md",
+     "page": null,
+     "section": "Tills and complaints",
+     "header": ""
+    }
+   ],
+   "answer": "We answer every complaint within one working day."
+  }
+ ],
+ "rest": [
+  {
+   "id": "S1",
+   "text": "Issued by Eastmarsh University",
+   "page": 1,
+   "section": "Request for Proposals: Campus Catering",
+   "chapter": "Request for Proposals: Campus Catering",
+   "ref": "",
+   "after": ""
+  },
+  {
+   "id": "S2",
+   "text": "Closing date 15 March 2027",
+   "page": 1,
+   "section": "Request for Proposals: Campus Catering",
+   "chapter": "Request for Proposals: Campus Catering",
+   "ref": "",
+   "after": ""
+  },
+  {
+   "id": "S3",
+   "text": "Start of the contract 1 August 2027",
+   "page": 1,
+   "section": "Request for Proposals: Campus Catering",
+   "chapter": "Request for Proposals: Campus Catering",
+   "ref": "",
+   "after": ""
+  },
+  {
+   "id": "S4",
+   "text": "Budget £900,000 a year",
+   "page": 1,
+   "section": "Request for Proposals: Campus Catering",
+   "chapter": "Request for Proposals: Campus Catering",
+   "ref": "",
+   "after": ""
+  },
+  {
+   "id": "S5",
+   "text": "Eastmarsh University has 9,000 students on one campus.",
+   "page": 1,
+   "section": "1 Introduction",
+   "chapter": "1 Introduction",
+   "ref": "1.1",
+   "after": ""
+  },
+  {
+   "id": "S6",
+   "text": "The University wants one caterer for its two restaurants and four coffee bars.",
+   "page": 1,
+   "section": "1 Introduction",
+   "chapter": "1 Introduction",
+   "ref": "1.1",
+   "after": ""
+  },
+  {
+   "id": "S7",
+   "text": "The University will provide the kitchens and will pay for gas, water and electricity.",
+   "page": 1,
+   "section": "1 Introduction",
+   "chapter": "1 Introduction",
+   "ref": "1.2",
+   "after": ""
+  },
+  {
+   "id": "S8",
+   "text": "Request for Proposals: Campus Catering",
+   "page": 2,
+   "section": "4.1 Food",
+   "chapter": "4 The service",
+   "ref": "",
+   "after": "R16"
+  },
+  {
+   "id": "S9",
+   "text": "The University will send a list of complaints each week.",
+   "page": 2,
+   "section": "4.4 Payment and complaints",
+   "chapter": "4 The service",
+   "ref": "",
+   "after": "R24"
+  }
+ ],
+ "expiries": [
+  {
+   "date": "2027-02-28",
+   "text": "This cover is valid until 28 February 2027.",
+   "file": "insurance_certificate.pdf",
+   "page": 1,
+   "section": "Certificate of insurance",
+   "header": ""
+  },
+  {
+   "date": "2027-12-31",
+   "text": "This cover is valid until 31 December 2027.",
+   "file": "insurance_certificate.pdf",
+   "page": 1,
+   "section": "Certificate of insurance",
+   "header": ""
+  },
+  {
+   "date": "2028-11-30",
+   "text": "Our ISO 22000 certificate is valid until 30 November 2028.",
+   "file": "about_us.docx",
+   "page": null,
+   "section": "Quality",
+   "header": ""
+  }
+ ],
+ "dates": {
+  "deadline": "2027-03-15",
+  "start": "2027-08-01"
+ },
+ "finished": true
+}

@@ -1,0 +1,38 @@
+Results: how often MustMeet is right
+Measured on real contracts, real EU tenders and sample cases. Mistakes included.
+<section class="pagehead"><div class="wide"><h1>How often it is right, and when it is not</h1><p>The worst mistake is a “Proven” that is wrong, because nobody looks at it again. So that is the main number here. All tests ran with free open models.</p></div></section>
+<section class="wide gap">
+  <dl class="numbers">
+    <div><dt>wrong “Proven”</dt><dd>{{wrong_proven}}</dd><p>On questions about real contracts where the right answer was no. Default model.</p></div>
+    <div><dt>demands found at first look</dt><dd>{{first_look}}</dd><p>In a real EU tender that the rules had never seen.</p></div>
+    <div><dt>status right at first run</dt><dd>{{samples_right}}</dd><p>In four sample cases with invented companies. The answer keys were written before the AI ran.</p></div>
+  </dl>
+</section>
+<section class="soft"><div class="wide stack">
+  <div class="intro"><h2>Real contracts, judged by others</h2><p>120 questions from ContractNLI, a public collection where people marked what real confidentiality agreements say. None of them was used to tune the app.</p></div>
+  {{contracts_table}}
+  <div class="text"><p>When the default model says “Proven”, it is right in {{said_proven}} cases. The price of that care is that it finds only {{found_proof}} existing proofs. The rest shows up as “Partly proven”, “No evidence” or “Check by hand”, where a person looks at it. The small model is faster but makes far more of the expensive mistake, so it is not the default.</p></div>
+</div></section>
+<section class="wide gap stack">
+  <div class="intro"><h2>Real EU tenders</h2><p>Three published tenders. The test counts how many demands the fixed rules find, without any AI.</p></div>
+  {{tenders_table}}
+  <div class="text"><p>The first column is the honest one. The misses were then used to improve the rules, so the second column flatters. Because no rule finds everything, the app lists each sentence it left out under “Rest of the text”.</p></div>
+</section>
+<section class="soft"><div class="wide stack">
+  <div class="intro"><h2>The sample cases</h2><p>The whole app from upload to status. The companies are invented, and gaps were hidden in their papers on purpose.</p></div>
+  {{samples_table}}
+  <div class="text"><p>The catering case was used while the app was built, so its score is not a test. Both wrong “Proven” were about time: an audit that is too old at the deadline, and a yearly test that was last done in March 2024. Fixed rules now count such dates. The samples in the app were made after that change</p></div>
+  <div class="intro" id="browser"><h2>The AI check in a browser</h2><p>Started from this website, the AI check has a simpler search that only compares words. These are its scores on three of the samples.</p></div>
+  {{words_table}}
+</div></section>
+<section class="wide gap stack">
+  <div class="intro"><h2>What these numbers do not show</h2></div>
+  <ul class="more">
+    <li><b>No bid professional has checked the answer keys</b><span>The sample cases and their keys were written while building the app, with the help of an AI coding assistant. The contract questions were marked by other people.</span></li>
+    <li><b>The tests are small</b><span>A few answers more or less would change the percentages, so this page shows counts.</span></li>
+    <li><b>The Google option is not measured</b><span>It was tested with a stand-in for Google's service, never with a real key.</span></li>
+    <li><b>Draft answers can be wrong</b><span>One of the first drafts gave the right number with the wrong year. Every draft is shown next to its source, so compare them.</span></li>
+  </ul>
+  <p><a href="https://github.com/vedant0204/RAG_APP/blob/main/docs/evaluation.md">How it was measured, with every answer</a></p>
+</section>
+<section class="last"><div class="wide"><h2>See for yourself</h2><a class="button big" href="app.html#new">Check your documents</a></div></section>
