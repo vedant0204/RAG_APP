@@ -116,6 +116,37 @@
     }
    ],
    "seconds": 215
+  },
+  "words_only": {
+   "requirements": 17,
+   "found": 17,
+   "kind_right": 17,
+   "judged": 15,
+   "verdict_right": 14,
+   "really_not_met": 6,
+   "really_met": 9,
+   "found_met": 8,
+   "quote_right": 14,
+   "quote_expected": 14,
+   "check_by_hand": 0,
+   "answers_drafted": 9,
+   "false_proven": 0,
+   "wrong": [
+    {
+     "text": "remove the access of a leaver",
+     "kept": true,
+     "kind_ok": true,
+     "mandatory_ok": true,
+     "expected": [
+      "met"
+     ],
+     "verdict": "conflict",
+     "verdict_ok": false,
+     "quote_ok": true,
+     "reason": "The policy states access is removed on the last working day, not within 24 hours."
+    }
+   ],
+   "seconds": 479
   }
  },
  {

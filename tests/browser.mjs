@@ -50,6 +50,7 @@ assert.match(await page.locator("main").innerText(), /Asked: at least £5 millio
 // A decision is still there after the page was closed.
 await page.getByRole("link", { name: /^Requirements/ }).click();
 await page.locator(".rows").getByRole("link", { name: /cyber insurance/ }).click();
+await page.locator(".detail h2", { hasText: "cyber insurance" }).waitFor(); // the page changes a moment after the click
 await page.getByLabel("Owner").fill("Dana");
 await page.getByLabel("Owner").press("Tab");
 await page.getByLabel("Status").selectOption("met");

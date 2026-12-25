@@ -15,9 +15,12 @@ import tarfile
 import urllib.request
 import zipfile
 from html import escape
+from importlib.metadata import distribution
 from pathlib import Path
 
 import pypdf
+
+from mustmeet import documents
 
 ROOT = Path(__file__).parent.parent
 WEB = ROOT / "web"
@@ -29,7 +32,7 @@ PAGES = {"index": "", "use-cases": "Use cases", "guide": "How to use it", "resul
 PYODIDE_VERSION = "314.0.8"
 PYODIDE_URL = f"https://registry.npmjs.org/pyodide/-/pyodide-{PYODIDE_VERSION}.tgz"
 PYODIDE_SHA256 = "9a52704e0ae5b07aaacb8e4fed9f1658e8024694a078695ea45ac79dee4cefcb"
-PYODIDE_FILES = ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"]
+PYODIDE_FILES = ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "pyodide-lock.json"]
 
 # The parts of the package that the browser needs. The search models and the
 # local server stay out.
@@ -136,19 +139,40 @@ def _pyodide() -> bytes:
 
 
 def _add_browser_engine(folder: Path) -> None:
+    """Python itself, and in python.json the source text of every module that it can import.
+
+    Text and not a zip file, because some web hosts do not serve archives.
+    """
     folder.mkdir(parents=True)
     with tarfile.open(fileobj=io.BytesIO(_pyodide())) as archive:
         for name in PYODIDE_FILES:
             (folder / name).write_bytes(archive.extractfile(f"package/{name}").read())
-    with zipfile.ZipFile(folder / "python.zip", "w", zipfile.ZIP_DEFLATED) as archive:
-        for name in BROWSER_MODULES:
-            archive.write(ROOT / "mustmeet" / f"{name}.py", f"mustmeet/{name}.py")
-        library = Path(pypdf.__file__).parent
-        for file in sorted(library.rglob("*.py")):
-            archive.write(file, f"pypdf/{file.relative_to(library)}")
+        library = zipfile.ZipFile(io.BytesIO(archive.extractfile("package/python_stdlib.zip").read()))
+    modules = {name: library.read(name).decode("utf-8") for name in library.namelist() if name.endswith(".py")}
+    for name in BROWSER_MODULES:
+        modules[f"mustmeet/{name}.py"] = (ROOT / "mustmeet" / f"{name}.py").read_text(encoding="utf-8")
+    pdf = Path(pypdf.__file__).parent
+    for file in sorted(pdf.rglob("*.py")):
+        modules[f"pypdf/{file.relative_to(pdf).as_posix()}"] = file.read_text(encoding="utf-8")
+    license_file = next(file for file in distribution("pypdf").files if file.name.startswith("LICENSE"))
+    (folder / "LICENSES.txt").write_text(
+        f"Pyodide {PYODIDE_VERSION}, Mozilla Public License 2.0, source: https://github.com/pyodide/pyodide\n"
+        "Python and its library, PSF License: https://docs.python.org/3/license.html\n\n"
+        f"pypdf\n\n{license_file.read_text()}",
+        encoding="utf-8",
+    )
+    (folder / "python.json").write_text(json.dumps(modules, ensure_ascii=False), encoding="utf-8")
 
 
-def build(folder: Path, browser_engine: bool = True) -> None:
+def _word_to_text(folder: Path) -> None:
+    """Replace the Word files of the samples by text files, for a host that does not serve Word files."""
+    for file in list(folder.rglob("*.docx")):
+        [(_, text)] = documents.read_pages(file.name, file.read_bytes())
+        file.with_suffix(".txt").write_text(text, encoding="utf-8")
+        file.unlink()
+
+
+def build(folder: Path, browser_engine: bool = True, word_files: bool = True) -> None:
     """Write the website into an empty folder."""
     shutil.copytree(WEB, folder, ignore=shutil.ignore_patterns("pages", "layout.html"), dirs_exist_ok=True)
     for name, html in pages().items():
@@ -156,8 +180,11 @@ def build(folder: Path, browser_engine: bool = True) -> None:
     samples = {}
     for sample in sorted((WEB / "samples").glob("*.json")):
         source = ROOT / "examples" / sample.stem
-        shutil.copytree(source, folder / "samples" / sample.stem)
-        samples[sample.stem] = [file.name for file in sorted((source / "company").iterdir())]
+        copy = folder / "samples" / sample.stem
+        shutil.copytree(source, copy)
+        if not word_files:
+            _word_to_text(copy)
+        samples[sample.stem] = sorted(file.name for file in (copy / "company").iterdir())
     (folder / "samples" / "files.json").write_text(json.dumps(samples), encoding="utf-8")
     if browser_engine:
         _add_browser_engine(folder / "engine")
@@ -166,10 +193,12 @@ def build(folder: Path, browser_engine: bool = True) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build the website")
     parser.add_argument("folder", type=Path)
-    folder = parser.parse_args().folder
+    parser.add_argument("--no-word-files", action="store_true", help="for a web host that does not serve Word files")
+    options = parser.parse_args()
+    folder = options.folder
     if folder.exists() and any(folder.iterdir()):
         raise SystemExit(f"{folder} is not empty. Remove it or choose another folder.")
-    build(folder)
+    build(folder, word_files=not options.no_word_files)
     size = sum(file.stat().st_size for file in folder.rglob("*") if file.is_file())
     print(f"Built {folder} ({size / 1e6:.1f} MB)")
 

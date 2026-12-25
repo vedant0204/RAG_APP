@@ -95,7 +95,11 @@ function overview({ app, check, review, words, rows, kept, open, change, state }
         send.length ? h("section", {}, h("h2", {}, `To send (${send.filter((row) => row.verdict === "done").length} of ${send.length} done)`), h("ul", { class: "ticks" }, send.map((row) => h("li", {}, h("label", { class: "tick" },
           h("input", { type: "checkbox", id: `send-${row.id}`, checked: row.verdict === "done", onchange: (e) => change(row.id, { verdict: e.target.checked ? "done" : "todo" }) }), h("span", {}, row.text)))))) : null)),
     h("p", { class: "foot" }, `Checked with ${review.model} against ${plural(review.evidence.length, "document")}. Quotes are copied from the files by the app. A person must confirm each status before anything is sent.`,
-      check.sample ? null : h("button", { type: "button", class: "text", onclick: () => { if (!confirm("Delete this check from this browser?")) return; deleteCheck(check); app.go("home"); } }, "Delete this check")));
+      check.sample ? null : h("button", { type: "button", class: "text", onclick: event => {
+        const button = event.currentTarget; // the first click asks, the second one deletes
+        if (!button.dataset.sure) { button.dataset.sure = "yes"; button.textContent = "Click again to delete it for good"; return; }
+        deleteCheck(check); app.go("home");
+      } }, "Delete this check")));
 }
 
 /** Each block is one requirement, in the order of the document. */

@@ -21,7 +21,11 @@ export async function prepareAgain(app, check) {
 
 async function sampleFiles(name) {
   const names = await fetch("samples/files.json").then((reply) => reply.json());
-  const load = async (path, file) => ({ name: file, bytes: new Uint8Array(await (await fetch(path)).arrayBuffer()) });
+  const load = async (path, file) => {
+    const reply = await fetch(path);
+    if (!reply.ok) throw new Error(`${path}: ${reply.status}`);
+    return { name: file, bytes: new Uint8Array(await reply.arrayBuffer()) };
+  };
   return Promise.all([load(`samples/${name}/tender.pdf`, "tender.pdf"), ...names[name].map((file) => load(`samples/${name}/company/${encodeURIComponent(file)}`, file))]);
 }
 

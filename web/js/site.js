@@ -71,7 +71,7 @@ const JOBS = [
   { id: "security", job: "security", file: "bank_security", who: "Software companies that sell to banks, hospitals and other careful customers", pain: "The deal is agreed, then the security team sends its list. Every week without an answer is a week without the contract.", company: "A payroll software company" },
   { id: "grant", job: "grant", file: "energy_grant", who: "Charities, schools, community groups and research teams", pain: "One formal point can sink an application, and the volunteers who wrote it hear about it weeks later.", company: "A village hall" },
   { id: "audit", job: "audit", file: "supplier_code", who: "Factories, farms and service firms with big customers", pain: "Each customer has its own code of conduct. The proof is spread over a handbook, a safety log and a report from last year.", company: "A textile factory" },
-  { id: "catering", job: "tender", file: "university_catering", who: "A second tender, from another trade", pain: "A caterer bids for a university campus. One old hygiene rating and one insurance date decide everything.", company: "A catering company" },
+  { id: "catering", job: "tender", file: "university_catering", who: "A second tender, from another trade", pain: "A caterer bids for a university campus. One kitchen is rated 4 where 5 is asked, and the insurance ends before the deadline.", company: "A catering company" },
 ];
 
 const cases = document.querySelector("#cases");

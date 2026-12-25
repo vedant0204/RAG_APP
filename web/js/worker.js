@@ -2,6 +2,7 @@
 // that the page stays smooth. The files never leave this worker unless the
 // person chose an AI model that needs them.
 import { loadPyodide } from "../engine/pyodide.mjs";
+import { zip } from "./zip.js";
 
 const engine = new URL("../engine/", import.meta.url).href;
 
@@ -25,15 +26,15 @@ function post(url, body, headers) {
 }
 
 const ready = (async () => {
-  const [python, code] = await Promise.all([
-    loadPyodide({ indexURL: engine }),
-    fetch(`${engine}python.zip`).then((reply) => (reply.ok ? reply.arrayBuffer() : Promise.reject(new Error("engine")))),
-  ]);
-  python.unpackArchive(code, "zip", { extractDir: "/app" });
+  const reply = await fetch(`${engine}python.json`);
+  if (!reply.ok) throw new Error("engine");
+  // Python wants its modules in one zip file. The website holds them as text.
+  const modules = URL.createObjectURL(new Blob([zip(await reply.json())]));
+  const python = await loadPyodide({ indexURL: engine, stdLibURL: modules });
+  URL.revokeObjectURL(modules);
   python.registerJsModule("page", { post, send: (text) => postMessage(JSON.parse(text)) });
   await python.runPythonAsync(`
-import json, sys
-sys.path.insert(0, "/app")
+import json
 import page
 from mustmeet.documents import DocumentError
 from mustmeet.llm import GoogleModel, LLMError, OllamaModel
