@@ -1,5 +1,0 @@
-Find the answer to this question in the text below: {question}
-
-{context}
-
-Answer the question "{question}" in one short sentence, using the facts in the text. Only if the text says nothing about it, write: I don't know.

@@ -1,0 +1,14 @@
+/* Small changes to Streamlit's own page, so that it matches the review screen. */
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stMainBlockContainer"] { max-width: 1440px; padding: 52px clamp(16px, 4vw, 48px) 48px; }
+.opening { background: #0b2239; color: #fff; padding: clamp(24px, 4vw, 56px) clamp(18px, 4vw, 56px) 0; margin-bottom: 12px; overflow: hidden; }
+.opening h1 { color: #fff; font-size: clamp(32px, 4.4vw, 58px); line-height: 1.04; letter-spacing: -0.025em; font-weight: 680; max-width: 17ch; margin: 0; padding: 0; text-wrap: balance; }
+.opening p { font-size: 18px; line-height: 1.5; color: #d5dfe8; max-width: 60ch; margin: 18px 0 0; }
+.opening .blocks { display: flex; gap: 4px; align-items: flex-end; margin-top: clamp(28px, 4vw, 52px); }
+.opening i { flex: 1 1 0; height: 40px; border-radius: 3px 3px 0 0; background: #5c7388; }
+.opening i.qualify { height: 88px; }
+.opening i.met { background: #3ddc97; }
+.opening i.partly { background: #ffc94d; }
+.opening i.conflict, .opening i.missing { background: #ff6b5e; }
+.opening i.check { background: #b9a7ff; }
+.opening i.todo { background: #8fd3ff; }

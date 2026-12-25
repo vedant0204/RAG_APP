@@ -1,135 +1,187 @@
+"""The live app: choose files, watch the check run, work through the result.
+
+The result screen itself is static/review.js, which the online example uses too.
+"""
+
+import json
 import sys
+import threading
+from html import escape
 from pathlib import Path
 
 import streamlit as st
 
-from llm import LLMError, get_llm
-from rag_logic import (
-    SUPPORTED_TYPES,
-    DocumentError,
-    DocumentStore,
-    answer_question,
-    source_label,
+from mustmeet import llm as llm_module
+from mustmeet.documents import SUPPORTED_TYPES, DocumentError
+from mustmeet.llm import LLMError
+from mustmeet.review import run_review
+
+HERE = Path(__file__).parent
+STATIC = HERE / "static"
+EXAMPLE = HERE / "examples" / "council_it"
+MAX_FILES = 20
+
+st.set_page_config(page_title="MustMeet tender check", page_icon=":material/fact_check:", layout="wide")
+st.html(f"<style>{(STATIC / 'app.css').read_text(encoding='utf-8')}</style>")
+
+show_review = st.components.v2.component(
+    "mustmeet_review",
+    css=(STATIC / "review.css").read_text(encoding="utf-8"),
+    js=(STATIC / "vendor" / "write-excel-file.min.js").read_text(encoding="utf-8")
+    + "\n"
+    + (STATIC / "review.js").read_text(encoding="utf-8")
+    + """
+export default function ({ data, parentElement }) {
+  let root = parentElement.querySelector(".review");
+  if (!root) {
+    root = document.createElement("div");
+    root.className = "review";
+    parentElement.append(root);
+  }
+  mountReview(root, data);
+}
+""",
 )
 
-SAMPLE = Path(__file__).parent / "samples" / "sample_handbook.md"
-SAMPLE_QUESTIONS = [
-    "How many days of annual leave do staff get?",
-    "Can nurses work from home?",
-    "What is the car travel refund per kilometre?",
-]
 
-st.set_page_config(page_title="Sir Reads-a-Lot", page_icon=":material/menu_book:")
-
-
-def safe(text):
-    """Make untrusted text safe for st.markdown and similar.
-
-    Streamlit already escapes HTML. This also stops images, which would let a
-    document or file name make the browser contact another website.
-    """
+def safe(text: str) -> str:
+    """Stop images and formulas in text that comes from files. Streamlit escapes HTML itself."""
     return text.replace("![", r"!\[").replace("$", r"\$")
 
 
-def show_message(message):
-    with st.chat_message(message["role"]):
-        st.markdown(safe(message["text"]))
-        if message["excerpts"]:
-            with st.expander(safe("Sources: " + "; ".join(message["sources"]))):
-                for label, excerpt in message["excerpts"]:
-                    st.caption(safe(label))
-                    st.code(excerpt, language=None, wrap_lines=True)
+class Job:
+    """One check, running in the background so that the page stays usable."""
 
+    def __init__(self, tender, company, llm):
+        self.message, self.done, self.total = "Starting", 0, 1
+        self.review = self.error = None
+        self.stopped = False
+        self._work = (tender, company, llm)
+        self.thread = threading.Thread(target=self._run, daemon=True)
+        self.thread.start()
 
-def add_file(name, content):
-    try:
-        with st.spinner("Reading your document..."):
-            store.add_file(name, content)
-    except DocumentError as error:
-        st.sidebar.error(safe(str(error)))
-
-
-try:
-    llm = get_llm()
-except LLMError as error:
-    st.error(str(error))
-    st.stop()
-
-# Each browser session gets its own documents and chat
-if "store" not in st.session_state:
-    with st.spinner("Getting ready. The first start downloads two small models..."):
+    def _run(self):
         try:
-            st.session_state.store = DocumentStore()
-        except Exception as error:  # downloads can fail in many ways
-            print(f"Could not load the search models: {error!r}", file=sys.stderr)
-            st.error("The search models could not be loaded. Check the internet connection.")
-            st.stop()
-    st.session_state.messages = []
-store = st.session_state.store
+            for step in run_review(*self._work):
+                self.message, self.done, self.total = step.message, step.done, step.total
+                self.review = step.review
+                if self.stopped:
+                    return
+        except (DocumentError, LLMError) as error:
+            self.error = str(error)
+        except Exception as error:  # for example a failed download of the search models
+            print(f"The check failed: {error!r}", file=sys.stderr)
+            self.error = "Something went wrong during the check. Please try again."
+        finally:
+            self._work = None  # do not keep the files longer than needed
 
-# --- Sidebar ---
 
-with st.sidebar:
-    st.header("Your documents")
-    uploaded_file = st.file_uploader("Add a PDF, Word, text or Markdown file", SUPPORTED_TYPES)
-    if uploaded_file:
-        # Streamlit reruns this script on every action; add_file skips known files
-        add_file(uploaded_file.name, uploaded_file.getvalue())
-    if st.button("Use a sample document", disabled=SAMPLE.name in store.file_names):
-        add_file(SAMPLE.name, SAMPLE.read_bytes())
-        st.rerun()
+def start(tender, company):
+    st.session_state.job = Job(tender, company, llm_module.get_llm())
 
-    if store.file_names:
-        st.caption("Ready to answer questions about:")
-        for name in store.file_names:
-            st.text(name)
 
-    st.divider()
-    if llm.is_local:
-        st.caption(f"Answers come from {llm.model}, running on this computer.")
-    else:
-        st.warning(
-            "Do not upload private documents. Parts of them are sent to Google "
-            f"to answer your questions with {llm.model}, and Google may use them "
-            "to improve its products."
-        )
-    if st.session_state.messages and st.button("Clear chat"):
-        st.session_state.messages = []
-        st.rerun()
+@st.cache_data
+def example_review():
+    return json.loads((STATIC / "example.json").read_text(encoding="utf-8"))
 
-# --- Chat ---
 
-st.title("Sir Reads-a-Lot")
-st.caption("Ask questions about your documents and see where each answer comes from.")
+def example_files():
+    company = sorted((EXAMPLE / "company").iterdir())
+    return (
+        ("tender.pdf", (EXAMPLE / "tender.pdf").read_bytes()),
+        [(path.name, path.read_bytes()) for path in company],
+    )
 
-# chat_input returns the question once, so a rerun does not ask it again
-query = st.chat_input("Ask about your documents")
 
-if not st.session_state.messages and not query:
-    if not store.file_names:
-        st.info("Add a document in the sidebar to start, or use the sample document.")
-    elif store.file_names == [SAMPLE.name]:
-        st.write("Try one of these:")
-        for question in SAMPLE_QUESTIONS:
-            if st.button(question):
-                query = question
+def opening():
+    """The first thing visitors see: what the app does, with the example as the picture."""
+    rows = [row for row in example_review()["requirements"] if row["kind"] != "none"]
+    blocks = "".join(
+        f'<i class="{escape(row["verdict"])} {escape(row["kind"])}"></i>' for row in rows
+    )
+    st.html(
+        f"""<div class="opening"><h1>Which requirements of this tender can you prove?</h1>
+        <p>MustMeet reads the tender, lists every requirement and looks for proof in your company's
+        documents. You see the exact sentence and page, and what would get your bid rejected.</p>
+        <div class="blocks" aria-hidden="true">{blocks}</div></div>"""
+    )
 
-for message in st.session_state.messages:
-    show_message(message)
 
-if query:
-    question = {"role": "user", "text": query, "sources": [], "excerpts": []}
-    show_message(question)
-    reply = {"role": "assistant", "sources": [], "excerpts": []}
+def start_page():
+    opening()
     try:
-        with st.spinner("Thinking..."):
-            answer = answer_question(query, store, llm)
-        reply["text"] = answer.text
-        reply["sources"] = answer.sources
-        reply["excerpts"] = [
-            (source_label(chunk), chunk.page_content) for chunk in answer.chunks
-        ]
+        llm = llm_module.get_llm()
     except LLMError as error:
-        reply["text"] = str(error)
-    st.session_state.messages += [question, reply]
-    st.rerun()  # draw the finished chat, without the example questions
+        st.error(str(error))
+        llm = None
+
+    left, right = st.columns(2, gap="large")
+    tender = left.file_uploader("The tender", SUPPORTED_TYPES, help="One PDF, Word, text or Markdown file")
+    company = right.file_uploader(
+        "Your company's documents",
+        SUPPORTED_TYPES,
+        accept_multiple_files=True,
+        help="For example insurance papers, certificates, policies, case studies and CVs",
+    )
+    if llm and not llm.is_local:
+        st.warning(
+            "This online version sends the text to Google's free service, and Google may use it "
+            "to improve its products. Do not upload confidential documents here."
+        )
+    elif llm:
+        st.caption(f"The check runs on this computer with {llm.model}. Your files do not leave it.")
+
+    with st.container(horizontal=True):
+        if st.button("Check this tender", type="primary", disabled=not (llm and tender and company)):
+            if len(company) > MAX_FILES:
+                st.error(f"Please add at most {MAX_FILES} company documents.")
+            else:
+                start((tender.name, tender.getvalue()), [(f.name, f.getvalue()) for f in company])
+                st.rerun()
+        if st.button("Open a finished example"):
+            st.session_state.example = example_review()
+            st.rerun()
+        if st.button("Run the example live", disabled=not llm):
+            start(*example_files())
+            st.rerun()
+
+
+def back_button():
+    if st.button("New check", icon=":material/arrow_back:"):
+        if job := st.session_state.pop("job", None):
+            job.stopped = True
+        st.session_state.pop("example", None)
+        st.rerun()
+
+
+def job_page(job: Job):
+    running = job.thread.is_alive() and not job.stopped
+
+    @st.fragment(run_every=2 if running else None)
+    def progress():
+        if running and not job.thread.is_alive():
+            st.rerun()  # finished: draw the page once more without the timer
+        if job.error:
+            st.error(safe(job.error))
+        elif job.stopped:
+            st.warning("Stopped. Requirements that were not checked are marked as waiting.")
+        elif running:
+            with st.container(horizontal=True, vertical_alignment="center"):
+                st.progress(job.done / job.total, safe(f"{job.message} ({job.done} of {job.total})"))
+                if st.button("Stop"):
+                    job.stopped = True
+                    st.rerun()
+        if job.review and job.review.requirements:
+            show_review(data=job.review.to_dict(), key="review")
+
+    progress()
+
+
+if "example" in st.session_state:
+    back_button()
+    show_review(data=st.session_state.example, key="review")
+elif "job" in st.session_state:
+    back_button()
+    job_page(st.session_state.job)
+else:
+    start_page()

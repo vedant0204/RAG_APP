@@ -1,0 +1,88 @@
+import json
+
+import pytest
+from conftest import FakeLLM
+
+from mustmeet.documents import Block, read_blocks
+from mustmeet.requirements import find_candidates, find_facts, sort_batch
+
+
+def candidates(text):
+    return find_candidates(read_blocks("t.txt", text.encode()))
+
+
+def test_every_obligation_word_is_found_and_other_sentences_are_not():
+    found = candidates("The city has 14 sites. The Supplier must answer calls. Staff shall wear a badge. The contract runs for four years. A plan is required to start.")
+    assert [r.text for r in found] == ["The Supplier must answer calls.", "Staff shall wear a badge.", "A plan is required to start."]
+
+
+def test_list_items_take_their_meaning_from_the_line_above():
+    found = candidates("The Bidder must have:\n• a licence;\n• an office.\n\nAdvantageous:\n• a second office.\n\nBackground:\n• the city is old.")
+    assert [(r.full_text, r.mandatory) for r in found] == [
+        ("The Bidder must have: a licence;", True),
+        ("The Bidder must have: an office.", True),
+        ("Advantageous: a second office.", False),
+    ]
+
+
+@pytest.mark.parametrize(
+    "text, mandatory",
+    [
+        ("The Supplier must reply.", True),
+        ("The Supplier should reply.", False),
+        ("The Supplier will reply.", True),
+        ("Transport will preferably be by train.", False),
+        ("The Supplier must reply and should call.", True),
+    ],
+)
+def test_mandatory_or_optional(text, mandatory):
+    assert candidates(text)[0].mandatory is mandatory
+
+
+def test_inner_list_is_joined_to_its_point():
+    blocks = [
+        Block("text", "The expert shall have:", 1),
+        Block("bullet", "knowledge of:", 1, marker="•"),
+        Block("bullet", "firewalls;", 1, marker="o"),
+        Block("bullet", "backups.", 1, marker="o"),
+        Block("bullet", "a degree.", 1, marker="•"),
+    ]
+    assert [r.text for r in find_candidates(blocks)] == ["knowledge of: firewalls; backups.", "a degree."]
+
+
+def test_the_model_sorts_and_names_the_requirements():
+    batch = candidates("The Bidder must have insurance. The Council shall pay.")
+    sort_batch(batch, FakeLLM(kinds={"insurance": "qualify", "Council": "none"}))
+    assert [(r.kind, r.title) for r in batch] == [("qualify", "Title 1"), ("none", "Title 2")]
+
+
+@pytest.mark.parametrize(
+    "reply",
+    ["no json", "{}", '{"items": 3}', '{"items": [{"number": 9, "kind": "none"}, {"number": 1, "kind": "odd"}, 5]}'],
+)
+def test_a_bad_reply_never_loses_a_requirement(reply):
+    batch = candidates("The Bidder must have insurance for all of the work that it does here.")
+
+    class Broken(FakeLLM):
+        def generate(self, prompt, schema=None):
+            return reply
+
+    sort_batch(batch, Broken())
+    assert batch[0].kind == "deliver"
+    assert batch[0].title == "The Bidder must have insurance for all of the…"
+
+
+def test_facts_that_are_not_in_the_tender_are_dropped():
+    blocks = read_blocks("t.txt", b"Buyer: Northmere City Council\n\nBids by 26 February 2027")
+    facts = find_facts(blocks, FakeLLM(facts={"buyer": "Northmere City Council", "deadline": "26 February 2027", "value": "£9 million"}))
+    assert facts["buyer"] == "Northmere City Council"
+    assert facts["deadline"] == "26 February 2027"
+    assert facts["value"] == "" and facts["title"] == ""
+
+
+def test_schema_and_prompt_agree():
+    from mustmeet.requirements import KINDS, SORT_PROMPT, SORT_SCHEMA
+
+    assert all(f'"{kind}"' in SORT_PROMPT for kind in KINDS)
+    example = SORT_PROMPT.format(texts="").split("Reply with JSON only:\n")[1].split("\n")[0]
+    assert set(json.loads(example)["items"][0]) == set(SORT_SCHEMA["properties"]["items"]["items"]["required"])

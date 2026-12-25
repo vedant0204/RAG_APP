@@ -6,11 +6,20 @@ toolbarMode = "viewer"
 gatherUsageStats = false
 
 [server]
-maxUploadSize = 10
+maxUploadSize = 20
+# Serves the fonts in static/
+enableStaticServing = true
 
 [theme]
-base = "dark"
-primaryColor = "#e0a458"
-backgroundColor = "#16181d"
-secondaryBackgroundColor = "#20232b"
-textColor = "#eceae4"
+base = "light"
+font = "Hanken Grotesk, sans-serif"
+primaryColor = "#1257c9"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f3f6f8"
+textColor = "#0b2239"
+baseRadius = "6px"
+
+[[theme.fontFaces]]
+family = "Hanken Grotesk"
+url = "app/static/fonts/hanken-grotesk.woff2"
+weight = "100 900"
