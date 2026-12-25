@@ -59,7 +59,9 @@ export function bidSignal(rows, finished = true) {
   const n = (list, one, many) => `${list.length} ${list.length === 1 ? one : many}`;
   if (!finished) {
     const waiting = rows.filter((r) => r.verdict === "waiting");
-    return { level: "busy", title: "Reading and checking", text: waiting.length ? `${n(waiting, "requirement", "requirements")} to go.` : "", rows: [] };
+    const started = rows.some((r) => ["qualify", "deliver"].includes(r.kind) && r.verdict !== "waiting");
+    const text = started && waiting.length ? `${n(waiting, "requirement", "requirements")} to go.` : "Each requirement gets a block. The colour shows the result.";
+    return { level: "busy", title: "Reading and checking", text, rows: [] };
   }
   if (failed.length)
     return {
@@ -216,11 +218,12 @@ export function mountReview(root, review, { storage = globalThis.localStorage, w
   // Each block is one requirement, in the order of the tender.
   function map(rows) {
     const groups = [];
-    for (const row of rows.filter((r) => r.kind !== "none")) {
+    const kept = rows.filter((r) => r.kind !== "none");
+    for (const row of kept) {
       if (groups.at(-1)?.name !== row.chapter) groups.push({ name: row.chapter, rows: [] });
       groups.at(-1).rows.push(row);
     }
-    return h("div", { class: "map", role: "group", "aria-label": "Map of the tender. Each block is one requirement." },
+    return h("div", { class: `map${kept.length > 50 ? " many" : ""}`, role: "group", "aria-label": "Map of the tender. Each block is one requirement." },
       groups.map((group) => h("div", { class: "group", style: `--n:${group.rows.length}` },
         h("div", { class: "cells" }, group.rows.map((r) => h("button", {
           type: "button",

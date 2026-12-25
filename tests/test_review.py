@@ -32,6 +32,7 @@ def test_a_full_review(fake_models):
     assert rows["1.2"]["verdict"] == "missing" and not rows["1.2"]["mandatory"]
     assert rows["1.3"]["verdict"] == "none"  # still in the data, so it can be put back
     assert rows["1.4"]["verdict"] == "todo"
+    assert [r["text"] for r in review["rest"]] == ["Bids by 26 February 2027"]  # shown in its own tab
     assert review["finished"] and steps[-1].done == steps[-1].total
     json.dumps(review)  # plain data
 
