@@ -73,5 +73,5 @@ code { font: 15.5px ui-monospace, Consolas, monospace; background: #fff; border:
 @media (max-width: 720px) {
   .nav { height: auto; padding-top: 16px; flex-wrap: wrap; gap: 6px 16px; } .nav nav { order: 3; flex-basis: 100%; margin: 0; gap: 20px; font-size: 16px; } .nav .button { margin-left: auto; min-height: 42px; padding-inline: 15px; } .hero { padding-top: 148px; } .pagehead { padding-top: 148px; }
   .gaps > * { grid-template-columns: minmax(0, 1fr); padding: 18px 0; } .gaps .head { display: none; } .gaps [class^="v-"] { justify-self: start; } .gaps b:nth-child(2)::before { content: "You have: "; color: var(--quiet); font-weight: 450; }
-  .features, .numbers, .foot .wide, .cases a { grid-template-columns: minmax(0, 1fr); } .demotabs button { padding: 0 11px; font-size: 15px; } .sheet header { flex-direction: column; gap: 0; } .jobs dl div { grid-template-columns: minmax(0, 1fr); } .buttons .button { flex: 1 1 100%; }
+  .features, .numbers, .foot .wide, .cases a { grid-template-columns: minmax(0, 1fr); } .demotabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .demotabs button { flex: none; padding: 0 9px; font-size: 14.5px; } .sheet header { flex-direction: column; gap: 0; } .jobs dl div { grid-template-columns: minmax(0, 1fr); } .buttons .button { flex: 1 1 100%; }
 }
