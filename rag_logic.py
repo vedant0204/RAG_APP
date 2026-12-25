@@ -43,10 +43,10 @@ NOT_FOUND = (
     "Try rephrasing your question or uploading a more detailed document."
 )
 
-PROMPT = """Answer the question using only the context below. Keep the answer short and direct.
-If the context does not contain the answer, reply with exactly: I don't know.
+# Chosen on eval/tuning_questions.json. A stricter prompt made gemma:2b say that
+# the answer was missing when it was there.
+PROMPT = """Read the text and answer the question in one short sentence.
 
-Context:
 {context}
 
 Question: {question}

@@ -32,12 +32,13 @@ def normalise(text):
 
 
 def is_correct(question, reply):
-    refused = bool(REFUSAL.search(normalise(reply)))
+    sentences = re.split(r"(?<=[.!?])\s+", normalise(reply))
+    answered = " ".join(text for text in sentences if not REFUSAL.search(text))
     if not question.get("answerable", True):
-        return refused
-    return not refused and all(
-        re.search(pattern, reply, re.IGNORECASE) for pattern in question["answer"]
-    )
+        return bool(REFUSAL.search(normalise(reply)))
+    # Small models sometimes answer and then add "the context does not say more".
+    # Only the sentences that are not refusals are searched for the facts.
+    return all(re.search(pattern, answered, re.IGNORECASE) for pattern in question["answer"])
 
 
 def evidence_rank(question, chunks):

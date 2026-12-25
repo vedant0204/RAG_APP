@@ -14,6 +14,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: evaluation-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   evaluate:
     name: ${{ matrix.name }}
@@ -23,18 +27,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: "tuning gemma 2b strict", model: "gemma:2b", code: ".", questions: "tuning", prompt: ""}
-          - {name: "tuning gemma 2b langchain_default", model: "gemma:2b", code: ".", questions: "tuning", prompt: "--prompt eval/prompts/langchain_default.txt"}
-          - {name: "tuning gemma 2b short", model: "gemma:2b", code: ".", questions: "tuning", prompt: "--prompt eval/prompts/short.txt"}
-          - {name: "tuning gemma 2b question_first", model: "gemma:2b", code: ".", questions: "tuning", prompt: "--prompt eval/prompts/question_first.txt"}
-          - {name: "tuning gemma3 1b strict", model: "gemma3:1b", code: ".", questions: "tuning", prompt: ""}
-          - {name: "tuning gemma3 1b langchain_default", model: "gemma3:1b", code: ".", questions: "tuning", prompt: "--prompt eval/prompts/langchain_default.txt"}
-          - {name: "tuning gemma3 1b short", model: "gemma3:1b", code: ".", questions: "tuning", prompt: "--prompt eval/prompts/short.txt"}
-          - {name: "tuning gemma3 1b question_first", model: "gemma3:1b", code: ".", questions: "tuning", prompt: "--prompt eval/prompts/question_first.txt"}
-          - {name: "tuning gemma3 4b strict", model: "gemma3:4b", code: ".", questions: "tuning", prompt: ""}
-          - {name: "tuning gemma3 4b langchain_default", model: "gemma3:4b", code: ".", questions: "tuning", prompt: "--prompt eval/prompts/langchain_default.txt"}
-          - {name: "tuning gemma3 4b short", model: "gemma3:4b", code: ".", questions: "tuning", prompt: "--prompt eval/prompts/short.txt"}
-          - {name: "tuning gemma3 4b question_first", model: "gemma3:4b", code: ".", questions: "tuning", prompt: "--prompt eval/prompts/question_first.txt"}
+          - {name: "Stage 1 version, gemma 2b", model: "gemma:2b", code: "stage1"}
+          - {name: "Current version, gemma 2b", model: "gemma:2b", code: "."}
+          - {name: "Current version, gemma3 1b", model: "gemma3:1b", code: "."}
+          - {name: "Current version, gemma3 4b", model: "gemma3:4b", code: "."}
     env:
       OLLAMA_MODEL: ${{ matrix.model }}
     steps:
@@ -55,4 +51,26 @@ jobs:
           ollama pull "$OLLAMA_MODEL"
       - run: >
           python eval/run.py --answers --code "${{ matrix.code }}"
-          --questions "${{ matrix.questions }}" --output results.json ${{ matrix.prompt }}
+          --output results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: results.json
+
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt playwright && playwright install --with-deps chromium
+      - run: curl -fsSL https://ollama.com/install.sh | sh
+      - run: |
+          timeout 60 sh -c 'until ollama list; do sleep 1; done'
+          ollama pull gemma:2b
+          streamlit run app.py --server.headless true &
+          timeout 60 sh -c 'until curl -sf localhost:8501/_stcore/health; do sleep 1; done'
+          python docs/take_screenshots.py
+          for name in start answer; do echo "IMAGE $name $(base64 -w0 docs/$name.png)"; done

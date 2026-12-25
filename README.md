@@ -1,120 +1,84 @@
-# RAG Chatbot with LangChain and Gemma
+# Sir Reads-a-Lot
 
-This project is a Retrieval-Augmented Generation (RAG)-based application that allows users to upload various document formats (**PDF, TXT, DOCX, MD**) and ask natural language questions. The system retrieves relevant content from the documents and generates human-like answers using a **local LLM (Gemma)**.
+Ask questions about your own documents and see the file, page and text behind each answer. It is a retrieval-augmented generation (RAG) app that can run entirely on your computer with an open Gemma model.
 
----
+![A question about a PDF manual, answered with its source page](docs/answer.png)
 
-## Features
+## What it does
 
-- Upload support for `.pdf`, `.txt`, `.docx`, and `.md` files.
-- Automatic text extraction, chunking, and vectorization of content.
-- Local vector database (**ChromaDB**) for similarity-based retrieval.
-- Each browser session has its own documents, kept in memory and never shared with other users.
-- Embedding with **all-MiniLM-L6-v2** (the ONNX version provided by Chroma, so PyTorch is not needed).
-- Answer generation using **Gemma 2B** model running locally via **Ollama**.
-- Source document name is shown along with the generated answer.
-- Predefined responses for greetings and casual interactions.
-- Weakly related text is filtered out before it reaches the model, to reduce unrelated answers.
+- Reads PDF, Word, Markdown and text files.
+- Finds the right passage by meaning **and** by exact words, so codes such as `E-47` work too.
+- Shows the file, the PDF page and the exact text the answer is based on.
+- Says so when the documents do not contain the answer.
+- Keeps each visitor's documents separate, in memory only. They are gone when the session ends.
+- Runs locally with Ollama, or online with a Gemma model hosted by Google.
 
----
+## How it works
 
-## Tech Stack
-
-| Component         | Description                                 |
-|------------------|---------------------------------------------|
-| LLM              | Gemma 2B via Ollama (Local)                  |
-| Embedding Model  | all-MiniLM-L6-v2 (ONNX, via Chroma)         |
-| Vector Store     | Chroma (local, in memory)                    |
-| Text Splitter    | RecursiveCharacterTextSplitter               |
-| UI Framework     | Streamlit (for file upload and chat interface) |
-| RAG Framework    | LangChain                                    |
-
----
-
-## How It Works
-
-### 1. Document Upload and Chunking
-
-- User uploads a document via Streamlit.
-- Document is parsed and split into overlapping text chunks (~800 characters with 200 overlap).
-
-### 2. Embedding and Storage
-
-- Each chunk is embedded using MiniLM and stored in ChromaDB.
-- The same file is only processed once per session. Documents are gone when the session ends.
-- PDF page numbers are stored with each chunk.
-
-### 3. Query Handling
-
-- User submits a natural language query.
-- If the whole message is a friendly phrase (e.g., “hi”, “thanks”), a predefined reply is given.
-- Otherwise, the same embedding model vectorizes the question.
-
-### 4. Retrieval and Answer Generation
-
-- Up to 4 of the most relevant chunks are retrieved based on cosine similarity.
-- Only chunks with a similarity of at least 0.2 are passed to the local Gemma model. If there are none, the app says it could not find an answer.
-- The system also displays the source file name(s) associated with the answer.
-
----
-
-## Directory Structure
-
-```
-RAG_APP/
-│
-├── app.py                     # Streamlit frontend
-├── rag_logic.py               # Document handling, search and QA logic
-├── llm.py                     # Language model interface (Ollama)
-├── tests/                     # Automated tests
-├── .github/workflows/         # Runs the tests on GitHub
-├── requirements.txt           # Python dependencies
-├── requirements-dev.txt       # Extra dependencies for the tests
+```mermaid
+flowchart TD
+    subgraph Adding a document
+        A[PDF, Word, Markdown or text] --> B[Split into chunks of about 800 characters]
+        B --> C[(Chroma: MiniLM embeddings, one collection per visitor)]
+        B --> D[Chunk text with file name and page]
+    end
+    subgraph Answering a question
+        Q[Question] --> V[Search by meaning: top 20]
+        Q --> K[Search by words, BM25: top 20]
+        C --> V
+        D --> K
+        V --> M[Merge the two lists]
+        K --> M
+        M --> R[Re-rank with a cross-encoder]
+        R -->|weak matches removed| P[Best 4 chunks and the question]
+        R -->|nothing relevant| N[Say that no answer was found]
+        P --> G[Gemma, local or hosted]
+        G --> S[Answer with file, page and text]
+    end
 ```
 
----
+## Results
 
-## Installation
+Being measured in the current pull request.
+
+## Run it on your computer
 
 You need Python 3.11 or newer and [Ollama](https://ollama.com/download).
 
-### 1. Create Virtual Environment
-
 ```bash
 python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-```
-
-### 2. Install Requirements
-
-```bash
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-```
-
-### 3. Start Ollama and Pull Gemma
-
-```bash
 ollama pull gemma:2b
-```
-
-### 4. Start the App
-
-```bash
 streamlit run app.py
 ```
 
----
+The first start downloads two small search models (about 170 MB in total). After setup, documents, search and answers all stay on your computer, and no API key is needed.
+
+## Put it online
+
+The app can run for free on [Streamlit Community Cloud](https://share.streamlit.io) with a Gemma model on Google's API:
+
+1. Create an API key in [Google AI Studio](https://aistudio.google.com/apikey).
+2. On Streamlit Community Cloud, choose **Create app** and select this repository, the `main` branch and `app.py`.
+3. Under **Advanced settings**, choose Python 3.12 and paste this into **Secrets**:
+
+   ```toml
+   LLM_PROVIDER = "google"
+   GOOGLE_API_KEY = "your key"
+   ```
+
+In this mode, parts of the uploaded documents are sent to Google, and the app warns visitors about it. Never commit the key to the repository.
 
 ## Settings
 
-These environment variables are optional:
-
-| Variable          | Default                       |
-|-------------------|-------------------------------|
-| `OLLAMA_MODEL`    | `gemma:2b`                    |
-| `OLLAMA_BASE_URL` | Ollama's default local address |
-
----
+| Variable | Default | Meaning |
+|---|---|---|
+| `LLM_PROVIDER` | `ollama` | `ollama` or `google` |
+| `OLLAMA_MODEL` | `gemma:2b` | Any model installed in Ollama |
+| `OLLAMA_BASE_URL` | Ollama's local address | Where Ollama is running |
+| `GOOGLE_API_KEY` | none | Needed when `LLM_PROVIDER` is `google` |
+| `GOOGLE_MODEL` | `gemma-4-26b-a4b-it` | Hosted model |
 
 ## Tests
 
@@ -123,14 +87,23 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-The tests use a fake language model, so Ollama is not needed. To also test with the real model, start Ollama and run:
+The tests use a fake language model, so Ollama is not needed. GitHub Actions runs them on every pull request, plus one check of the whole app with a real model. To run that check yourself, start Ollama and use `RUN_OLLAMA_TESTS=1 pytest -m ollama -s`.
 
-```bash
-RUN_OLLAMA_TESTS=1 pytest -m ollama -s
-```
+## Limits
 
----
+- Scanned PDFs are not supported, because there is no text recognition.
+- Each question is answered on its own; the app does not remember earlier questions in the chat.
+- Summaries read only the first part of the latest document.
+- One session can hold about 900,000 characters of text.
+- Small models still make mistakes. Check the source text shown under each answer.
 
-## Offline Use
+## Files
 
-Internet is needed for setup: installing packages, pulling Gemma, and downloading the MiniLM model (about 80 MB) the first time the app starts. After that, documents, search and answers all stay on your machine, and no API keys are needed.
+| Path | Purpose |
+|---|---|
+| `app.py` | Streamlit chat screen |
+| `rag_logic.py` | Loading files, storing chunks, building answers |
+| `search.py` | BM25, merging of results, re-ranking |
+| `llm.py` | Language models: Ollama and Google |
+| `eval/` | Test documents, questions and the measuring script |
+| `tests/` | Automated tests |
