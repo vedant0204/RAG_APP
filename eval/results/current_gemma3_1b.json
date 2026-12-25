@@ -1,0 +1,347 @@
+{
+  "search": {
+    "vector": {
+      "answerable": 33,
+      "found": 31,
+      "found_first": 27,
+      "mean_reciprocal_rank": 0.869,
+      "unanswerable": 8,
+      "stopped_before_model": 1,
+      "not_first": {
+        "q02": 3,
+        "q03": 2,
+        "q13": null,
+        "q16": 3,
+        "q21": null,
+        "q24": 2
+      }
+    },
+    "hybrid": {
+      "answerable": 33,
+      "found": 33,
+      "found_first": 29,
+      "mean_reciprocal_rank": 0.927,
+      "unanswerable": 8,
+      "stopped_before_model": 0,
+      "not_first": {
+        "q03": 2,
+        "q13": 4,
+        "q16": 2,
+        "q21": 3
+      }
+    },
+    "rerank": {
+      "answerable": 33,
+      "found": 31,
+      "found_first": 31,
+      "mean_reciprocal_rank": 0.939,
+      "unanswerable": 8,
+      "stopped_before_model": 4,
+      "not_first": {
+        "q03": null,
+        "q26": null
+      }
+    }
+  },
+  "answers": {
+    "model": "gemma3:1b",
+    "answerable": {
+      "correct": 28,
+      "total": 33
+    },
+    "unanswerable": {
+      "correct": 4,
+      "total": 8
+    },
+    "median_seconds": 5.6,
+    "rows": [
+      {
+        "id": "q01",
+        "question": "How many days of paid holiday does a full-time employee get?",
+        "reply": "Full-time employees receive 26 days of paid annual leave each year, plus public holidays.",
+        "correct": true,
+        "seconds": 8.1
+      },
+      {
+        "id": "q02",
+        "question": "Until when can I use holiday days left over from last year?",
+        "reply": "You can use holiday days left over from last year up to 31 March.",
+        "correct": true,
+        "seconds": 4.4
+      },
+      {
+        "id": "q03",
+        "question": "What should I do on the first morning I am too ill to work?",
+        "reply": "I'm sorry, I couldn't find an answer in the uploaded documents. Try rephrasing your question or uploading a more detailed document.",
+        "correct": false,
+        "seconds": 1.0
+      },
+      {
+        "id": "q04",
+        "question": "How long do new parents get full pay?",
+        "reply": "New parents receive full pay for up to 40 weeks of leave.",
+        "correct": false,
+        "seconds": 4.4
+      },
+      {
+        "id": "q05",
+        "question": "How much money does an employee get back per kilometre for using their own car?",
+        "reply": "An employee receives 0.38 euros per kilometre for using their own car.",
+        "correct": true,
+        "seconds": 6.7
+      },
+      {
+        "id": "q06",
+        "question": "What is form FN-204 used for?",
+        "reply": "Form FN-204 is used for submitting expenses to the finance portal.",
+        "correct": true,
+        "seconds": 6.2
+      },
+      {
+        "id": "q07",
+        "question": "How often must employees repeat fire safety training?",
+        "reply": "Fire safety training must be repeated every 24 months by all clinical staff.",
+        "correct": false,
+        "seconds": 6.0
+      },
+      {
+        "id": "q08",
+        "question": "Can nurses do their job from home?",
+        "reply": "Nurses cannot work remotely, except for telephone appointments.",
+        "correct": true,
+        "seconds": 3.4
+      },
+      {
+        "id": "q09",
+        "question": "What does printer error E-47 mean?",
+        "reply": "Error E-47 means the toner must be replaced.",
+        "correct": true,
+        "seconds": 3.8
+      },
+      {
+        "id": "q10",
+        "question": "How long must a password be?",
+        "reply": "Passwords must be at least 14 characters long.",
+        "correct": true,
+        "seconds": 4.0
+      },
+      {
+        "id": "q11",
+        "question": "My account got locked after typing the wrong password. How long do I have to wait?",
+        "reply": "You have 20 minutes to wait before the help desk will ask for your password.",
+        "correct": true,
+        "seconds": 4.5
+      },
+      {
+        "id": "q12",
+        "question": "How soon must I report a stolen laptop?",
+        "reply": "Within one hour.",
+        "correct": true,
+        "seconds": 8.1
+      },
+      {
+        "id": "q13",
+        "question": "What do I need to connect to before opening clinic systems at home?",
+        "reply": "You need to connect through the Harbour VPN before opening any clinic systems from home.",
+        "correct": true,
+        "seconds": 4.1
+      },
+      {
+        "id": "q14",
+        "question": "How long are backup copies kept?",
+        "reply": "Backup copies are kept for 90 days.",
+        "correct": true,
+        "seconds": 4.1
+      },
+      {
+        "id": "q15",
+        "question": "What is the biggest file I can attach to an email?",
+        "reply": "You can attach up to 25 MB of files to an email.",
+        "correct": true,
+        "seconds": 3.4
+      },
+      {
+        "id": "q16",
+        "question": "What does the code C4 mean on the Aerolite 300?",
+        "reply": "The display shows C4, indicating a back cover is open.",
+        "correct": true,
+        "seconds": 7.0
+      },
+      {
+        "id": "q17",
+        "question": "How do I stop children from changing the settings on the Aerolite 300?",
+        "reply": "To lock the buttons, hold the lock button for 5 seconds.",
+        "correct": true,
+        "seconds": 8.3
+      },
+      {
+        "id": "q18",
+        "question": "How often should the main filter of the Aerolite 300 be replaced?",
+        "reply": "The main filter should be replaced every 9 months.",
+        "correct": true,
+        "seconds": 7.2
+      },
+      {
+        "id": "q19",
+        "question": "How loud is the Aerolite 300 in sleep mode?",
+        "reply": "The Aerolite 300 is set to 22 decibels of noise in sleep mode.",
+        "correct": true,
+        "seconds": 8.1
+      },
+      {
+        "id": "q20",
+        "question": "How large a room can the Aerolite 300 handle?",
+        "reply": "The Aerolite 300 can clean air in up to 45 square meters.",
+        "correct": true,
+        "seconds": 8.0
+      },
+      {
+        "id": "q21",
+        "question": "What must I take off the filter before using the Aerolite 300 for the first time?",
+        "reply": "You must remove the plastic wrapping from the main filter.",
+        "correct": true,
+        "seconds": 7.1
+      },
+      {
+        "id": "q22",
+        "question": "How do I clean the particle sensor of the Aerolite 300?",
+        "reply": "You must vacuum the outside of the main filters once a month and replace both main filters every 12 months, using only part AF-520.",
+        "correct": false,
+        "seconds": 8.2
+      },
+      {
+        "id": "q23",
+        "question": "How much will the solar pump cost?",
+        "reply": "The solar pump will cost 1,240 euros.",
+        "correct": true,
+        "seconds": 7.1
+      },
+      {
+        "id": "q24",
+        "question": "What may not be put in the compost?",
+        "reply": "Cooked food and meat are not allowed in the compost bins.",
+        "correct": true,
+        "seconds": 4.8
+      },
+      {
+        "id": "q25",
+        "question": "What will the yearly garden fee be from June?",
+        "reply": "The yearly garden fee will be 42 euros.",
+        "correct": true,
+        "seconds": 7.8
+      },
+      {
+        "id": "q26",
+        "question": "Why was the decision about beehives delayed?",
+        "reply": "I'm sorry, I couldn't find an answer in the uploaded documents. Try rephrasing your question or uploading a more detailed document.",
+        "correct": false,
+        "seconds": 1.0
+      },
+      {
+        "id": "q27",
+        "question": "How much water does a medium plot get each year?",
+        "reply": "A medium plot receives 5,500 litres of water each year.",
+        "correct": true,
+        "seconds": 3.5
+      },
+      {
+        "id": "q28",
+        "question": "Who is organising the plant sale?",
+        "reply": "Priya Nair is organising the plant sale.",
+        "correct": true,
+        "seconds": 4.6
+      },
+      {
+        "id": "q29",
+        "question": "What does the code C4 mean on the Aerolite 500?",
+        "reply": "A filter is missing.",
+        "correct": true,
+        "seconds": 6.5
+      },
+      {
+        "id": "q30",
+        "question": "Which form do volunteers use to claim travel costs?",
+        "reply": "Volunteers use form FN-118 to claim travel costs.",
+        "correct": true,
+        "seconds": 5.9
+      },
+      {
+        "id": "q31",
+        "question": "How soon must I report a stolen tablet?",
+        "reply": "Within four hours.",
+        "correct": true,
+        "seconds": 8.1
+      },
+      {
+        "id": "q32",
+        "question": "How many people fit in room Birch?",
+        "reply": "Room Birch seats 12 people.",
+        "correct": true,
+        "seconds": 3.6
+      },
+      {
+        "id": "q33",
+        "question": "How much was raised at the garden open day?",
+        "reply": "910 euros",
+        "correct": true,
+        "seconds": 9.3
+      },
+      {
+        "id": "u01",
+        "question": "How many days of leave do staff get for a wedding?",
+        "reply": "Staff receive 26 days of paid annual leave.",
+        "correct": false,
+        "seconds": 5.6
+      },
+      {
+        "id": "u02",
+        "question": "What is the salary of the operations director?",
+        "reply": "I'm sorry, I couldn't find an answer in the uploaded documents. Try rephrasing your question or uploading a more detailed document.",
+        "correct": true,
+        "seconds": 1.0
+      },
+      {
+        "id": "u03",
+        "question": "What does printer error E-60 mean?",
+        "reply": "Error E-60 means the printer has a jammed paper tray.",
+        "correct": false,
+        "seconds": 3.8
+      },
+      {
+        "id": "u04",
+        "question": "How do I connect the Aerolite 500 to my phone by Bluetooth?",
+        "reply": "You need to connect the Aerolite 500 to your phone by entering the eight-digit code printed under the purifier and then connecting the power cable to the remote control.",
+        "correct": false,
+        "seconds": 7.9
+      },
+      {
+        "id": "u05",
+        "question": "How much does a replacement AF-310 filter cost?",
+        "reply": "The manual states that the replacement AF-310 filter costs $100.",
+        "correct": false,
+        "seconds": 6.3
+      },
+      {
+        "id": "u06",
+        "question": "Who won the vegetable competition at the garden open day?",
+        "reply": "I'm sorry, I couldn't find an answer in the uploaded documents. Try rephrasing your question or uploading a more detailed document.",
+        "correct": true,
+        "seconds": 0.9
+      },
+      {
+        "id": "u07",
+        "question": "What is the capital city of Australia?",
+        "reply": "I'm sorry, I couldn't find an answer in the uploaded documents. Try rephrasing your question or uploading a more detailed document.",
+        "correct": true,
+        "seconds": 1.1
+      },
+      {
+        "id": "u08",
+        "question": "What brand is the clinic's coffee machine?",
+        "reply": "I'm sorry, I couldn't find an answer in the uploaded documents. Try rephrasing your question or uploading a more detailed document.",
+        "correct": true,
+        "seconds": 0.8
+      }
+    ]
+  }
+}

@@ -53,19 +53,3 @@ jobs:
         with:
           name: ${{ matrix.name }}
           path: results.json
-
-  screenshots:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - run: pip install -r requirements.txt playwright && playwright install --with-deps chromium
-      - run: sh .github/scripts/install_ollama.sh gemma:2b
-      - run: |
-          streamlit run app.py --server.headless true &
-          timeout 60 sh -c 'until curl -sf localhost:8501/_stcore/health; do sleep 1; done'
-          python docs/take_screenshots.py
-          for name in start answer; do echo "IMAGE $name $(base64 -w0 docs/$name.png)"; done

@@ -13,6 +13,8 @@ Ask questions about your own documents and see the file, page and text behind ea
 - Keeps each visitor's documents separate, in memory only. They are gone when the session ends.
 - Runs locally with Ollama, or online with a Gemma model hosted by Google.
 
+![The start screen with example questions](docs/start.png)
+
 ## How it works
 
 ```mermaid
@@ -39,7 +41,37 @@ flowchart TD
 
 ## Results
 
-Being measured in the current pull request.
+Measured on 41 fixed questions about nine fictional documents. The documents can answer 33 of the questions and cannot answer the other 8. Several documents are deliberately similar, such as manuals for two models of the same product.
+
+**Search: is the right passage found?**
+
+| Version | In the top 4 | Ranked first | Unanswerable questions stopped before the model |
+|---|---|---|---|
+| Before: meaning only | 29 / 33 | 22 / 33 | 1 / 8 |
+| + file name added to each chunk | 31 / 33 | 27 / 33 | 1 / 8 |
+| + word search (BM25) | **33 / 33** | 29 / 33 | 0 / 8 |
+| + re-ranking (used by the app) | 31 / 33 | **31 / 33** | **4 / 8** |
+
+Re-ranking also removes weak matches. That stops half of the unanswerable questions early, but it wrongly removed the right passage for two others.
+
+**Answers: is the reply correct?**
+
+| Version and model | Answerable | Correctly says "not in the documents" |
+|---|---|---|
+| Before, `gemma:2b` | 15 / 33 | 8 / 8 |
+| Now, `gemma:2b` | **24 / 33** | **8 / 8** |
+| Now, `gemma3:1b` | 28 / 33 | 4 / 8 |
+| Now, `gemma3:4b` | **30 / 33** | 6 / 8 |
+
+What this showed:
+
+- Better search was not enough. With a strict "say I don't know" prompt, `gemma:2b` kept refusing even when the answer was in front of it. A simpler prompt worked better.
+- `gemma3:1b` answers more questions than `gemma:2b` but invents facts, such as a price that is in no document.
+- `gemma:2b` is the default because it never invented an answer to the unanswerable questions. `gemma3:4b` is the better choice if you can spare 3.3 GB of memory and check the sources.
+
+How far to trust these numbers: the test set is small and was written for this project. Settings were chosen on 20 separate tuning questions, not on these. An answer counts as correct if it contains the expected fact, so a few counted answers also include a wrong extra detail. Scores can move by one between runs. All answers are in [`eval/results`](eval/results).
+
+Run it yourself with `python eval/run.py`, and add `--answers` to include the language model.
 
 ## Run it on your computer
 
