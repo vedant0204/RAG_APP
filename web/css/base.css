@@ -1,0 +1,39 @@
+/* The highlighter: ink on white, one bright yellow for "this is the sentence that counts".
+   Hanken Grotesk is the product speaking; Source Serif 4 is a document speaking. */
+@font-face { font-family: "Hanken Grotesk"; src: url(../fonts/hanken-grotesk.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url(../fonts/source-serif-4.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --ink: #15171a; --body: #33373d; --quiet: #5f656d; --line: #dcddd8; --wash: #f4f4f0; --mark: #ffe93b; --link: #1d4ed8;
+  --met: #3ccf91; --partly: #ffc53d; --check: #b7a5ff; --conflict: #ff7a66; --missing: #ff7a66; --todo: #8cc8ff; --none: #c9cbc6;
+  --bad-text: #b3261e; --soon-text: #8a5200; --good-text: #0b6b45;
+  --sans: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif; --serif: "Source Serif 4", "Source Serif", Georgia, serif;
+}
+*, ::before, ::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 90px; }
+body { margin: 0; background: #fff; color: var(--body); font: 17px/1.55 var(--sans); overflow-x: clip; }
+h1, h2, h3, p, ol, ul, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1, h2, h3 { color: var(--ink); text-wrap: balance; }
+i, em, cite { font-style: normal; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+mark { background: var(--mark); color: var(--ink); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0.06em 0.12em; margin: 0 -0.12em; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 3px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 620; font-size: 16px; text-decoration: none; white-space: nowrap; border: 1.5px solid var(--ink); transition: background 0.15s, color 0.15s; }
+.button:hover { background: #383c42; }
+.button.plain { background: transparent; color: var(--ink); }
+.button.plain:hover { background: var(--ink); color: #fff; }
+.button.mark { background: var(--mark); color: var(--ink); border-color: var(--mark); }
+.button.mark:hover { background: #fff; border-color: #fff; }
+.button:disabled { opacity: 0.4; cursor: not-allowed; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 9; background: #fff; padding: 10px 16px; }
+.v-met, .v-done { --c: var(--met); } .v-partly { --c: var(--partly); } .v-conflict, .v-missing { --c: var(--conflict); }
+.v-check { --c: var(--check); } .v-todo { --c: var(--todo); } .v-waiting, .v-none { --c: var(--none); }
+.badge { display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 620; color: var(--ink); white-space: nowrap; }
+.badge i { flex: none; width: 21px; height: 21px; border-radius: 5px; display: grid; place-items: center; background: var(--c); font-size: 12.5px; font-weight: 800; }
+.statusbar { display: flex; gap: 2px; height: 12px; border-radius: 4px; overflow: hidden; width: 100%; }
+.statusbar i { background: var(--c); flex: 1 1 0; min-width: 4px; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }

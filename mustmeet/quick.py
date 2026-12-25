@@ -1,15 +1,16 @@
 """The quick check: no language model, only rules and word search.
 
-It lists the requirements, shows sentences that may prove them and finds papers
-that expire too early. It never says "Proven", because matching words are not
-proof. It takes seconds and runs in the browser.
+It lists the requirements, shows sentences that may prove them, compares numbers
+and finds papers that expire too early. It never says "Proven", because matching
+words are not proof. It takes seconds and runs in the browser.
 """
 
 import re
 from datetime import date
 
-from mustmeet.documents import Block, Sentence
-from mustmeet.evidence import Finding, end_date
+from mustmeet.documents import Block
+from mustmeet.evidence import Finding, end_date, with_end_dates
+from mustmeet.numbers import compare
 from mustmeet.requirements import FACTS, Requirement, _fallback_title
 from mustmeet.search import WordIndex
 
@@ -41,7 +42,14 @@ _FACTS = {
 def quick_facts(blocks: list[Block]) -> dict[str, str]:
     """Facts from the table or list at the start of a tender, such as "Closing date 15 March 2027"."""
     facts = dict.fromkeys(FACTS, "")
-    facts["title"] = next((block.text for block in blocks if block.kind == "heading"), "")
+    first = next((i for i, block in enumerate(blocks) if block.kind == "heading"), None)
+    if first is not None:
+        facts["title"] = blocks[first].text
+        after = blocks[first + 1].text if first + 1 < len(blocks) else ""
+        # The title went on in the next line, or it is only "Invitation to Tender".
+        label = any(re.match(rf"{pattern}\b", after, re.I) for pattern in _FACTS.values())
+        if after and len(after) < 80 and not re.search(r"[|:]|\.$", after) and not label:
+            facts["title"] += f" {after}" if after[0].islower() else f": {after}"
     for block in blocks[:40]:
         text = block.text.replace(" | ", " ")
         for name, label in _FACTS.items():
@@ -66,15 +74,24 @@ def quick_sort(item: Requirement) -> None:
 
 
 def quick_judge(item: Requirement, index: WordIndex, deadline: date | None) -> Finding:
-    """Sentences to look at. Only an expiry date is judged, because dates need no understanding."""
-    quotes: list[Sentence] = index.best_sentences(item.full_text)
+    """Sentences to look at. Only dates and numbers are judged, because they need no understanding."""
+    quotes = index.best_sentences(item.full_text)
     if not quotes:
         return Finding("check", "No sentence in your documents uses the same words.")
+    best = quotes[0]
+    number = compare(item.full_text, f"{best.header} {best.text}")
+    ends = [end for quote in with_end_dates([best], index.sentences) if (end := end_date(quote.text, quote.header))]
     finding = Finding("check", "These sentences use the same words. Read them and set the status.", quotes)
-    end = end_date(quotes[0].text, quotes[0].header)
-    if end and deadline and end < deadline:
+    if number:
+        fits, asked, found = number
+        if fits:
+            finding.reason = f"The numbers fit (asked: {asked}, found: {found}). Read the sentence and set the status."
+        else:
+            finding.verdict = "conflict"
+            finding.warning = f"Asked: {asked}. Found: {found}."
+            finding.reason = "Check that this is the right sentence."
+    if ends and deadline and min(ends) < deadline:
         finding.verdict = "conflict"
-        finding.reason = "This may be the paper that is asked for, and it ends too early."
-        finding.warning = f"Expires on {end.day} {end:%B %Y}, before the deadline."
+        finding.warning = f"Expires on {min(ends).day} {min(ends):%B %Y}, before the deadline."
+        finding.reason = "Check that this is the paper that is asked for."
     return finding
-

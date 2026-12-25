@@ -67,7 +67,7 @@ def test_an_expired_certificate_is_a_conflict_even_if_the_model_says_met():
     row = sentence("Cyber Essentials Plus 31 January 2027", header="Certificate Valid until")
     finding = check_reply(reply("met", 1), [row], DEADLINE, START)
     assert finding.verdict == "conflict"
-    assert finding.warning == "Expires on 31 January 2027, before the bid deadline."
+    assert finding.warning == "Expires on 31 January 2027, before the deadline."
 
 
 def test_a_certificate_that_ends_before_the_contract_gets_a_warning():

@@ -27,7 +27,7 @@ def test_a_full_review(fake_models):
     review = steps[-1].review.to_dict()
     rows = {row["ref"]: row for row in review["requirements"]}
     assert rows["1.1"]["verdict"] == "conflict"  # the date rule beats the model
-    assert "before the bid deadline" in rows["1.1"]["warning"]
+    assert "before the deadline" in rows["1.1"]["warning"]
     assert rows["1.1"]["quotes"][0]["file"] == "insurance.txt"
     assert rows["1.2"]["verdict"] == "missing" and not rows["1.2"]["mandatory"]
     assert rows["1.3"]["verdict"] == "none"  # still in the data, so it can be put back

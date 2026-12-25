@@ -132,6 +132,7 @@ class WordIndex:
     """Search by words only. Needs no model, so it also runs in the browser."""
 
     def __init__(self, sentences: list[Sentence]):
+        self.sentences = sentences
         self.passages = make_passages(sentences)
         self._texts = [_stems(passage.text) for passage in self.passages]
 

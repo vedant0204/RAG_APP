@@ -11,6 +11,7 @@ from datetime import date
 
 from mustmeet.documents import Sentence
 from mustmeet.llm import LanguageModel, read_json
+from mustmeet.numbers import compare
 from mustmeet.requirements import Requirement
 from mustmeet.search import EvidenceIndex
 
@@ -147,7 +148,9 @@ def judge(
             SCHEMA,
         )
     )
-    return check_reply(reply, numbered, deadline, start)
+    finding = check_reply(reply, numbered, deadline, start)
+    check_numbers(finding, requirement.full_text)
+    return finding
 
 
 def check_reply(
@@ -168,15 +171,26 @@ def check_reply(
         return Finding("check", f"The model said “{VERDICTS[verdict]}” but pointed to no sentence.")
     finding = Finding(verdict, reason, quotes)
     if verdict in ("met", "partly"):
-        finding.quotes = _with_end_dates(quotes, numbered)
+        finding.quotes = with_end_dates(quotes, numbered)
         _apply_dates(finding, deadline, start)
     return finding
+
+
+def check_numbers(finding: Finding, requirement: str) -> None:
+    """The model may not say "Proven" when the numbers do not fit."""
+    if finding.verdict != "met" or not finding.quotes:
+        return
+    proof = " ".join(f"{quote.header} {quote.text}" for quote in finding.quotes)
+    result = compare(requirement, proof)
+    if result and not result[0]:
+        finding.verdict = "check"
+        finding.warning = f"The numbers do not fit. Asked: {result[1]}. Found: {result[2]}."
 
 
 _REFERS_BACK = re.compile(r"(this|it|these|the (cover|policy|certificate|licence|accreditation))\b", re.I)
 
 
-def _with_end_dates(quotes: list[Sentence], numbered: list[Sentence]) -> list[Sentence]:
+def with_end_dates(quotes: list[Sentence], numbered: list[Sentence]) -> list[Sentence]:
     """Add the next sentence if it says when the quoted thing ends: "It is valid until ..."."""
     result = []
     for quote in quotes:
@@ -196,7 +210,7 @@ def _apply_dates(finding: Finding, deadline: date | None, start: date | None) ->
     shown = f"{end.day} {end:%B %Y}"
     if deadline and end < deadline:
         finding.verdict = "conflict"
-        finding.warning = f"Expires on {shown}, before the bid deadline."
+        finding.warning = f"Expires on {shown}, before the deadline."
     elif not deadline and end < date.today():
         finding.verdict = "conflict"
         finding.warning = f"Expired on {shown}."

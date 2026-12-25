@@ -1,5 +1,4 @@
 # Needs Python 3.11 or newer.
-streamlit==1.69.0
 httpx==0.29.0
 huggingface-hub==2.8.0
 numpy==2.4.6
