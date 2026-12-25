@@ -67,7 +67,7 @@ if (demo) {
 // --- Finished checks -------------------------------------------------------
 
 const JOBS = [
-  { id: "tender", job: "tender", file: "council_it", who: "Bid managers, sales teams and small firms that sell to public bodies", pain: "A council asks for 38 things on four pages. One missing certificate can throw the bid out before anybody reads the price.", company: "An IT service company" },
+  { id: "tender", job: "tender", file: "council_it", who: "Bid managers, sales teams and small firms that sell to public bodies", pain: "A council asks for almost 40 things on four pages. One missing certificate can throw the bid out before anybody reads the price.", company: "An IT service company" },
   { id: "security", job: "security", file: "bank_security", who: "Software companies that sell to banks, hospitals and other careful customers", pain: "The deal is agreed, then the security team sends its list. Every week without an answer is a week without the contract.", company: "A payroll software company" },
   { id: "grant", job: "grant", file: "energy_grant", who: "Charities, schools, community groups and research teams", pain: "One formal point can sink an application, and the volunteers who wrote it hear about it weeks later.", company: "A village hall" },
   { id: "audit", job: "audit", file: "supplier_code", who: "Factories, farms and service firms with big customers", pain: "Each customer has its own code of conduct. The proof is spread over a handbook, a safety log and a report from last year.", company: "A textile factory" },

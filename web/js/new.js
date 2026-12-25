@@ -41,7 +41,7 @@ export function newPage(app, route) {
       ondragover: (e) => { e.preventDefault(); e.currentTarget.classList.add("over"); },
       ondragleave: (e) => e.currentTarget.classList.remove("over"),
       ondrop: (e) => { e.preventDefault(); take([...e.dataTransfer.files], onfiles); },
-    }, h("b", {}, title), h("span", {}, hint), h("em", {}, multiple ? "Choose files" : "Choose a file", h("small", {}, "or drop them here. PDF, Word, Excel or text")),
+    }, h("b", {}, title), h("span", {}, hint), h("em", {}, multiple ? "Choose files" : "Choose a file", h("small", {}, `or drop ${multiple ? "them" : "it"} here. PDF, Word, Excel or text`)),
       h("input", { type: "file", accept: TYPES, multiple, onchange: (e) => take([...e.target.files], onfiles) }));
   const take = async (files, onfiles) => {
     const good = files.filter(accepted);
