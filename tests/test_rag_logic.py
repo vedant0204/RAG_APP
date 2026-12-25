@@ -167,10 +167,13 @@ def test_weak_chunks_do_not_reach_the_model(store, fake_llm):
 
 
 def test_sources_include_pdf_pages_and_repeat_nothing(store, fake_llm):
-    store.add_file("a.pdf", make_pdf("Nothing here.", "The refund window is thirty days."))
+    pages = ["Nothing here.", "The refund window is thirty days.", "Refund window rules."]
+    store.add_file("a.pdf", make_pdf(*pages))
     store.add_file("b.txt", b"The refund window for books is ten days.")
     answer = answer_question("refund window", store, fake_llm)
-    assert sorted(answer.sources) == ["a.pdf, page 2", "b.txt"]
+    assert len(answer.sources) == 2
+    assert "b.txt" in answer.sources
+    assert {"a.pdf (pages 2, 3)", "a.pdf (pages 3, 2)"} & set(answer.sources)
     assert "[a.pdf, page 2]" in fake_llm.prompts[0]
 
 

@@ -328,8 +328,19 @@ class Answer:
 
     @property
     def sources(self) -> list[str]:
-        """File and page of each chunk given to the model, without repeats."""
-        return list(dict.fromkeys(source_label(chunk) for chunk in self.chunks))
+        """Files given to the model, best first: "manual.pdf (pages 5, 2)"."""
+        files: dict[str, list[int]] = {}
+        for chunk in self.chunks:
+            pages = files.setdefault(chunk.metadata["source"], [])
+            page = chunk.metadata.get("page")
+            if page and page not in pages:
+                pages.append(page)
+        return [
+            f"{name} (page{'s' if len(pages) > 1 else ''} {', '.join(map(str, pages))})"
+            if pages
+            else name
+            for name, pages in files.items()
+        ]
 
 
 def answer_question(query: str, store: DocumentStore, llm: LanguageModel) -> Answer:

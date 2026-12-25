@@ -34,9 +34,9 @@ def safe(text):
 def show_message(message):
     with st.chat_message(message["role"]):
         st.markdown(safe(message["text"]))
-        if message["sources"]:
-            with st.expander(safe("Sources: " + "; ".join(dict(message["sources"])))):
-                for label, excerpt in message["sources"]:
+        if message["excerpts"]:
+            with st.expander(safe("Sources: " + "; ".join(message["sources"]))):
+                for label, excerpt in message["excerpts"]:
                     st.caption(safe(label))
                     st.code(excerpt, language=None, wrap_lines=True)
 
@@ -118,15 +118,18 @@ for message in st.session_state.messages:
     show_message(message)
 
 if query:
-    question = {"role": "user", "text": query, "sources": []}
+    question = {"role": "user", "text": query, "sources": [], "excerpts": []}
     show_message(question)
-    sources = []
+    reply = {"role": "assistant", "sources": [], "excerpts": []}
     try:
         with st.spinner("Thinking..."):
             answer = answer_question(query, store, llm)
-        text = answer.text
-        sources = [(source_label(chunk), chunk.page_content) for chunk in answer.chunks]
+        reply["text"] = answer.text
+        reply["sources"] = answer.sources
+        reply["excerpts"] = [
+            (source_label(chunk), chunk.page_content) for chunk in answer.chunks
+        ]
     except LLMError as error:
-        text = str(error)
-    st.session_state.messages += [question, {"role": "assistant", "text": text, "sources": sources}]
+        reply["text"] = str(error)
+    st.session_state.messages += [question, reply]
     st.rerun()  # draw the finished chat, without the example questions

@@ -45,10 +45,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
       - run: pip install -r requirements-dev.txt
-      - run: curl -fsSL https://ollama.com/install.sh | sh
-      - run: |
-          timeout 60 sh -c 'until ollama list; do sleep 1; done'
-          ollama pull "$OLLAMA_MODEL"
+      - run: sh .github/scripts/install_ollama.sh "$OLLAMA_MODEL"
       - run: >
           python eval/run.py --answers --code "${{ matrix.code }}"
           --output results.json
@@ -66,10 +63,8 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt playwright && playwright install --with-deps chromium
-      - run: curl -fsSL https://ollama.com/install.sh | sh
+      - run: sh .github/scripts/install_ollama.sh gemma:2b
       - run: |
-          timeout 60 sh -c 'until ollama list; do sleep 1; done'
-          ollama pull gemma:2b
           streamlit run app.py --server.headless true &
           timeout 60 sh -c 'until curl -sf localhost:8501/_stcore/health; do sleep 1; done'
           python docs/take_screenshots.py
