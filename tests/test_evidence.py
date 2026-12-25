@@ -4,7 +4,7 @@ import pytest
 from conftest import FakeLLM, WordEmbedder, WordReranker
 
 from mustmeet.documents import Sentence
-from mustmeet.evidence import check_reply, end_date, find_dates, judge
+from mustmeet.evidence import Finding, check_age, check_reply, end_date, find_dates, judge
 from mustmeet.requirements import Requirement
 from mustmeet.search import EvidenceIndex
 
@@ -114,3 +114,19 @@ def test_no_company_documents():
     llm = FakeLLM()
     assert judge(item, EvidenceIndex([], WordEmbedder(), WordReranker()), llm).verdict == "missing"
     assert llm.prompts == []
+
+
+@pytest.mark.parametrize(
+    "requirement, text, verdict",
+    [
+        ("passed an audit in the last 12 months", "Audit on 12 February 2026: passed", "conflict"),
+        ("passed an audit in the last 12 months", "Audit on 12 June 2026: passed", "met"),
+        ("a test that is not older than two years", "Tested on 3 March 2025", "conflict"),
+        ("no breach in the last 24 months", "No breach since we started", "met"),  # no date, no rule
+    ],
+)
+def test_age_is_counted_back_from_the_deadline(requirement, text, verdict):
+    finding = Finding("met", "", [Sentence(text, "a.pdf", 1, "")])
+    check_age(finding, requirement, date(2027, 4, 16))
+    assert finding.verdict == verdict
+    assert bool(finding.warning) == (verdict == "conflict")

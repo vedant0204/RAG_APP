@@ -1,0 +1,94 @@
+MustMeet: check every requirement against your own documents
+MustMeet lists every demand in a tender, security review or grant call and finds the sentence in your files that proves it, or tells you it is missing.
+<section class="hero">
+  <div class="wide herotext">
+    <h1>Know what you can prove before you say yes</h1>
+    <div>
+      <p>Tenders, security reviews and grant calls are long lists of demands. MustMeet finds each one, looks for the proof in your files and shows you the exact sentence, or the gap.</p>
+      <div class="buttons"><a class="button big" href="app.html#new">Check your documents</a><a class="button plain big" href="app.html#check-tender">See a finished check</a></div>
+      <p class="small">Free, no account. The quick check runs inside your browser.</p>
+    </div>
+  </div>
+  <div class="wide demo" id="demo" data-case="0">
+    <div class="demotabs" role="group" aria-label="Choose an example"></div>
+    <div class="desk" aria-live="polite">
+      <article class="sheet asks"></article>
+      <div class="link"><svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10H100"/></svg><div class="result"></div></div>
+      <article class="sheet says"></article>
+    </div>
+  </div>
+</section>
+
+<section class="wide gap">
+  <div class="intro">
+    <h2>Four small gaps that can cost a contract</h2>
+    <p>Each of these looks fine until somebody puts the two sentences next to each other. MustMeet does that for every line of the list. All four are from the sample checks in the app.</p>
+  </div>
+  <div class="gaps" role="table" aria-label="Examples of gaps">
+    <div role="row" class="head"><span role="columnheader">They ask for</span><span role="columnheader">You have</span><span role="columnheader">So it is</span></div>
+    <a role="row" href="app.html#check-security-requirements"><b role="cell">£5 million of cyber insurance</b><b role="cell">£3 million</b><span role="cell" class="v-conflict">Too low</span></a>
+    <a role="row" href="app.html#check-tender-requirements"><b role="cell">A certificate that is valid on 26 February</b><b role="cell">One that ends on 31 January</b><span role="cell" class="v-conflict">Expired</span></a>
+    <a role="row" href="app.html#check-security-requirements"><b role="cell">News of an incident within 24 hours</b><b role="cell">“Within 48 hours”</b><span role="cell" class="v-conflict">Too slow</span></a>
+    <a role="row" href="app.html#check-security-requirements"><b role="cell">All data deleted, and a certificate about it</b><b role="cell">All data deleted</b><span role="cell" class="v-partly">Half an answer</span></a>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wide">
+    <div class="intro"><h2>From a pile of files to a plan</h2><p>Every check opens with one clear answer: go, go with changes, your call, or not ready. Behind it is everything your team needs to act.</p></div>
+    <figure class="shot"><img src="img/overview.webp" alt="The overview of a finished check. It says that the bid is not ready, shows every requirement as a coloured block and lists what to fix first." width="1280" height="820"></figure>
+    <dl class="features">
+      <div><dt>A map of all demands</dt><dd>One block for each requirement, coloured by status. Tall blocks are pass or fail.</dd></div>
+      <div><dt>The proof, word for word</dt><dd>Quote, file and page for every “Proven”. The app copies the quote from your file, the AI cannot write one.</dd></div>
+      <div><dt>An action plan</dt><dd>Owners, dates counted back from the deadline, and a ready message to the colleague who can help.</dd></div>
+      <div><dt>Draft answers</dt><dd>An answer for each proven requirement that uses only facts from your documents.</dd></div>
+      <div><dt>Papers that run out</dt><dd>Certificates and insurance on a time line, set against the deadline and the start.</dd></div>
+      <div><dt>An Excel file</dt><dd>The full matrix for people who do not use the app, with who decided each status.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wide gap">
+  <div class="intro"><h2>One engine, many lists of demands</h2><p>The job changes, the question stays the same: they ask for this, can we show it? Each line opens a finished check with invented companies.</p></div>
+  <div class="cases" id="cases"></div>
+  <p class="after"><a href="use-cases.html">What each job looks like in detail</a></p>
+</section>
+
+<section class="soft">
+  <div class="wide split">
+    <div><h2>Why you can trust a “Proven”</h2><p>A wrong “Proven” is worse than no answer, because nobody looks at it again. So the AI has a small job and rules do the rest.</p><p><a href="results.html">Tests, mistakes included</a></p></div>
+    <ol class="steps">
+      <li><b>Rules find the demands</b><span>Each “must”, “shall” and “should” is picked out by fixed rules, so page 40 gets the same attention as page 1. Sentences that were left out stay visible.</span></li>
+      <li><b>Search finds the passages</b><span>For each demand the app picks the few passages of your documents that deal with it.</span></li>
+      <li><b>An open AI model judges them</b><span>Gemma 4 points at sentences by number. If it points at nothing, the status is “Check by hand”.</span></li>
+      <li><b>Rules compare dates and numbers</b><span>Whether £3 million is enough for £5 million is arithmetic, so it is not left to the AI.</span></li>
+      <li><b>You decide</b><span>Change any status, add an owner and a note. The Excel file says which ones a person has confirmed.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="wide gap">
+  <div class="intro"><h2>Where your files go</h2><p>You choose. Nothing costs money, and there is no server of ours that could keep a copy.</p></div>
+  <div class="tablewrap"><table class="grid">
+    <thead><tr><th></th><th>Quick check</th><th>AI check on your computer</th><th>AI check with a Google key</th></tr></thead>
+    <tbody>
+      <tr><th>Your files</th><td>Stay in your browser</td><td>Stay on your computer</td><td>Go to Google</td></tr>
+      <tr><th>What you get</th><td>All demands, possible proof, numbers and dates compared</td><td>A judged status, the reason and draft answers</td><td>The same as on your computer</td></tr>
+      <tr><th>Time</th><td>Seconds</td><td>About 15 seconds for each demand without a graphics card</td><td>Depends on the free plan</td></tr>
+      <tr><th>You need</th><td>A browser</td><td>Ollama, free, about 10 GB of disk</td><td>A free Google AI Studio key</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="wide gap faq">
+  <h2>Questions people ask</h2>
+  <div>
+    <details><summary>Can it write the whole bid for me?</summary><p>No. It drafts short answers to requirements that your documents prove. Price, method and promises stay with you.</p></details>
+    <details><summary>What if it misses a requirement?</summary><p>It can happen. On real tenders the rules found most but not all of them (the numbers are on the <a href="results.html">results page</a>). That is why the app shows every sentence it left out, so you can skim them and add one with a click.</p></details>
+    <details><summary>Which files can it read?</summary><p>PDF, Word (.docx), text and Markdown. A scan without text cannot be read. Run it through a text recognition tool first.</p></details>
+    <details><summary>Which languages?</summary><p>English. The rules look for English words such as “must” and “shall”.</p></details>
+    <details><summary>Is it legal advice?</summary><p>No. It is a careful first reader. A person must confirm every status before anything is signed or sent.</p></details>
+  </div>
+</section>
+
+<section class="last"><div class="wide"><h2>Try it with the list on your desk</h2><a class="button big" href="app.html#new">Check your documents</a></div></section>

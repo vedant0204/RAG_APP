@@ -4,7 +4,7 @@ import pytest
 from conftest import FakeLLM
 
 from mustmeet.documents import Block, read_blocks
-from mustmeet.requirements import find_candidates, find_facts, find_rest, sort_batch
+from mustmeet.requirements import find_candidates, find_facts, find_rest, short_title, sort_batch
 
 
 def candidates(text):
@@ -102,7 +102,7 @@ def test_a_bad_reply_never_loses_a_requirement(reply):
 
     sort_batch(batch, Broken())
     assert batch[0].kind == "deliver"
-    assert batch[0].title == "The Bidder must have insurance for all of the…"
+    assert batch[0].title == "Have insurance for all of the work that it does…"
 
 
 def test_facts_that_are_not_in_the_tender_are_dropped():
@@ -119,3 +119,15 @@ def test_schema_and_prompt_agree():
     assert all(f'"{kind}"' in SORT_PROMPT for kind in KINDS)
     example = SORT_PROMPT.format(texts="").split("Reply with JSON only:\n")[1].split("\n")[0]
     assert set(json.loads(example)["items"][0]) == set(SORT_SCHEMA["properties"]["items"]["items"]["required"])
+
+
+@pytest.mark.parametrize(
+    "text, title",
+    [
+        ("The Supplier must have cyber insurance of at least £5 million.", "Have cyber insurance of at least £5 million"),
+        ("The Supplier must not employ anyone younger than 16.", "Do not employ anyone younger than 16"),
+        ("employer's liability insurance;", "Employer's liability insurance"),
+    ],
+)
+def test_titles_without_a_model(text, title):
+    assert short_title(text) == title

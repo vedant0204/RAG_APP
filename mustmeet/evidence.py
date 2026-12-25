@@ -11,7 +11,7 @@ from datetime import date
 
 from mustmeet.documents import Sentence
 from mustmeet.llm import LanguageModel, read_json
-from mustmeet.numbers import compare
+from mustmeet.numbers import NUMBER_WORDS, compare
 from mustmeet.requirements import Requirement
 from mustmeet.search import EvidenceIndex
 
@@ -150,6 +150,7 @@ def judge(
     )
     finding = check_reply(reply, numbered, deadline, start)
     check_numbers(finding, requirement.full_text)
+    check_age(finding, requirement.full_text, deadline)
     return finding
 
 
@@ -185,6 +186,29 @@ def check_numbers(finding: Finding, requirement: str) -> None:
     if result and not result[0]:
         finding.verdict = "check"
         finding.warning = f"The numbers do not fit. Asked: {result[1]}. Found: {result[2]}."
+
+
+_RECENT = re.compile(
+    r"\b(?:(?:last|past|previous)|(?:not|no) (?:be )?(?:older|more) than) (?P<n>\d+|[a-z]+) (?P<unit>month|year)s?\b", re.I
+)
+
+
+def check_age(finding: Finding, requirement: str, deadline: date | None) -> None:
+    """ "In the last 12 months" is counted back from the deadline by code."""
+    limit = _RECENT.search(requirement)
+    if finding.verdict != "met" or not limit or not deadline:
+        return
+    number = limit["n"].lower()
+    count = int(number) if number.isdigit() else NUMBER_WORDS.get(number)
+    dates = [day for quote in finding.quotes for day in find_dates(quote.text) if day <= deadline]
+    if not count or not dates:
+        return
+    months = deadline.year * 12 + deadline.month - 1 - count * (12 if limit["unit"].lower() == "year" else 1)
+    oldest = date(months // 12, months % 12 + 1, min(deadline.day, 28))
+    if max(dates) < oldest:
+        latest = max(dates)
+        finding.verdict = "conflict"
+        finding.warning = f"{latest.day} {latest:%B %Y} is more than {number} {limit['unit'].lower()}s before the deadline."
 
 
 _REFERS_BACK = re.compile(r"(this|it|these|the (cover|policy|certificate|licence|accreditation))\b", re.I)

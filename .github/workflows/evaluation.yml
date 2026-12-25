@@ -16,6 +16,10 @@ on:
       per_label:
         description: "Contract questions for each of the three answers"
         default: "20"
+      words_only:
+        description: "Sample cases: search by words only, like the browser version"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -35,6 +39,7 @@ jobs:
       TASK: ${{ inputs.task }}
       PER_LABEL: ${{ inputs.per_label }}
       PART: ${{ matrix.part }}
+      SEARCH: ${{ inputs.words_only && '--words-only' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -47,7 +52,7 @@ jobs:
       - run: |
           case "$TASK" in
             contracts-*) python -m eval.contracts "${TASK#contracts-}" --per-label "$PER_LABEL" --part "$PART" --parts 6 --output out/result.json ;;
-            *) python -m eval.run "$TASK" --output out/result.json ;;
+            *) python -m eval.run "$TASK" $SEARCH --output out/result.json ;;
           esac
       - name: Show the full result
         if: always()

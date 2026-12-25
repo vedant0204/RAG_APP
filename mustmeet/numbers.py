@@ -8,13 +8,13 @@ kind of number in the proof. Otherwise they say nothing.
 import re
 from dataclasses import dataclass
 
-_WORDS = {
+NUMBER_WORDS = {
     word: value
     for value, word in enumerate(
         "one two three four five six seven eight nine ten eleven twelve".split(), start=1
     )
 } | {"fifteen": 15, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "ninety": 90}
-_NUMBER = rf"(?:\d+(?:[.,]\d+)*|{'|'.join(_WORDS)})"
+_NUMBER = rf"(?:\d+(?:[.,]\d+)*|{'|'.join(NUMBER_WORDS)})"
 _HOURS = {"second": 1 / 3600, "minute": 1 / 60, "hour": 1, "day": 24, "week": 168, "month": 730, "quarter": 2190, "year": 8760}
 _UNIT = "|".join(_HOURS)
 _TIMES = {"once": 1, "twice": 2}
@@ -48,8 +48,8 @@ class Amount:
 
 
 def _value(text: str) -> float:
-    if text.lower() in _WORDS:
-        return _WORDS[text.lower()]
+    if text.lower() in NUMBER_WORDS:
+        return NUMBER_WORDS[text.lower()]
     text = re.sub(r"[.,](?=\d{3}\b)", "", text)  # 10,000 and 10.000
     return float(text.replace(",", "."))
 

@@ -11,6 +11,7 @@ from pathlib import Path
 
 from mustmeet.llm import get_llm
 from mustmeet.review import run_review
+from mustmeet.search import EvidenceIndex, WordIndex
 
 ROOT = Path(__file__).parent.parent
 
@@ -77,17 +78,20 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("example")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--words-only", action="store_true", help="search like the browser version does")
     args = parser.parse_args()
 
     tender, company = load_example(args.example)
     gold = json.loads((ROOT / "eval" / f"gold_{args.example}.json").read_text(encoding="utf-8"))
+    index = WordIndex if args.words_only else EvidenceIndex
     started = time.time()
-    for step in run_review(tender, company, get_llm()):
+    for step in run_review(tender, company, get_llm(), index):
         print(f"[{time.time() - started:5.0f}s] {step.done}/{step.total} {step.message}", flush=True)
     review = step.review.to_dict()
     result = {
         "example": args.example,
         "model": review["model"],
+        "search": "words" if args.words_only else "words and meaning",
         "seconds": round(time.time() - started),
         "scores": grade(review, gold),
         "review": review,

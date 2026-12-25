@@ -199,9 +199,20 @@ SORT_SCHEMA = {
 }
 
 
-def _fallback_title(text: str) -> str:
-    title = " ".join(text.split()[:9]).rstrip(",;:. ")
-    return title + ("…" if len(text.split()) > 9 else "")
+_SUBJECT = re.compile(
+    r"^(the |each |every )?(\w+ )?(supplier|bidder|tenderer|applicant|contractor|provider|caterer|vendor|consultant)s? "
+    r"(must|shall|should) (?P<negative>not )?",
+    re.I,
+)
+
+
+def short_title(text: str) -> str:
+    """A title without a model: "The Supplier must hold a valid ISO 27001 ..." gives "Hold a valid ISO 27001 ..."."""
+    if subject := _SUBJECT.match(text):
+        text = ("do not " if subject["negative"] else "") + text[subject.end() :]
+    words = text.split()
+    title = " ".join(words[:10]).rstrip(",;:. ")
+    return title[:1].upper() + title[1:] + ("…" if len(words) > 10 else "")
 
 
 def sort_batch(batch: list[Requirement], llm: LanguageModel) -> None:
@@ -213,7 +224,7 @@ def sort_batch(batch: list[Requirement], llm: LanguageModel) -> None:
     reply = read_json(llm.generate(SORT_PROMPT.format(texts=texts), SORT_SCHEMA))
     items = reply.get("items") if isinstance(reply, dict) else None
     for item in batch:
-        item.title = _fallback_title(item.text)
+        item.title = short_title(item.text)
     for row in items if isinstance(items, list) else []:
         if not isinstance(row, dict):
             continue
@@ -222,7 +233,8 @@ def sort_batch(batch: list[Requirement], llm: LanguageModel) -> None:
             item = batch[number - 1]
             item.kind = kind
             if isinstance(title, str) and title.strip():
-                item.title = title.strip().rstrip(".")[:90]
+                # Small models sometimes repeat the number of the text.
+                item.title = re.sub(r"^\d+\. ", "", title.strip()).rstrip(".")[:90]
 
 
 # --- Key facts ----------------------------------------------------------

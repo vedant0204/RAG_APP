@@ -11,7 +11,7 @@ from datetime import date
 from mustmeet.documents import Block
 from mustmeet.evidence import Finding, end_date, with_end_dates
 from mustmeet.numbers import compare
-from mustmeet.requirements import FACTS, Requirement, _fallback_title
+from mustmeet.requirements import FACTS, Requirement, short_title
 from mustmeet.search import WordIndex
 
 NAME = "Quick check, no AI"
@@ -61,7 +61,7 @@ def quick_facts(blocks: list[Block]) -> dict[str, str]:
 
 def quick_sort(item: Requirement) -> None:
     """Fill in kind and title with rules."""
-    item.title = _fallback_title(item.text)
+    item.title = short_title(item.text)
     place = f"{item.chapter} {item.section}"
     if _BUYER_ACTS.match(item.text):
         item.kind = "none"

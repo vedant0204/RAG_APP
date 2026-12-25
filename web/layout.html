@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="claude:search" content="{{description}}">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav wide">
+  <a class="brand" href="index.html"><span><svg width="20" height="20" viewBox="7 9 18 15" aria-hidden="true"><path d="M8 16.5l5.5 5.5L24 10" fill="none" stroke="#ffe93b" stroke-width="4.2"/></svg></span>MustMeet</a>
+  <nav aria-label="Main">{{links}}</nav>
+  <a class="button" href="app.html">Open the app</a>
+</header>
+<main id="main">
+{{body}}
+</main>
+<footer class="foot">
+  <div class="wide">
+    <p><b>MustMeet</b> checks a list of demands against your documents. The software is open and free. The first status comes from software, so a person must confirm it before anything is sent.</p>
+    <nav aria-label="Footer"><a href="app.html">App</a><a href="use-cases.html">Use cases</a><a href="guide.html">How to use it</a><a href="results.html">Results</a><a href="https://github.com/vedant0204/RAG_APP">Code on GitHub</a></nav>
+  </div>
+</footer>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>
