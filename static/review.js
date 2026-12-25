@@ -21,22 +21,31 @@ export const KINDS = { qualify: "Pass or fail", deliver: "Service", submit: "Bid
 
 /** The review with the decisions people made on top of what the model said. */
 export function applyDecisions(review, decisions = {}) {
-  return review.requirements.map((row) => {
+  const added = {}; // sentences of the tender that a person turned into a requirement
+  for (const item of review.rest || [])
+    if ((decisions[item.id]?.verdict || "none") !== "none")
+      (added[item.after] ||= []).push({ ...item, title: item.text, context: "", mandatory: true, kind: "none", verdict: "none", reason: "", warning: "", quotes: [] });
+  const rows = [...(added[""] || []), ...review.requirements.flatMap((row) => [row, ...(added[row.id] || [])])];
+  return rows.map((row) => {
     const mine = decisions[row.id] || {};
-    const verdict = mine.verdict || row.verdict;
-    let kind = row.kind;
+    let verdict = mine.verdict || row.verdict;
+    let kind = mine.kind || (row.kind === "none" ? "deliver" : row.kind);
     if (verdict === "none") kind = "none";
-    else if (row.kind === "none") kind = "deliver"; // someone put a left-out sentence back
+    else if (kind === "submit" && !["todo", "done"].includes(verdict)) verdict = "todo";
+    else if (kind !== "submit" && ["todo", "done"].includes(verdict)) verdict = "check";
     return {
       ...row,
       kind,
       verdict,
       owner: mine.owner || "",
       note: mine.note || "",
-      changed: Boolean(mine.verdict && mine.verdict !== row.verdict),
+      changed: verdict !== row.verdict || (kind !== row.kind && kind !== "none"),
     };
   });
 }
+
+/** The sentences of the tender that are still not in the list. */
+export const restOf = (review, decisions = {}) => (review.rest || []).filter((item) => (decisions[item.id]?.verdict || "none") === "none");
 
 const must = (row) => row.mandatory;
 
@@ -73,7 +82,7 @@ export function bidSignal(rows, finished = true) {
       text: "All pass/fail conditions are proven. Decide what you will change or promise.",
       rows: promises,
     };
-  return { level: "go", title: "No blockers found", text: "Every mandatory requirement has proof. Check the quotes before you sign.", rows: [] };
+  return { level: "go", title: "No blockers found", text: "Every mandatory requirement in the list has proof. Check the quotes, and the rest of the tender, before you sign.", rows: [] };
 }
 
 /** What must happen before the bid goes out, most serious first. */
@@ -159,6 +168,7 @@ const TABS = [
   ["deliver", "Service", (rows) => rows.filter((r) => r.kind === "deliver")],
   ["submit", "Bid documents", (rows) => rows.filter((r) => r.kind === "submit")],
   ["none", "Left out", (rows) => rows.filter((r) => r.kind === "none")],
+  ["rest", "Rest of tender", (rows, rest) => rest],
 ];
 
 /** Draws the review into `root`. Call it again with new data to update it. */
@@ -232,13 +242,27 @@ export function mountReview(root, review, { storage = globalThis.localStorage, w
       h("span", { class: "hint" }, "Tall blocks are pass or fail. Outlined blocks are optional."));
   }
 
-  function list(rows, all) {
+  function list(rows) {
     if (!rows.length) return h("p", { class: "empty" }, review.finished ? "Nothing here." : "This fills up while the check runs.");
     return h("ol", { class: "rows" }, rows.map((r) =>
       h("li", {}, h("button", { type: "button", class: "row", "aria-pressed": String(state.selected === r.id), onclick: () => select(r.id, true) },
-        h("span", { class: "id" }, r.id),
+        h("span", { class: "id" }, r.after === undefined ? r.id : "Added"),
         h("span", { class: "what" }, h("b", {}, r.title), h("span", {}, r.warning || r.reason || r.text)),
         h("span", { class: "state" }, badge(r.verdict), h("small", {}, r.changed ? "Changed by you" : r.kind !== "none" && !r.mandatory ? "Optional" : "", r.owner ? ` ${r.owner}` : ""))))));
+  }
+
+  // Everything that is not in the list. Missing a requirement is the worst mistake, so it can be checked.
+  function restList(rest) {
+    const pages = [];
+    for (const item of rest) {
+      if (pages.at(-1)?.page !== item.page) pages.push({ page: item.page, items: [] });
+      pages.at(-1).items.push(item);
+    }
+    return h("div", { class: "rows rest", tabindex: 0 },
+      h("p", { class: "note" }, "The app did not see a requirement in these sentences. Skim them and add what it missed."),
+      pages.map(({ page, items }) => h("section", {}, page ? h("h4", {}, `Page ${page}`) : null,
+        items.map((item) => h("div", { class: "line" }, h("p", {}, item.text),
+          h("button", { type: "button", "aria-label": `Add to the list: ${item.text}`, onclick: () => { decide(item.id, { verdict: "check" }); state.tab = "deliver"; select(item.id, true); } }, "Add"))))));
   }
 
   function detail(row) {
@@ -256,14 +280,16 @@ export function mountReview(root, review, { storage = globalThis.localStorage, w
         h("h4", {}, "Your documents say"),
         row.quotes.length
           ? row.quotes.map((q) => h("div", {}, h("blockquote", {}, q.header ? h("span", { class: "header" }, q.header) : null, q.text), h("cite", {}, [q.file, place(q)].filter(Boolean).join(", "))))
-          : h("p", { class: "nothing" }, row.verdict === "waiting" ? "Not checked yet." : "Nothing about this in the documents you added.")),
+          : h("p", { class: "nothing" }, row.verdict === "waiting" ? "Not checked yet." : row.after !== undefined || row.verdict === "check" || row.changed ? "The app has no quote for this one. Check it by hand." : "Nothing about this in the documents you added.")),
       row.reason || row.warning ? h("section", { class: "reason" }, h("h4", {}, "Why"), row.warning ? h("p", { class: "warning" }, row.warning) : null, h("p", {}, row.reason)) : null,
       row.kind === "none" ? h("p", { class: "nothing" }, "The model thinks the bidder does not have to do anything for this sentence. Put it back if you disagree.") : null,
       h("section", { class: "decide" },
         h("h4", {}, "Your decision"),
         field("Status", h("select", { id: `status-${row.id}`, onchange: (e) => { decide(row.id, { verdict: e.target.value }); draw(); } },
           options.map((v) => h("option", { value: v, selected: v === row.verdict }, v === "none" ? "Not a requirement" : VERDICTS[v].label)))),
-        field("Owner", h("input", { id: `owner-${row.id}`, value: row.owner, maxlength: 60, placeholder: "Who takes care of it?", onchange: (e) => { decide(row.id, { owner: e.target.value.trim() }); draw(); } })),
+        row.kind === "none" ? null : field("Type", h("select", { id: `kind-${row.id}`, onchange: (e) => { decide(row.id, { kind: e.target.value }); if (state.tab !== "blockers") state.tab = e.target.value; draw(); } },
+          ["qualify", "deliver", "submit"].map((k) => h("option", { value: k, selected: k === row.kind }, KINDS[k])))),
+        field("Owner", h("input", { id: `owner-${row.id}`, value: row.owner, maxlength: 60, placeholder: "Name", onchange: (e) => { decide(row.id, { owner: e.target.value.trim() }); draw(); } })),
         field("Note", h("textarea", { id: `note-${row.id}`, rows: 2, maxlength: 500, value: row.note, placeholder: "For example: ask the broker for a higher limit", onchange: (e) => { decide(row.id, { note: e.target.value.trim() }); draw(); } }))));
   }
 
@@ -281,11 +307,12 @@ export function mountReview(root, review, { storage = globalThis.localStorage, w
     const active = root.activeElement?.id || (root.getRootNode().activeElement || {}).id;
     const rows = applyDecisions(review, decisions);
     const signal = bidSignal(rows, review.finished);
-    const tabs = TABS.map(([id, label, pick]) => [id, label, pick(rows)]);
+    const tabs = TABS.map(([id, label, pick]) => [id, label, pick(rows, restOf(review, decisions))]);
     if (!state.tab || !tabs.some(([id]) => id === state.tab)) state.tab = "blockers";
     let shown = tabs.find(([id]) => id === state.tab)[2];
     if (state.filter) shown = rows.filter((r) => r.verdict === state.filter && r.kind !== "none");
-    if (!rows.some((r) => r.id === state.selected)) state.selected = shown[0]?.id;
+    const reading = state.tab === "rest" && !state.filter;
+    if (!rows.some((r) => r.id === state.selected)) state.selected = reading ? null : shown[0]?.id;
     const scroll = root.querySelector(".rows")?.scrollTop || 0;
     root.replaceChildren(
       header(rows, signal),
@@ -293,7 +320,9 @@ export function mountReview(root, review, { storage = globalThis.localStorage, w
         h("div", { class: "tabs", role: "group", "aria-label": "Show" }, tabs.map(([id, label, found]) =>
           h("button", { type: "button", "aria-pressed": String(!state.filter && state.tab === id), onclick: () => { state.tab = id; state.filter = null; state.selected = found[0]?.id ?? state.selected; draw(); } }, label, h("b", {}, String(found.length))))),
         writeExcel && review.finished ? h("button", { type: "button", class: "export", onclick: (e) => exportExcel(e.currentTarget) }, "Download Excel matrix") : null),
-      h("div", { class: "work" }, h("div", { class: "list" }, list(shown)), detail(rows.find((r) => r.id === state.selected))),
+      h("div", { class: `work${reading ? " wide" : ""}` },
+        h("div", { class: "list" }, reading ? restList(shown) : list(shown)),
+        reading ? null : detail(rows.find((r) => r.id === state.selected))),
       h("p", { class: "foot" }, `Checked with ${review.model} against ${review.evidence.length} company ${review.evidence.length === 1 ? "document" : "documents"}. Quotes are copied from your files by the app, not written by the model. A person must confirm each status before the bid is sent.`));
     const newRows = root.querySelector(".rows");
     if (newRows) newRows.scrollTop = scroll;

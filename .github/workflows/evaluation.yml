@@ -1,36 +1,40 @@
-# Measures the real app with real models. Free: it runs on GitHub's own machines.
+# Measures the real app with real models, on GitHub's own machines, for free.
+# Start it by hand: Actions > Evaluation > Run workflow.
 name: Evaluation
 
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - "mustmeet/**"
-      - "eval/*.py"
-      - "eval/gold_*.json"
-      - "examples/**"
-      - ".github/workflows/evaluation.yml"
+    inputs:
+      task:
+        description: "What to measure"
+        type: choice
+        options: [contracts-dev, contracts-test, university_catering, council_it]
+        default: contracts-dev
+      models:
+        description: "Models, as a JSON list"
+        default: '["gemma4:e4b"]'
+      per_label:
+        description: "Contract questions for each of the three answers"
+        default: "20"
 
 permissions:
   contents: read
 
-concurrency:
-  group: evaluation-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   measure:
-    name: ${{ matrix.model }}, ${{ matrix.task }}
+    name: ${{ matrix.model }}, part ${{ matrix.part }}
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 340
     strategy:
       fail-fast: false
       matrix:
-        model: ["gemma4:e2b", "gemma4:e4b", "gemma4:12b"]
-        task: [council, contracts-0, contracts-1, contracts-2, contracts-3]
+        model: ${{ fromJSON(inputs.models) }}
+        part: ${{ fromJSON(startsWith(inputs.task, 'contracts') && '[0, 1, 2, 3, 4, 5]' || '[0]') }}
     env:
       OLLAMA_MODEL: ${{ matrix.model }}
-      TASK: ${{ matrix.task }}
+      TASK: ${{ inputs.task }}
+      PER_LABEL: ${{ inputs.per_label }}
+      PART: ${{ matrix.part }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,14 +45,13 @@ jobs:
       - run: pip install -r requirements.txt
       - run: sh .github/scripts/install_ollama.sh "$OLLAMA_MODEL"
       - run: |
-          if [ "$TASK" = council ]; then
-            python -m eval.run council_it --output out/result.json
-          else
-            python -m eval.contracts test --per-label 40 --part "${TASK#contracts-}" --parts 4 --output out/result.json
-          fi
-      - run: echo "name=$(echo "$OLLAMA_MODEL-$TASK" | tr ':' '_')" >> "$GITHUB_OUTPUT"
-        id: file
+          case "$TASK" in
+            contracts-*) python -m eval.contracts "${TASK#contracts-}" --per-label "$PER_LABEL" --part "$PART" --parts 6 --output out/result.json ;;
+            *) python -m eval.run "$TASK" --output out/result.json ;;
+          esac
+      - id: file
         if: always()
+        run: echo "name=$TASK-$(echo "$OLLAMA_MODEL" | tr ':' '_')-$PART" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

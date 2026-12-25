@@ -4,7 +4,7 @@ import pytest
 from conftest import FakeLLM
 
 from mustmeet.documents import Block, read_blocks
-from mustmeet.requirements import find_candidates, find_facts, sort_batch
+from mustmeet.requirements import find_candidates, find_facts, find_rest, sort_batch
 
 
 def candidates(text):
@@ -22,6 +22,17 @@ def test_list_items_take_their_meaning_from_the_line_above():
         ("The Bidder must have: a licence;", True),
         ("The Bidder must have: an office.", True),
         ("Advantageous: a second office.", False),
+    ]
+
+
+def test_sentences_that_were_not_listed_can_be_read():
+    blocks = read_blocks(
+        "t.txt", b"The town has a pool. The Bidder must hold a licence. Vans are always electric.\n\nThank you."
+    )
+    rest = find_rest(blocks, find_candidates(blocks))
+    assert [(r["text"], r["after"]) for r in rest] == [
+        ("The town has a pool.", ""),
+        ("Vans are always electric.", "R1"),
     ]
 
 

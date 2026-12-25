@@ -24,7 +24,8 @@ KINDS = {
 _OBLIGATION = re.compile(
     r"\b(must|shall|should|mandatory|requires?|required to|(is|are|will be) required|needs? to"
     r"|ha(s|ve) to|comply|complies|compliance|reject(ed|ion)|disqualif\w+|excluded"
-    r"|(is|are) expected to|expects?|minimum|at least|no later than|desirable|preferabl[ey]"
+    r"|undertakes?|eligib\w+|participation|will not be (considered|accepted|evaluated)"
+    r"|(is|are) expected to|expects?|minimum|maximum(?! \d+ points)|at least|no later than|desirable|preferabl[ey]"
     r"|advantageous|(supplier|contractor|bidder|tenderer|provider|applicant|company)s? (will|may not))\b",
     re.I,
 )
@@ -128,6 +129,36 @@ def find_candidates(blocks: list[Block]) -> list[Requirement]:
                 if _OBLIGATION.search(sentence):
                     add(block, sentence)
     return found
+
+
+def find_rest(blocks: list[Block], listed: list[Requirement]) -> list[dict]:
+    """Every sentence that find_candidates did not pick, so that a person can check for a miss."""
+    rest = []
+    after = ""  # the last listed requirement before this sentence
+    position = 0
+    for block in blocks:
+        if block.kind == "heading":
+            continue
+        for sentence in split_sentences(block.text):
+            here = next(
+                (i for i in range(position, len(listed)) if sentence in listed[i].full_text),
+                None,
+            )
+            if here is not None:
+                position, after = here, listed[here].id
+            elif len(sentence.split()) > 3:
+                rest.append(
+                    {
+                        "id": f"S{len(rest) + 1}",
+                        "text": sentence,
+                        "page": block.page,
+                        "section": block.section,
+                        "chapter": block.chapter,
+                        "ref": block.ref,
+                        "after": after,
+                    }
+                )
+    return rest
 
 
 SORT_PROMPT = """You read a tender for a company that wants to bid. Sort each numbered text into one kind:

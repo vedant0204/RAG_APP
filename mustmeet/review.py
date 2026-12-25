@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from mustmeet.documents import DocumentError, Sentence, read_blocks, read_sentences, safe_file_name
 from mustmeet.evidence import find_dates, judge
 from mustmeet.llm import LanguageModel
-from mustmeet.requirements import BATCH, Requirement, find_candidates, find_facts, sort_batch
+from mustmeet.requirements import BATCH, Requirement, find_candidates, find_facts, find_rest, sort_batch
 from mustmeet.search import EvidenceIndex
 
 MAX_SENTENCES = 10_000  # of company documents; limits memory and waiting time
@@ -23,6 +23,7 @@ class Review:
     created: str
     facts: dict[str, str] = field(default_factory=dict)
     requirements: list[dict] = field(default_factory=list)
+    rest: list[dict] = field(default_factory=list)  # sentences that were not listed
     finished: bool = False
 
     def to_dict(self) -> dict:
@@ -71,6 +72,7 @@ def run_review(
         evidence=files,
         model=llm.model,
         created=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        rest=find_rest(blocks, items),
     )
     total = 1 + -(-len(items) // BATCH) + len(items)
     done = 0

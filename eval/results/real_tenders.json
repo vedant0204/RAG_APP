@@ -1,0 +1,42 @@
+[
+ {
+  "tender": "European Schools: nursery and school supplies (BSGEE-2024-012)",
+  "pages": "8-13",
+  "used_to_improve_the_rules": false,
+  "required": 29,
+  "found": 23,
+  "missed": [
+   "Products without proof of certification meeting th",
+   "The tenderer undertakes to ensure the supply and q",
+   "The maximum delivery time is 15 working days from ",
+   "Schools: 7:00 am to 16:00 pm, Monday to Friday.",
+   "OIB (kindergarten and crèches): 7:00 am to 14:00 p",
+   "Participation in this procurement is open on equal"
+  ],
+  "other_sentences": 69,
+  "other_sentences_picked": 4
+ },
+ {
+  "tender": "European Commission: road safety observatory (EC-MOVE/2026/OP/0001)",
+  "pages": "24-29",
+  "used_to_improve_the_rules": true,
+  "required": 26,
+  "found": 24,
+  "missed": [
+   "Evidence Copy of the profit and loss accounts and ",
+   "Evidence CVs"
+  ],
+  "other_sentences": 53,
+  "other_sentences_picked": 16
+ },
+ {
+  "tender": "European Maritime Safety Agency: equipment service (EMSA/2026/CPN/0010)",
+  "pages": "8-13",
+  "used_to_improve_the_rules": true,
+  "required": 27,
+  "found": 27,
+  "missed": [],
+  "other_sentences": 58,
+  "other_sentences_picked": 21
+ }
+]

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { actionList, applyDecisions, bidSignal, excelSheets } from "../static/review.js";
+import { actionList, applyDecisions, bidSignal, excelSheets, restOf } from "../static/review.js";
 
 const row = (id, verdict, extra = {}) => ({
   id, verdict, kind: "qualify", mandatory: true, title: id, text: id, context: "", page: 1, section: "", chapter: "", ref: "", reason: "", warning: "", quotes: [], ...extra,
@@ -45,6 +45,26 @@ test("a person can overrule the model, leave a sentence out and put one back", (
   assert.deepEqual(rows.map((r) => [r.verdict, r.kind, r.changed]), [["met", "qualify", true], ["none", "none", true], ["check", "deliver", true]]);
   assert.equal(rows[0].owner, "Sam");
   assert.equal(bidSignal(rows).level, "change");
+});
+
+test("a wrong type can be corrected, and the bid signal follows", () => {
+  const one = review(row("a", "missing", { kind: "deliver" }), row("b", "todo", { kind: "submit" }));
+  assert.equal(bidSignal(applyDecisions(one)).level, "change");
+  const rows = applyDecisions(one, { a: { kind: "qualify" }, b: { kind: "deliver" } });
+  assert.equal(bidSignal(rows).level, "stop");
+  assert.deepEqual(rows.map((r) => [r.kind, r.verdict, r.changed]), [["qualify", "missing", true], ["deliver", "check", true]]);
+  assert.equal(applyDecisions(one, { a: { kind: "submit" } })[0].verdict, "todo");
+});
+
+test("a sentence the app missed can be added in its place", () => {
+  const one = { ...review(row("R1", "met"), row("R2", "met")), rest: [{ id: "S1", text: "Vans are electric.", after: "R1" }, { id: "S2", text: "Welcome.", after: "" }] };
+  assert.deepEqual(applyDecisions(one).map((r) => r.id), ["R1", "R2"]);
+  const decisions = { S1: { verdict: "check" } };
+  const rows = applyDecisions(one, decisions);
+  assert.deepEqual(rows.map((r) => [r.id, r.kind, r.verdict]), [["R1", "qualify", "met"], ["S1", "deliver", "check"], ["R2", "qualify", "met"]]);
+  assert.equal(rows[1].changed, true);
+  assert.deepEqual(restOf(one, decisions).map((r) => r.id), ["S2"]);
+  assert.equal(excelSheets(one, decisions)[1].data.length, 4);
 });
 
 test("actions start with the conditions that can lose the bid", () => {
