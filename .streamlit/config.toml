@@ -1,3 +1,6 @@
+[client]
+toolbarMode = "viewer"
+
 [browser]
 # Do not send usage statistics to Streamlit.
 gatherUsageStats = false

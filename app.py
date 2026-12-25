@@ -1,3 +1,4 @@
+import sys
 from pathlib import Path
 
 import streamlit as st
@@ -21,18 +22,22 @@ SAMPLE_QUESTIONS = [
 st.set_page_config(page_title="Sir Reads-a-Lot", page_icon=":material/menu_book:")
 
 
-def show_text(text):
-    """Show untrusted text. HTML stays escaped, and images are not loaded."""
-    st.markdown(text.replace("![", r"!\[").replace("$", r"\$"))
+def safe(text):
+    """Make untrusted text safe for st.markdown and similar.
+
+    Streamlit already escapes HTML. This also stops images, which would let a
+    document or file name make the browser contact another website.
+    """
+    return text.replace("![", r"!\[").replace("$", r"\$")
 
 
 def show_message(message):
     with st.chat_message(message["role"]):
-        show_text(message["text"])
+        st.markdown(safe(message["text"]))
         if message["sources"]:
-            with st.expander("Sources: " + "; ".join(label for label, _ in message["sources"])):
+            with st.expander(safe("Sources: " + "; ".join(dict(message["sources"])))):
                 for label, excerpt in message["sources"]:
-                    st.caption(label.replace("![", r"!\["))
+                    st.caption(safe(label))
                     st.code(excerpt, language=None, wrap_lines=True)
 
 
@@ -41,7 +46,7 @@ def add_file(name, content):
         with st.spinner("Reading your document..."):
             store.add_file(name, content)
     except DocumentError as error:
-        st.sidebar.error(str(error))
+        st.sidebar.error(safe(str(error)))
 
 
 try:
@@ -53,7 +58,12 @@ except LLMError as error:
 # Each browser session gets its own documents and chat
 if "store" not in st.session_state:
     with st.spinner("Getting ready. The first start downloads two small models..."):
-        st.session_state.store = DocumentStore()
+        try:
+            st.session_state.store = DocumentStore()
+        except Exception as error:  # downloads can fail in many ways
+            print(f"Could not load the search models: {error!r}", file=sys.stderr)
+            st.error("The search models could not be loaded. Check the internet connection.")
+            st.stop()
     st.session_state.messages = []
 store = st.session_state.store
 

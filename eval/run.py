@@ -72,6 +72,7 @@ def main():
     parser.add_argument("--answers", action="store_true")
     parser.add_argument("--questions", choices=["test", "tuning"], default="test")
     parser.add_argument("--code", default=str(FOLDER.parent))
+    parser.add_argument("--prompt", help="try the prompt in this file (from eval/prompts)")
     parser.add_argument("--output", help="write the results to this JSON file")
     args = parser.parse_args()
 
@@ -79,6 +80,8 @@ def main():
     import rag_logic
     from llm import get_llm
 
+    if args.prompt:
+        rag_logic.PROMPT = Path(args.prompt).read_text().strip()
     name = "questions.json" if args.questions == "test" else "tuning_questions.json"
     questions = json.loads((FOLDER / name).read_text())
     store = rag_logic.DocumentStore()

@@ -1,0 +1,6 @@
+Read the text and answer the question in one short sentence.
+
+{context}
+
+Question: {question}
+Answer:

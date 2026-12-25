@@ -4,6 +4,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 import llm
+import rag_logic
 
 APP = str(Path(__file__).parent.parent / "app.py")
 REFUND = b"The refund window is thirty days after purchase."
@@ -116,6 +117,19 @@ def test_missing_online_key_shows_a_message(monkeypatch):
 def test_bad_file_shows_an_error(new_visitor):
     app = upload(new_visitor(), "broken.pdf", b"not a pdf")
     assert "broken.pdf" in app.sidebar.error[0].value
+
+
+def test_image_link_in_a_file_name_is_not_active(new_visitor):
+    app = upload(new_visitor(), "![x](https:example.com).txt", b" ")
+    assert "![" not in app.sidebar.error[0].value
+
+
+def test_failed_model_download_shows_a_message(new_visitor, monkeypatch):
+    def fail():
+        raise OSError("no connection")
+
+    monkeypatch.setattr(rag_logic, "get_embeddings", fail)
+    assert "could not be loaded" in new_visitor().error[0].value
 
 
 def test_model_failure_shows_a_message_instead_of_crashing(new_visitor, fake_llm, monkeypatch):

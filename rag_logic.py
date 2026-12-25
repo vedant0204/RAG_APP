@@ -26,7 +26,7 @@ from search import Reranker, bm25_ranking, merge_rankings
 SUPPORTED_TYPES = ["pdf", "txt", "md", "docx"]
 CHUNK_SIZE = 800
 CHUNK_OVERLAP = 200
-MAX_CHUNKS = 1500  # per file, about 900,000 characters; keeps waiting times reasonable
+MAX_CHUNKS = 1500  # per user, about 900,000 characters; limits memory and waiting time
 TOP_K = 4  # chunks given to the model
 CANDIDATES = 20  # chunks taken from each search before re-ranking
 MIN_SIMILARITY = 0.2  # cosine similarity, for the "vector" mode
@@ -270,9 +270,12 @@ class DocumentStore:
             chunk_size=CHUNK_SIZE, chunk_overlap=CHUNK_OVERLAP
         )
         chunks = splitter.split_documents(load_document(name, content))
-        if len(chunks) > MAX_CHUNKS:
-            raise DocumentError(f"{safe_file_name(name)}: this document is too long.")
         first = len(self._chunks)
+        if first + len(chunks) > MAX_CHUNKS:
+            raise DocumentError(
+                f"{safe_file_name(name)}: too much text. One session can hold "
+                "about 900,000 characters in total."
+            )
         # Chroma only holds the vectors; each id is a position in self._chunks.
         self._db.add_texts(
             [with_file_name(chunk) for chunk in chunks],

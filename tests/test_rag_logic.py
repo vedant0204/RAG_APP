@@ -211,11 +211,12 @@ def test_summary_uses_the_start_of_the_latest_file(store, fake_llm):
     assert "Bananas" not in fake_llm.prompts[0]
 
 
-def test_very_long_files_are_refused(store, monkeypatch):
+def test_total_amount_of_text_is_limited(store, monkeypatch):
     monkeypatch.setattr(rag_logic, "MAX_CHUNKS", 2)
-    with pytest.raises(DocumentError, match="too long"):
-        store.add_file("long.txt", b"word " * 2000)
-    assert store.count() == 0
+    store.add_file("a.txt", REFUND)
+    with pytest.raises(DocumentError, match="too much text"):
+        store.add_file("long.txt", b"word " * 300)
+    assert store.file_names == ["a.txt"]
 
 
 def test_unrelated_question_is_refused_without_calling_the_model(store, fake_llm):

@@ -23,8 +23,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: "Stage 1 version, gemma 2b", model: "gemma:2b", code: "stage1", questions: "test"}
-          - {name: "Tuning questions, gemma 2b", model: "gemma:2b", code: ".", questions: "tuning"}
+          - {name: "tuning gemma 2b strict", model: "gemma:2b", code: ".", questions: "tuning", prompt: ""}
+          - {name: "tuning gemma 2b langchain_default", model: "gemma:2b", code: ".", questions: "tuning", prompt: "--prompt eval/prompts/langchain_default.txt"}
+          - {name: "tuning gemma 2b short", model: "gemma:2b", code: ".", questions: "tuning", prompt: "--prompt eval/prompts/short.txt"}
+          - {name: "tuning gemma 2b question_first", model: "gemma:2b", code: ".", questions: "tuning", prompt: "--prompt eval/prompts/question_first.txt"}
+          - {name: "tuning gemma3 1b strict", model: "gemma3:1b", code: ".", questions: "tuning", prompt: ""}
+          - {name: "tuning gemma3 1b langchain_default", model: "gemma3:1b", code: ".", questions: "tuning", prompt: "--prompt eval/prompts/langchain_default.txt"}
+          - {name: "tuning gemma3 1b short", model: "gemma3:1b", code: ".", questions: "tuning", prompt: "--prompt eval/prompts/short.txt"}
+          - {name: "tuning gemma3 1b question_first", model: "gemma3:1b", code: ".", questions: "tuning", prompt: "--prompt eval/prompts/question_first.txt"}
+          - {name: "tuning gemma3 4b strict", model: "gemma3:4b", code: ".", questions: "tuning", prompt: ""}
+          - {name: "tuning gemma3 4b langchain_default", model: "gemma3:4b", code: ".", questions: "tuning", prompt: "--prompt eval/prompts/langchain_default.txt"}
+          - {name: "tuning gemma3 4b short", model: "gemma3:4b", code: ".", questions: "tuning", prompt: "--prompt eval/prompts/short.txt"}
+          - {name: "tuning gemma3 4b question_first", model: "gemma3:4b", code: ".", questions: "tuning", prompt: "--prompt eval/prompts/question_first.txt"}
     env:
       OLLAMA_MODEL: ${{ matrix.model }}
     steps:
@@ -45,4 +55,4 @@ jobs:
           ollama pull "$OLLAMA_MODEL"
       - run: >
           python eval/run.py --answers --code "${{ matrix.code }}"
-          --questions "${{ matrix.questions }}" --output results.json
+          --questions "${{ matrix.questions }}" --output results.json ${{ matrix.prompt }}
