@@ -1,0 +1,43 @@
+# Publishes static/ (the finished example) as a website.
+# Does nothing until GitHub Pages is switched on: Settings > Pages > Source: GitHub Actions.
+name: Website
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["static/**", ".github/workflows/pages.yml"]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" >/dev/null 2>&1; then
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::GitHub Pages is switched off, so nothing is published."
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.on == 'true'
+        with:
+          path: static
+      - uses: actions/deploy-pages@v4
+        id: deploy
+        if: steps.pages.outputs.on == 'true'

@@ -22,8 +22,9 @@ KINDS = {
 }
 
 _OBLIGATION = re.compile(
-    r"\b(must|shall|should|mandatory|required to|(is|are|will be) required|needs? to|ha(s|ve) to"
-    r"|(is|are) expected to|expects?|minimum of|at least|no later than|desirable|preferabl[ey]"
+    r"\b(must|shall|should|mandatory|requires?|required to|(is|are|will be) required|needs? to"
+    r"|ha(s|ve) to|comply|complies|compliance|reject(ed|ion)|disqualif\w+|excluded"
+    r"|(is|are) expected to|expects?|minimum|at least|no later than|desirable|preferabl[ey]"
     r"|advantageous|(supplier|contractor|bidder|tenderer|provider|applicant|company)s? (will|may not))\b",
     re.I,
 )
@@ -33,6 +34,8 @@ _SOFT = re.compile(
     r"|ideally|encouraged|welcome)\b",
     re.I,
 )
+# A line inside a list that only groups its items, such as "Part A: signed documents:"
+_LABEL = re.compile(r"(part|section|lot|annex|envelope|for)\b", re.I)
 
 
 @dataclass
@@ -100,19 +103,28 @@ def find_candidates(blocks: list[Block]) -> list[Requirement]:
             )
         )
 
+    after_lead_in = False  # is this the first thing below the introduction?
     for block in _merge_sub_bullets(blocks):
         if block.kind == "heading":
             lead_in = ""
-        elif block.kind == "bullet":
-            if lead_in or _OBLIGATION.search(block.text):
-                add(block, block.text, lead_in)
-        else:
-            sentences = split_sentences(block.text)
-            introduces_list = sentences[-1].endswith(":")
+            continue
+        in_list = block.kind == "bullet" or block.ref.isdigit() or after_lead_in
+        after_lead_in = False
+        sentences = split_sentences(block.text)
+        introduces_list = block.kind != "bullet" and sentences[-1].endswith(":")
+        if introduces_list:
+            intro = sentences.pop()
+            if _OBLIGATION.search(intro) or _SOFT.search(intro):
+                lead_in, after_lead_in, in_list = intro, True, False
+            elif not lead_in or not in_list and not _LABEL.match(intro):
+                lead_in = ""
+        elif not in_list:
             lead_in = ""
-            if introduces_list and (_OBLIGATION.search(sentences[-1]) or _SOFT.search(sentences[-1])):
-                lead_in = sentences[-1]
-            for sentence in sentences[:-1] if introduces_list else sentences:
+
+        if in_list and lead_in and not introduces_list:
+            add(block, block.text, lead_in)
+        else:
+            for sentence in [block.text] if block.kind == "bullet" else sentences:
                 if _OBLIGATION.search(sentence):
                     add(block, sentence)
     return found

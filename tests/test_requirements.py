@@ -25,6 +25,28 @@ def test_list_items_take_their_meaning_from_the_line_above():
     ]
 
 
+def test_a_numbered_list_with_labels_keeps_its_introduction():
+    text = (
+        "The candidate must send:\n\nThe checklist, dated and signed.\n\nPart A: signed documents:\n\n"
+        "1. Cover letter\n\n2. Declaration of honour\n\nThe office is open on weekdays."
+    )
+    found = candidates(text)
+    assert [r.text for r in found] == ["The checklist, dated and signed.", "Cover letter", "Declaration of honour"]
+    assert {r.context for r in found} == {"The candidate must send:"}
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Changes to the team require written approval.",
+        "A price above the budget is a ground for rejection.",
+        "This includes compliance with labour law.",
+    ],
+)
+def test_requirements_without_must(text):
+    assert len(candidates(text)) == 1
+
+
 @pytest.mark.parametrize(
     "text, mandatory",
     [

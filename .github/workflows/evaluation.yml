@@ -1,14 +1,14 @@
+# Measures the real app with real models. Free: it runs on GitHub's own machines.
 name: Evaluation
 
-# Measures answer quality with real models. It reports scores and does not fail
-# when a model answers badly.
 on:
   workflow_dispatch:
   pull_request:
     paths:
-      - "eval/**"
-      - "rag_logic.py"
-      - "search.py"
+      - "mustmeet/**"
+      - "eval/*.py"
+      - "eval/gold_*.json"
+      - "examples/**"
       - ".github/workflows/evaluation.yml"
 
 permissions:
@@ -19,37 +19,38 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  evaluate:
-    name: ${{ matrix.name }}
+  measure:
+    name: ${{ matrix.model }}, ${{ matrix.task }}
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 330
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {name: "Stage 1 version, gemma 2b", model: "gemma:2b", code: "stage1"}
-          - {name: "Current version, gemma 2b", model: "gemma:2b", code: "."}
-          - {name: "Current version, gemma3 1b", model: "gemma3:1b", code: "."}
-          - {name: "Current version, gemma3 4b", model: "gemma3:4b", code: "."}
+        model: ["gemma4:e2b", "gemma4:e4b", "gemma4:12b"]
+        task: [council, contracts-0, contracts-1, contracts-2, contracts-3]
     env:
       OLLAMA_MODEL: ${{ matrix.model }}
+      TASK: ${{ matrix.task }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          ref: d54503c7f0736504a44c5d3dfb9c093bfc2a9d49 # the end of Stage 1
-          path: stage1
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.13"
           cache: pip
           cache-dependency-path: requirements*.txt
-      - run: pip install -r requirements-dev.txt
+      - run: pip install -r requirements.txt
       - run: sh .github/scripts/install_ollama.sh "$OLLAMA_MODEL"
-      - run: >
-          python eval/run.py --answers --code "${{ matrix.code }}"
-          --output results.json
+      - run: |
+          if [ "$TASK" = council ]; then
+            python -m eval.run council_it --output out/result.json
+          else
+            python -m eval.contracts test --per-label 40 --part "${TASK#contracts-}" --parts 4 --output out/result.json
+          fi
+      - run: echo "name=$(echo "$OLLAMA_MODEL-$TASK" | tr ':' '_')" >> "$GITHUB_OUTPUT"
+        id: file
+        if: always()
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: ${{ matrix.name }}
-          path: results.json
+          name: ${{ steps.file.outputs.name }}
+          path: out/

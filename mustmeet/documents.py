@@ -138,6 +138,18 @@ def _is_heading(text: str, numbered: bool) -> bool:
     return numbered or (text.isupper() and len(text) > 3)
 
 
+def _in_numbered_list(blocks: list[Block], number: int) -> bool:
+    """True if this number continues a list, or starts one after a line that ends with a colon."""
+    for block in reversed(blocks):
+        if block.kind == "heading":
+            return False
+        if number == 1:
+            return block.text.endswith(":")
+        if block.ref == str(number - 1):
+            return True
+    return False
+
+
 def read_blocks(name: str, content: bytes) -> list[Block]:
     """Split a file into headings, paragraphs and bullets, in reading order."""
     pages = read_pages(name, content)
@@ -204,7 +216,9 @@ def read_blocks(name: str, content: bytes) -> list[Block]:
             else:
                 body = line[number.end() :] if number else line
                 ref = number.group(1) if number else ""
-                if _is_heading(body, bool(number) or not blocks):
+                # "2. Signed form" is a list item, not a heading, below "... must send:"
+                in_list = ref.isdigit() and _in_numbered_list(blocks, int(ref))
+                if not in_list and _is_heading(body, bool(number) or not blocks):
                     section = f"{ref} {body}".strip()
                     if "." not in ref or not chapter:
                         chapter = section

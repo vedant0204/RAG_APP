@@ -87,7 +87,7 @@
 .review .state { display: grid; justify-items: end; gap: 4px; }
 .review .state small { font-size: 13px; color: var(--quiet); }
 .review .badge { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; }
-.review .badge i { width: 20px; height: 20px; border-radius: 4px; display: grid; place-items: center; background: var(--c); font-size: 12px; font-weight: 750; }
+.review .badge i { flex: none; width: 20px; height: 20px; border-radius: 4px; display: grid; place-items: center; background: var(--c); font-size: 12px; font-weight: 750; }
 .review .empty { padding: 40px 0; color: var(--quiet); }
 
 /* Proof panel */
