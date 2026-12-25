@@ -32,12 +32,13 @@ class WordReranker:
 
 
 class FakeLLM:
-    """Answers the three kinds of prompts. `verdicts` maps a word in the requirement to a reply."""
+    """Answers the four kinds of prompts. `verdicts` maps a word in the requirement to a reply."""
 
     model = "fake"
     is_local = True
 
-    def __init__(self, verdicts=None, kinds=None, facts=None):
+    def __init__(self, verdicts=None, kinds=None, facts=None, answer=""):
+        self.answer = answer
         self.verdicts, self.kinds, self.facts = verdicts or {}, kinds or {}, facts or {}
         self.prompts = []
 
@@ -59,6 +60,8 @@ class FakeLLM:
                     ]
                 }
             )
+        if "Quotes from the company's documents" in prompt:
+            return json.dumps({"answer": self.answer})
         requirement = prompt.split("Requirement: ")[-1].split("\n")[0]
         for word, reply in self.verdicts.items():
             if word in requirement:

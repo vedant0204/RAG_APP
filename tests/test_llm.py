@@ -6,7 +6,7 @@ import httpx
 import pytest
 
 from mustmeet import llm
-from mustmeet.llm import GoogleModel, LLMError, OllamaModel, get_llm, read_json
+from mustmeet.llm import GoogleModel, LLMError, OllamaModel, get_llm, http_post, read_json
 
 
 @pytest.fixture
@@ -56,7 +56,7 @@ def test_ollama_not_running_gives_a_clear_error():
 
 
 def google(handler):
-    return GoogleModel("gemma-test", "secret-key", httpx.MockTransport(handler))
+    return GoogleModel("gemma-test", "secret-key", http_post(5, httpx.MockTransport(handler)))
 
 
 def test_google_model_sends_the_prompt_and_drops_thoughts():
@@ -75,7 +75,7 @@ def test_google_model_without_an_answer_gives_empty_text():
     assert google(lambda request: httpx.Response(200, json={})).generate("Hello") == ""
 
 
-@pytest.mark.parametrize("status, message", [(429, "busy"), (400, "code 400")])
+@pytest.mark.parametrize("status, message", [(429, "busy"), (400, "check the key"), (500, "code 500")])
 def test_google_errors_are_clear_and_do_not_show_the_key(status, message, monkeypatch):
     monkeypatch.setattr(llm.time, "sleep", lambda seconds: None)
     with pytest.raises(LLMError, match=message) as error:

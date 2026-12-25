@@ -1,7 +1,8 @@
 """Finding the passages of the company's documents that deal with a requirement.
 
 Meaning search and keyword search each make a list. The lists are merged, and a
-more careful model re-orders the best of them.
+more careful model re-orders the best of them. In the browser, where those
+models are not available, WordIndex searches by words only.
 """
 
 import math
@@ -11,22 +12,11 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import PurePosixPath
 
-import numpy as np
-import onnxruntime
-from huggingface_hub import hf_hub_download
-from tokenizers import Tokenizer
-
 from mustmeet.documents import Sentence
 
 PASSAGE_SIZE = 700  # characters
 CANDIDATES = 20  # passages taken from each search before re-ranking
 TOP_PASSAGES = 4  # passages given to the language model
-
-# Pinned to one version so that the downloaded models can never change.
-EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
-EMBED_REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
-RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L6-v2"
-RERANK_REVISION = "233902d25c440f23af6f7d6e94d2946bac0bee0a"
 
 
 def words(text: str) -> list[str]:
@@ -68,63 +58,6 @@ def merge_rankings(*rankings: list, k: int = 60) -> list:
         for position, item in enumerate(ranking, 1):
             scores[item] += 1 / (k + position)
     return [item for item, _ in scores.most_common()]
-
-
-def _load(model: str, revision: str) -> tuple[Tokenizer, onnxruntime.InferenceSession]:
-    def download(name):
-        return hf_hub_download(model, name, revision=revision)
-
-    session = onnxruntime.InferenceSession(
-        download("onnx/model.onnx"), providers=["CPUExecutionProvider"]
-    )
-    return Tokenizer.from_file(download("tokenizer.json")), session
-
-
-def _inputs(encoded: list) -> dict[str, np.ndarray]:
-    inputs = {
-        "input_ids": [item.ids for item in encoded],
-        "attention_mask": [item.attention_mask for item in encoded],
-        "token_type_ids": [item.type_ids for item in encoded],
-    }
-    return {name: np.array(value, dtype=np.int64) for name, value in inputs.items()}
-
-
-class Embedder:
-    """Turns a text into numbers so that texts with a similar meaning are close together."""
-
-    def __init__(self):
-        self._tokenizer, self._session = _load(EMBED_MODEL, EMBED_REVISION)
-        self._tokenizer.enable_truncation(max_length=256)
-        self._tokenizer.enable_padding()
-
-    def __call__(self, texts: list[str]) -> np.ndarray:
-        """One row of length 1 per text, so that a dot product gives the similarity."""
-        rows = []
-        for start in range(0, len(texts), 32):
-            inputs = _inputs(self._tokenizer.encode_batch(texts[start : start + 32]))
-            tokens = self._session.run(None, inputs)[0]
-            mask = inputs["attention_mask"][:, :, None]
-            rows.append((tokens * mask).sum(axis=1) / mask.sum(axis=1))
-        vectors = np.concatenate(rows)
-        return vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
-
-
-class Reranker:
-    """A cross-encoder: reads the requirement and a passage together and scores the match.
-
-    More accurate than comparing two separate embeddings, but slower, so it is
-    only used on a short list of candidates.
-    """
-
-    def __init__(self):
-        self._tokenizer, self._session = _load(RERANK_MODEL, RERANK_REVISION)
-        self._tokenizer.enable_truncation(max_length=512, strategy="only_second")
-        self._tokenizer.enable_padding()
-
-    def __call__(self, query: str, texts: list[str]) -> list[float]:
-        """One score per text; above 0 usually means the text is relevant."""
-        encoded = self._tokenizer.encode_batch([(query, text) for text in texts])
-        return self._session.run(None, _inputs(encoded))[0][:, 0].tolist()
 
 
 @dataclass
@@ -174,7 +107,7 @@ class EvidenceIndex:
         if not self.passages:
             return []
         similarity = self._vectors @ self._embed([query])[0]
-        by_meaning = np.argsort(-similarity)[:CANDIDATES].tolist()
+        by_meaning = sorted(range(len(similarity)), key=lambda i: -similarity[i])[:CANDIDATES]
         by_words = bm25_ranking(query, self._texts)[:CANDIDATES]
         candidates = merge_rankings(by_meaning, by_words)[:CANDIDATES]
         scores = self._rerank(query, [self._texts[i] for i in candidates])
@@ -182,11 +115,47 @@ class EvidenceIndex:
         return [self.passages[candidates[i]] for i in order[:top]]
 
 
+_ENDINGS = re.compile(r"(ies|ing|ed|es|s|e|y)$")
+_COMMON = set(
+    "a an and any are as at be been by can for from has have in is it its must of on or our shall should"
+    " that the their they this to was we were will with every each all not than more less least most".split()
+)
+
+
+def _stems(text: str) -> str:
+    """The words that carry meaning, without endings: "insured" and "insures" both give "insur"."""
+    kept = [word for word in words(text) if word not in _COMMON]
+    return " ".join(_ENDINGS.sub("", word) if len(word) > 4 else word for word in kept)
+
+
+class WordIndex:
+    """Search by words only. Needs no model, so it also runs in the browser."""
+
+    def __init__(self, sentences: list[Sentence]):
+        self.passages = make_passages(sentences)
+        self._texts = [_stems(passage.text) for passage in self.passages]
+
+    def search(self, query: str, top: int = TOP_PASSAGES) -> list[Passage]:
+        return [self.passages[i] for i in bm25_ranking(_stems(query), self._texts)[:top]]
+
+    def best_sentences(self, query: str, top: int = 2) -> list[Sentence]:
+        """The sentences of the best passages that share the most telling words with the query."""
+        sentences = [sentence for passage in self.search(query, 3) for sentence in passage.sentences]
+        headers = {sentence.header for sentence in sentences}
+        sentences = [sentence for sentence in sentences if sentence.text not in headers]
+        texts = [_stems(f"{sentence.header} {sentence.text}") for sentence in sentences]
+        return [sentences[i] for i in bm25_ranking(_stems(query), texts)[:top]]
+
+
 @lru_cache(maxsize=1)
-def get_embedder() -> Embedder:
+def get_embedder():
+    from mustmeet.models import Embedder  # loaded only when needed: it is large
+
     return Embedder()
 
 
 @lru_cache(maxsize=1)
-def get_reranker() -> Reranker:
+def get_reranker():
+    from mustmeet.models import Reranker
+
     return Reranker()

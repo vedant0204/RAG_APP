@@ -1,3 +1,6 @@
+import io
+
+import docx
 import pytest
 from conftest import make_docx, make_pdf
 
@@ -88,3 +91,36 @@ def test_file_names_are_cleaned():
 def test_old_encodings_are_read():
     assert "£5" in read_blocks("t.txt", "Cover is £5 million.".encode("cp1252"))[0].text
     assert "£5" in read_blocks("t.txt", "Cover is £5 million.".encode("utf-16"))[0].text
+
+
+def test_a_heading_above_a_pdf_table_is_not_a_column_name():
+    text = (
+        "Our papers are listed here.\nPapers and cover\nItem Detail Valid until\nISO 27001 Hosting 9 April 2028\n"
+        "Cyber cover £3 million 31 October 2027\nPeople\nDana is our Data Protection Officer."
+    )
+    rows = read_sentences("s.pdf", make_pdf(text))
+    assert [row.header for row in rows if "2028" in row.text or "2027" in row.text] == ["Item Detail Valid until"] * 2
+    assert rows[-1].section == "People"
+
+
+def test_markdown_table_rows_stay_apart():
+    text = b"# Log\n\n| Date | Event |\n|---|---|\n| 20 May 2026 | Fire drill |\n| 18 November 2026 | Fire drill |"
+    rows = read_sentences("log.md", text)
+    assert [(row.text, row.header) for row in rows[1:]] == [
+        ("20 May 2026 | Fire drill", "Date | Event"),
+        ("18 November 2026 | Fire drill", "Date | Event"),
+    ]
+
+
+def test_word_lists_made_with_the_list_button_are_bullets():
+    document = docx.Document()
+    document.add_paragraph("The Bidder must send:")
+    document.add_paragraph("a price list", style="List Bullet")
+    document.add_heading("Next part", 1)
+    file = io.BytesIO()
+    document.save(file)
+    assert [(b.kind, b.text) for b in read_blocks("a.docx", file.getvalue())] == [
+        ("text", "The Bidder must send:"),
+        ("bullet", "a price list"),
+        ("heading", "Next part"),
+    ]

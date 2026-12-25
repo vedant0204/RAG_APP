@@ -24,7 +24,7 @@ KINDS = {
 _OBLIGATION = re.compile(
     r"\b(must|shall|should|mandatory|requires?|required to|(is|are|will be) required|needs? to"
     r"|ha(s|ve) to|comply|complies|compliance|reject(ed|ion)|disqualif\w+|excluded"
-    r"|undertakes?|eligib\w+|participation|will not be (considered|accepted|evaluated)"
+    r"|may only|undertakes?|eligib\w+|participation|will not be (considered|accepted|evaluated)"
     r"|(is|are) expected to|expects?|minimum|maximum(?! \d+ points)|at least|no later than|desirable|preferabl[ey]"
     r"|advantageous|(supplier|contractor|bidder|tenderer|provider|applicant|company)s? (will|may not))\b",
     re.I,

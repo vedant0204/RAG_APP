@@ -2,12 +2,12 @@
 
 import io
 import re
+import zipfile
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import PurePosixPath
+from xml.etree import ElementTree
 
-import docx
-from docx.table import Table
 from pypdf import PdfReader
 
 SUPPORTED_TYPES = ["pdf", "docx", "txt", "md"]
@@ -58,21 +58,61 @@ def _decode(content: bytes) -> str:
         return content.decode("cp1252", errors="replace")
 
 
+_W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+MAX_XML = 50_000_000  # bytes; a small file can unpack to something huge
+
+
 def _docx_text(content: bytes) -> str:
-    """Word text with Markdown marks for headings and bullets, one item per paragraph."""
-    parts = []
-    for block in docx.Document(io.BytesIO(content)).iter_inner_content():
-        if isinstance(block, Table):
-            parts += [" | ".join(cell.text.strip() for cell in row.cells) for row in block.rows]
-            continue
-        style = (block.style.name or "").lower() if block.style else ""
-        text = " ".join(block.text.split())
-        if text and (style.startswith("heading") or style == "title"):
-            text = f"# {text}"
-        elif text and "list" in style:
-            text = f"- {text}"
-        parts.append(text)
-    return "\n\n".join(parts)
+    """Word text with Markdown marks for headings and bullets, one item per paragraph.
+
+    A Word file is a zip archive with XML in it. Reading it directly avoids a
+    package that does not run in the browser.
+    """
+    with zipfile.ZipFile(io.BytesIO(content)) as archive:
+
+        def xml(name: str):
+            if archive.getinfo(name).file_size > MAX_XML:
+                raise ValueError("too large")
+            return ElementTree.fromstring(archive.read(name))
+
+        body = xml("word/document.xml").find(f"{_W}body")
+        styles = {}
+        if "word/styles.xml" in archive.namelist():
+            for style in xml("word/styles.xml").iter(f"{_W}style"):
+                name = style.find(f"{_W}name")
+                if name is not None:
+                    styles[style.get(f"{_W}styleId")] = (name.get(f"{_W}val") or "").lower()
+
+    def text_of(element) -> str:
+        parts = []
+        for node in element.iter():
+            if node.tag == f"{_W}t":
+                parts.append(node.text or "")
+            elif node.tag in (f"{_W}tab", f"{_W}br"):
+                parts.append(" ")
+        return " ".join("".join(parts).split())
+
+    lines = []
+
+    def walk(element) -> None:
+        for child in element:
+            if child.tag == f"{_W}p":
+                text = text_of(child)
+                style = child.find(f"{_W}pPr/{_W}pStyle")
+                name = styles.get(style.get(f"{_W}val"), "") if style is not None else ""
+                if text and (name.startswith("heading") or name == "title"):
+                    text = f"# {text}"
+                elif text and ("list" in name or child.find(f"{_W}pPr/{_W}numPr") is not None):
+                    text = f"- {text}"
+                lines.append(text)
+            elif child.tag == f"{_W}tbl":
+                for row in child.iter(f"{_W}tr"):
+                    lines.append(" | ".join(text_of(cell) for cell in row.findall(f"{_W}tc")))
+            elif child.tag in (f"{_W}sdt", f"{_W}sdtContent"):
+                walk(child)
+
+    walk(body)
+    return "\n\n".join(lines)
 
 
 def read_pages(name: str, content: bytes) -> list[tuple[int | None, str]]:
@@ -138,6 +178,30 @@ def _is_heading(text: str, numbered: bool) -> bool:
     return numbered or (text.isupper() and len(text) > 3)
 
 
+def _short_titles(lines: list[str]) -> set[int]:
+    """Positions of headings without a number in a PDF, such as "Hosting".
+
+    A few words with a capital and no punctuation, after a finished sentence or
+    a table row, and followed by a new sentence or a table.
+    """
+    found = set()
+    filled = [i for i, line in enumerate(lines) if line]
+    for before, here, after in zip(filled, filled[1:], filled[2:]):
+        line = lines[here]
+        if (
+            len(line.split()) <= 6
+            and line[0].isupper()
+            and not re.search(r"[\d|:.,;!?]", line)
+            and not _OBLIGES.search(line)
+            and (SENTENCE_END.search(lines[before]) or re.search(r"\d%?$", lines[before]))
+            and lines[after][0].isupper()
+            and not re.search(r"\d%?$", lines[after])  # then these are column names
+            and not BULLET.match(lines[after])
+        ):
+            found.add(here)
+    return found
+
+
 def _in_numbered_list(blocks: list[Block], number: int) -> bool:
     """True if this number continues a list, or starts one after a line that ends with a colon."""
     for block in reversed(blocks):
@@ -163,23 +227,36 @@ def read_blocks(name: str, content: bytes) -> list[Block]:
         lines = [line for line in lines if re.sub(r"\d+", "#", line) not in running]
         lines = [line for line in lines if not re.fullmatch(r"\d{1,4}", line)]
         lines = [line for line in lines if len(line) > 90 or not _PAGE_LINE.search(line)]
+        titles = _short_titles(lines) if has_pages else set()
         lengths = sorted(len(line) for line in lines if line)
         full = lengths[int(len(lengths) * 0.9)] if lengths else 0
         current: Block | None = None
         previous = ""
         first = True
 
-        for line in lines:
+        for position, line in enumerate(lines):
             if not line:
                 current, previous = None, ""
                 continue
             line = " ".join(line.split())
+
+            if line.count("|") >= 2 and line.startswith("|"):  # a Markdown table row
+                if not re.fullmatch(r"[|\s:-]+", line):
+                    blocks.append(Block("text", line.strip("| "), page, section, chapter))
+                current, previous, first = None, "", False
+                continue
 
             if line.startswith("#"):
                 section = line.lstrip("# ").strip()
                 if line.startswith(("# ", "## ")) or not chapter:
                     chapter = section
                 blocks.append(Block("heading", section, page, section, chapter))
+                current, previous, first = None, "", False
+                continue
+
+            if position in titles:
+                section = line
+                blocks.append(Block("heading", section, page, section, chapter or section))
                 current, previous, first = None, "", False
                 continue
 
@@ -240,10 +317,10 @@ def split_sentences(text: str) -> list[str]:
 
 
 def _table_headers(blocks: list[Block]) -> dict[int, str]:
-    """For each table row, the first row of its table.
+    """For each table row, the row with the column names.
 
     A table looks like three or more short lines in a row that do not end like
-    a sentence.
+    a sentence. The column names are the last line before the first number.
     """
 
     def is_row(block: Block) -> bool:
@@ -256,7 +333,8 @@ def _table_headers(blocks: list[Block]) -> dict[int, str]:
             continue
         rows = range(start, end)
         if len(rows) >= 3:
-            headers.update({i: blocks[start].text for i in rows[1:]})
+            first_number = next((i for i in rows[1:] if re.search(r"\d", blocks[i].text)), start + 1)
+            headers.update({i: blocks[first_number - 1].text for i in rows if i >= first_number})
         start = end if end < len(blocks) and is_row(blocks[end]) else end + 1
     return headers
 

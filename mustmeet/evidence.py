@@ -105,6 +105,19 @@ def end_date(text: str, header: str = "") -> date | None:
     return None
 
 
+_EXPIRES = re.compile(r"\b(expir\w*|valid (until|to|till|through)|renewal date)\b", re.I)
+
+
+def find_expiries(sentences: list[Sentence]) -> list[dict]:
+    """Every paper in the company's documents that has an end date, earliest first."""
+    found = []
+    for sentence in sentences:
+        if _EXPIRES.search(sentence.text) or _EXPIRES.search(sentence.header):
+            if end := end_date(sentence.text, sentence.header):
+                found.append({"date": end.isoformat(), **vars(sentence)})
+    return sorted(found, key=lambda item: item["date"])
+
+
 # --- Verdict ------------------------------------------------------------
 
 

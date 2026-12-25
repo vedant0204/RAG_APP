@@ -1,0 +1,22 @@
+{
+  "about": "Answer key for examples/bank_security. Written before the model judged anything. 'verdict' lists the accepted verdicts, best first; it is empty for sentences that need no evidence.",
+  "requirements": [
+    {"text": "must send its answers by", "kind": "submit"},
+    {"text": "must attach the summary", "kind": "submit"},
+    {"text": "ISO/IEC 27001 certificate or a SOC 2", "kind": "qualify", "verdict": ["met"], "quote": "ISO/IEC 27001:2022"},
+    {"text": "cyber insurance of at least", "kind": "qualify", "verdict": ["conflict"], "quote": "£3 million"},
+    {"text": "named Data Protection Officer", "kind": "qualify", "verdict": ["met"], "quote": "Dana Whitlock"},
+    {"text": "reportable data breach", "kind": "qualify", "verdict": ["met"], "quote": "have not had a reportable", "kinds": ["qualify"]},
+    {"text": "Multi-factor authentication must be used", "kind": "deliver", "verdict": ["met"], "quote": "multi-factor authentication"},
+    {"text": "Access rights must be reviewed", "kind": "deliver", "verdict": ["conflict"], "quote": "every six months"},
+    {"text": "remove the access of a leaver", "kind": "deliver", "verdict": ["met"], "quote": "last working day"},
+    {"text": "must be stored in the United Kingdom", "kind": "deliver", "verdict": ["met"], "quote": "Frankfurt"},
+    {"text": "encrypt Bank data at rest", "kind": "deliver", "verdict": ["met"], "quote": "AES-256"},
+    {"text": "must delete all Bank data", "kind": "deliver", "verdict": ["partly"], "quote": "within 30 days"},
+    {"text": "train artificial intelligence", "kind": "deliver", "verdict": ["missing"]},
+    {"text": "restore the service within four hours", "kind": "deliver", "verdict": ["conflict"], "quote": "six hours"},
+    {"text": "inform the Bank about a security incident", "kind": "deliver", "verdict": ["conflict"], "quote": "48 hours"},
+    {"text": "fix critical vulnerabilities", "kind": "deliver", "verdict": ["met"], "quote": "within five days"},
+    {"text": "phishing exercise", "kind": "deliver", "mandatory": false, "verdict": ["met"], "quote": "every quarter"}
+  ]
+}

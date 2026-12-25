@@ -65,6 +65,8 @@ def grade(review: dict, gold: dict) -> dict:
         "really_met": len(judged) - len(not_met),
         "found_met": sum("met" in c["expected"] for c in said_met),
         "check_by_hand": sum(c["verdict"] == "check" for c in judged),
+        "answers_wanted": sum(row["verdict"] in ("met", "partly") for row in rows),
+        "answers_drafted": sum(bool(row.get("answer")) for row in rows),
         "quote_right": sum(bool(c["quote_ok"]) for c in judged),
         "quote_expected": sum(c["quote_ok"] is not None for c in judged),
         "wrong": [c for c in judged if not c["verdict_ok"]],

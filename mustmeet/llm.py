@@ -9,9 +9,8 @@ import json
 import os
 import re
 import time
+from collections.abc import Callable
 from typing import Any, Protocol
-
-import httpx
 
 DEFAULT_OLLAMA_MODEL = "gemma4:e4b"
 DEFAULT_OLLAMA_URL = "http://localhost:11434"
@@ -29,6 +28,29 @@ class LanguageModel(Protocol):
     is_local: bool  # False if text from the documents leaves this computer
 
     def generate(self, prompt: str, schema: dict | None = None) -> str: ...
+
+
+# Sends JSON to an address and returns the status code and the JSON in the reply.
+# It raises ConnectionError if there is no reply. The browser version has its own.
+Post = Callable[[str, dict, dict], tuple[int, dict]]
+
+
+def http_post(timeout: float, transport=None) -> Post:
+    import httpx  # not available in the browser
+
+    client = httpx.Client(timeout=httpx.Timeout(timeout, connect=5), transport=transport)
+
+    def post(url: str, body: dict, headers: dict) -> tuple[int, dict]:
+        try:
+            response = client.post(url, json=body, headers=headers)
+        except httpx.TransportError as error:
+            raise ConnectionError(str(error)) from error
+        try:
+            return response.status_code, response.json()
+        except ValueError:
+            return response.status_code, {}
+
+    return post
 
 
 def read_json(reply: str) -> Any:
@@ -52,15 +74,12 @@ class OllamaModel:
         self,
         model: str = DEFAULT_OLLAMA_MODEL,
         base_url: str | None = None,
-        transport: httpx.BaseTransport | None = None,
+        post: Post | None = None,
     ):
         self.model = model
+        self._url = f"{(base_url or DEFAULT_OLLAMA_URL).rstrip('/')}/api/chat"
         # Without a graphics card one answer can take minutes.
-        self._client = httpx.Client(
-            base_url=base_url or DEFAULT_OLLAMA_URL,
-            timeout=httpx.Timeout(900, connect=5),
-            transport=transport,
-        )
+        self._post = post or http_post(timeout=900)
 
     def generate(self, prompt: str, schema: dict | None = None) -> str:
         body = {
@@ -74,14 +93,14 @@ class OllamaModel:
         if schema:
             body["format"] = schema  # Ollama only lets the model write JSON of this shape
         try:
-            response = self._client.post("/api/chat", json=body)
-        except httpx.TransportError as error:
+            status, reply = self._post(self._url, body, {})
+        except ConnectionError as error:
             raise LLMError("Could not reach Ollama. Check that it is installed and running.") from error
-        if response.status_code == 404:
+        if status == 404:
             raise LLMError(f"The model '{self.model}' is not installed. Run: ollama pull {self.model}")
-        if response.is_error:
-            raise LLMError(f"Ollama returned an error (code {response.status_code}).")
-        return response.json()["message"]["content"]
+        if status >= 400:
+            raise LLMError(f"Ollama returned an error (code {status}).")
+        return reply["message"]["content"]
 
 
 class GoogleModel:
@@ -89,12 +108,11 @@ class GoogleModel:
 
     is_local = False
 
-    def __init__(self, model: str, api_key: str, transport: httpx.BaseTransport | None = None):
+    def __init__(self, model: str, api_key: str, post: Post | None = None):
         self.model = model
         # The key goes in a header, never in the URL, so it cannot end up in logs.
-        self._client = httpx.Client(
-            headers={"x-goog-api-key": api_key}, timeout=60, transport=transport
-        )
+        self._headers = {"x-goog-api-key": api_key}
+        self._post = post or http_post(timeout=60)
 
     def generate(self, prompt: str, schema: dict | None = None) -> str:
         # The shape is already described in the prompt, so `schema` is not sent.
@@ -107,18 +125,20 @@ class GoogleModel:
         }
         for wait in [*BUSY_WAITS, None]:
             try:
-                response = self._client.post(f"{GOOGLE_URL}/{self.model}:generateContent", json=body)
-            except httpx.TransportError as error:
+                status, reply = self._post(f"{GOOGLE_URL}/{self.model}:generateContent", body, self._headers)
+            except ConnectionError as error:
                 raise LLMError("Could not reach the online model. Please try again.") from error
-            if response.status_code not in (429, 503) or wait is None:
+            if status not in (429, 503) or wait is None:
                 break
             time.sleep(wait)
-        if response.status_code in (429, 503):
+        if status in (429, 503):
             raise LLMError("The free online model is busy right now. Please try again in a few minutes.")
-        if response.is_error:
-            raise LLMError(f"The online model returned an error (code {response.status_code}).")
+        if status in (400, 401, 403):
+            raise LLMError("Google did not accept the request. Please check the key.")
+        if status >= 400:
+            raise LLMError(f"The online model returned an error (code {status}).")
 
-        candidates = response.json().get("candidates") or [{}]
+        candidates = reply.get("candidates") or [{}]
         parts = candidates[0].get("content", {}).get("parts", [])
         return "".join(part.get("text", "") for part in parts if not part.get("thought"))
 

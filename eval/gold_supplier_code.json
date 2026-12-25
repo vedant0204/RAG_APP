@@ -1,0 +1,21 @@
+{
+  "about": "Answer key for examples/supplier_code. Written before the model judged anything. 'verdict' lists the accepted verdicts, best first; it is empty for sentences that need no evidence.",
+  "requirements": [
+    {"text": "younger than 16", "kind": "qualify", "verdict": ["met"], "quote": "18 or older", "kinds": ["qualify", "deliver"]},
+    {"text": "must not keep their passports", "kind": "qualify", "verdict": ["met"], "quote": "give the card back", "kinds": ["qualify", "deliver"]},
+    {"text": "independent social audit", "kind": "qualify", "verdict": ["conflict", "partly"], "quote": "12 February 2026"},
+    {"text": "fire safety certificate", "kind": "qualify", "verdict": ["met"], "quote": "30 November 2028"},
+    {"text": "longer than 48 hours", "kind": "deliver", "verdict": ["met"], "quote": "40 hours"},
+    {"text": "one free day", "kind": "deliver", "verdict": ["met"], "quote": "Nobody works on Sundays"},
+    {"text": "pay wages at least once a month", "kind": "deliver", "verdict": ["met"], "quote": "last working day of each month"},
+    {"text": "complain without giving their name", "kind": "deliver", "verdict": ["missing", "conflict", "partly"]},
+    {"text": "fire drill at least twice", "kind": "deliver", "verdict": ["met"], "quote": "Fire drill"},
+    {"text": "must be tested at least every three months", "kind": "deliver", "verdict": ["met"], "quote": "every month"},
+    {"text": "half of the electricity", "kind": "deliver", "verdict": ["conflict"], "quote": "38%"},
+    {"text": "report its greenhouse gas", "kind": "deliver", "verdict": ["met"], "quote": "greenhouse gas emissions were"},
+    {"text": "should recycle cotton waste", "kind": "deliver", "mandatory": false, "verdict": ["met"], "quote": "cotton waste"},
+    {"text": "send the completed self-assessment", "kind": "submit"},
+    {"text": "attach the latest social audit", "kind": "submit"},
+    {"text": "Subcontractors may only be used", "kind": "deliver", "verdict": ["missing"]}
+  ]
+}

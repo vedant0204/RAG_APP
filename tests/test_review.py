@@ -37,6 +37,18 @@ def test_a_full_review(fake_models):
     json.dumps(review)  # plain data
 
 
+def test_proven_requirements_get_a_draft_answer(fake_models):
+    model = llm()
+    model.verdicts["green"] = {"verdict": "met", "sentences": [1], "reason": "Yes."}
+    model.answer = "We are insured for £10 million."
+    review = list(run_review(("tender.pdf", TENDER), COMPANY, model))[-1].review
+    answers = {row["ref"]: row["answer"] for row in review.requirements}
+    assert answers["1.2"] == "We are insured for £10 million."
+    assert answers["1.1"] == answers["1.3"] == ""  # nothing is drafted for a conflict
+    assert review.expiries[0]["date"] == "2027-01-01"
+    assert review.dates == {"deadline": "2027-02-26", "start": ""}
+
+
 def test_progress_only_goes_up_and_conditions_are_checked_first(fake_models):
     steps = list(run_review(("tender.pdf", TENDER), COMPANY, llm()))
     assert [s.done for s in steps] == sorted(s.done for s in steps)

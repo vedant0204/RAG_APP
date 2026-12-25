@@ -8,7 +8,7 @@ on:
       task:
         description: "What to measure"
         type: choice
-        options: [contracts-dev, contracts-test, university_catering, council_it]
+        options: [contracts-dev, contracts-test, council_it, university_catering, bank_security, energy_grant, supplier_code]
         default: contracts-dev
       models:
         description: "Models, as a JSON list"
