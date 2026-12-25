@@ -5,6 +5,10 @@ langchain-text-splitters==1.2.0
 langchain-chroma==1.2.0
 langchain-ollama==1.2.0
 chromadb==1.5.9
-tokenizers==0.23.3  # used by chromadb's MiniLM model, which breaks with tokenizers 1.x
+tokenizers==0.23.3  # chromadb's MiniLM model breaks with 1.x
+huggingface-hub==2.8.0
+onnxruntime==1.32.0
+numpy==2.4.6
+httpx==0.29.0
 pypdf==7.4.2
 python-docx==1.2.0

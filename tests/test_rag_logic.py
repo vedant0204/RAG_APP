@@ -10,6 +10,7 @@ from rag_logic import (
     DocumentError,
     DocumentStore,
     answer_question,
+    is_summary_request,
     load_document,
     safe_file_name,
     small_talk_reply,
@@ -135,7 +136,7 @@ def test_users_do_not_see_each_others_documents(store, fake_llm):
     assert fake_llm.prompts == []
 
 
-def test_documents_are_deleted_when_the_session_ends(fake_embeddings):
+def test_documents_are_deleted_when_the_session_ends(fake_models):
     client = rag_logic.get_client()
     names = lambda: {collection.name for collection in client.list_collections()}
     gc.collect()
@@ -165,6 +166,58 @@ def test_weak_chunks_do_not_reach_the_model(store, fake_llm):
     assert "refund" not in fake_llm.prompts[0]
 
 
+def test_sources_include_pdf_pages_and_repeat_nothing(store, fake_llm):
+    store.add_file("a.pdf", make_pdf("Nothing here.", "The refund window is thirty days."))
+    store.add_file("b.txt", b"The refund window for books is ten days.")
+    answer = answer_question("refund window", store, fake_llm)
+    assert sorted(answer.sources) == ["a.pdf, page 2", "b.txt"]
+    assert "[a.pdf, page 2]" in fake_llm.prompts[0]
+
+
+def test_file_name_separates_similar_documents(store):
+    store.add_file("model_300.txt", b"Code C4: the cover is open.")
+    store.add_file("model_500.txt", b"Code C4: a filter is missing.")
+    assert store.search("Code C4 on model 500")[0].metadata["source"] == "model_500.txt"
+
+
+@pytest.mark.parametrize("mode", rag_logic.SEARCH_MODES)
+def test_every_search_mode_finds_the_text_and_handles_no_documents(store, mode):
+    assert store.search("refund window", mode) == []
+    store.add_file("refund.txt", REFUND)
+    assert store.search("refund window", mode)[0].metadata["source"] == "refund.txt"
+
+
+@pytest.mark.parametrize(
+    "message",
+    ["Summarise this document", "What is this document about?", "Give me an overview",
+     "Can you summarize the PDF, please?", "summary"],
+)
+def test_summary_requests_are_recognised(message):
+    assert is_summary_request(message)
+
+
+@pytest.mark.parametrize(
+    "message", ["What is the summary of findings in chapter 2?", "What is this fee about?", "Who is it?"]
+)
+def test_specific_questions_are_not_summary_requests(message):
+    assert not is_summary_request(message)
+
+
+def test_summary_uses_the_start_of_the_latest_file(store, fake_llm):
+    store.add_file("fruit.txt", BANANA)
+    store.add_file("refund.txt", REFUND)
+    answer = answer_question("Summarise this document", store, fake_llm)
+    assert answer.sources == ["refund.txt"]
+    assert "Bananas" not in fake_llm.prompts[0]
+
+
+def test_very_long_files_are_refused(store, monkeypatch):
+    monkeypatch.setattr(rag_logic, "MAX_CHUNKS", 2)
+    with pytest.raises(DocumentError, match="too long"):
+        store.add_file("long.txt", b"word " * 2000)
+    assert store.count() == 0
+
+
 def test_unrelated_question_is_refused_without_calling_the_model(store, fake_llm):
     store.add_file("fruit.txt", BANANA)
     assert answer_question("Explain quantum gravity", store, fake_llm).text == NOT_FOUND
@@ -179,8 +232,8 @@ def test_empty_model_answers_become_a_clear_message_without_sources(store, reply
     assert answer.sources == []
 
 
-def test_real_embedding_model_finds_meaning_not_just_words():
-    """Uses the real MiniLM model (downloaded on first run)."""
+def test_real_models_find_meaning_not_just_words():
+    """Uses the real embedding and re-ranking models (downloaded on first run)."""
     store = DocumentStore()
     store.add_file("refund.txt", REFUND)
     store.add_file("fruit.txt", BANANA)

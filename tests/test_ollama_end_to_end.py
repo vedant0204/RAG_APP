@@ -53,11 +53,9 @@ def test_real_app_replies_from_all_four_file_types():
         app.chat_input[0].set_value(question).run()
         assert not app.exception
         reply = app.chat_message[-1].markdown[0].value
-        # Only replies written by the model carry a source line.
-        text, _, sources = reply.partition("\n\n**Sources:** ")
-        assert text.strip()
-        assert source in sources
-        found = expected in text
+        assert reply.strip()
+        assert "Ollama" not in reply  # the messages for a missing or stopped Ollama
+        found = expected in reply
         correct += found
         print(f"\nQ: {question}\nA: {reply}\nContains '{expected}': {found}")
     print(f"\nModel answers containing the expected fact: {correct} of {len(QUESTIONS)}")

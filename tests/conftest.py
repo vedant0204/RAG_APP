@@ -8,6 +8,7 @@ from fpdf import FPDF
 from langchain_core.embeddings import Embeddings
 
 import rag_logic
+from search import words
 
 
 class WordEmbeddings(Embeddings):
@@ -23,7 +24,18 @@ class WordEmbeddings(Embeddings):
         return [self.embed_query(text) for text in texts]
 
 
+class WordReranker:
+    """Fast stand-in for the re-ranking model: counts shared words."""
+
+    def scores(self, query, texts):
+        wanted = set(words(query))
+        return [len(wanted & set(words(text))) * 10 - 5 for text in texts]
+
+
 class FakeLLM:
+    model = "fake"
+    is_local = True
+
     def __init__(self, reply="A fake answer."):
         self.reply = reply
         self.prompts = []
@@ -34,12 +46,13 @@ class FakeLLM:
 
 
 @pytest.fixture
-def fake_embeddings(monkeypatch):
+def fake_models(monkeypatch):
     monkeypatch.setattr(rag_logic, "get_embeddings", WordEmbeddings)
+    monkeypatch.setattr(rag_logic, "get_reranker", WordReranker)
 
 
 @pytest.fixture
-def store(fake_embeddings):
+def store(fake_models):
     return rag_logic.DocumentStore()
 
 

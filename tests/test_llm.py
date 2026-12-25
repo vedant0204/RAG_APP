@@ -2,9 +2,10 @@ import json
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
+import httpx
 import pytest
 
-from llm import LLMError, OllamaModel, get_llm
+from llm import GoogleModel, LLMError, OllamaModel, get_llm
 
 
 @pytest.fixture
@@ -44,6 +45,44 @@ def test_missing_model_says_how_to_install_it(ollama_server):
 def test_ollama_not_running_gives_a_clear_error():
     with pytest.raises(LLMError, match="Could not reach Ollama"):
         OllamaModel("gemma:2b", "http://127.0.0.1:1").generate("Hello")
+
+
+def google(handler):
+    return GoogleModel("gemma-test", "secret-key", httpx.MockTransport(handler))
+
+
+def test_google_model_sends_the_prompt_and_drops_thoughts():
+    def handler(request):
+        assert request.url.path.endswith("/gemma-test:generateContent")
+        assert request.headers["x-goog-api-key"] == "secret-key"
+        assert "secret-key" not in str(request.url)
+        assert json.loads(request.content)["contents"][0]["parts"][0]["text"] == "Hello"
+        parts = [{"text": "thinking...", "thought": True}, {"text": "Hi"}]
+        return httpx.Response(200, json={"candidates": [{"content": {"parts": parts}}]})
+
+    assert google(handler).generate("Hello") == "Hi"
+
+
+def test_google_model_without_an_answer_gives_empty_text():
+    assert google(lambda request: httpx.Response(200, json={})).generate("Hello") == ""
+
+
+@pytest.mark.parametrize("status, message", [(429, "busy"), (400, "code 400")])
+def test_google_errors_are_clear_and_do_not_show_the_key(status, message):
+    with pytest.raises(LLMError, match=message) as error:
+        google(lambda request: httpx.Response(status, text="secret-key")).generate("Hello")
+    assert "secret-key" not in str(error.value)
+
+
+def test_google_is_only_used_when_chosen(monkeypatch):
+    monkeypatch.setenv("GOOGLE_API_KEY", "x")
+    monkeypatch.delenv("LLM_PROVIDER", raising=False)
+    assert get_llm().is_local
+    monkeypatch.setenv("LLM_PROVIDER", "google")
+    assert not get_llm().is_local
+    monkeypatch.delenv("GOOGLE_API_KEY")
+    with pytest.raises(LLMError, match="GOOGLE_API_KEY"):
+        get_llm()
 
 
 def test_model_defaults_to_gemma_and_can_be_changed(monkeypatch):

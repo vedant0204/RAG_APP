@@ -21,12 +21,21 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from pypdf import PdfReader
 
 from llm import LanguageModel
+from search import Reranker, bm25_ranking, merge_rankings
 
 SUPPORTED_TYPES = ["pdf", "txt", "md", "docx"]
 CHUNK_SIZE = 800
 CHUNK_OVERLAP = 200
-TOP_K = 4
-MIN_SIMILARITY = 0.2  # cosine similarity; weaker chunks never reach the model
+MAX_CHUNKS = 1500  # per file, about 900,000 characters; keeps waiting times reasonable
+TOP_K = 4  # chunks given to the model
+CANDIDATES = 20  # chunks taken from each search before re-ranking
+MIN_SIMILARITY = 0.2  # cosine similarity, for the "vector" mode
+MIN_RERANK_SCORE = -3.5  # chosen on eval/tuning_questions.json
+
+SUMMARY_CHUNKS = 6  # a summary reads the start of the document
+
+# "rerank" is what the app uses. The others are kept to measure each step.
+SEARCH_MODES = ["vector", "hybrid", "rerank"]
 
 NO_DOCUMENTS = "Please upload a document first, then ask a question about it."
 NOT_FOUND = (
@@ -34,13 +43,20 @@ NOT_FOUND = (
     "Try rephrasing your question or uploading a more detailed document."
 )
 
-PROMPT = """Use the following pieces of context to answer the question at the end. \
-If you don't know the answer, just say that you don't know, don't try to make up an answer.
+PROMPT = """Answer the question using only the context below. Keep the answer short and direct.
+If the context does not contain the answer, reply with exactly: I don't know.
 
+Context:
 {context}
 
 Question: {question}
-Helpful Answer:"""
+Answer:"""
+
+SUMMARY_PROMPT = """Summarise the text below in three to five short sentences. Use only this text.
+
+{context}
+
+Summary:"""
 
 
 class DocumentError(Exception):
@@ -84,11 +100,29 @@ _SMALL_TALK = [
 SMALL_TALK = {phrase: reply for phrases, reply in _SMALL_TALK for phrase in phrases}
 
 
+def _plain(message: str) -> str:
+    """Lower case, without punctuation or extra spaces."""
+    text = re.sub(r"['’]", "", message.lower())
+    return " ".join(re.sub(r"[^\w\s]", " ", text).split())
+
+
 def small_talk_reply(message: str) -> str | None:
     """Return a canned reply only if the whole message is small talk."""
-    text = re.sub(r"['’]", "", message.lower())
-    text = " ".join(re.sub(r"[^\w\s]", " ", text).split())
-    return SMALL_TALK.get(text)
+    return SMALL_TALK.get(_plain(message))
+
+
+_THING = r"(it|this|(this|the|my) (document|file|pdf|text))"
+_SUMMARY_REQUEST = re.compile(
+    r"(please |can you |could you )*"
+    rf"(summari[sz]e {_THING}"
+    rf"|(give me |write )?(a |an |the )?(short |brief |quick )?(summary|overview)( of {_THING})?"
+    rf"|(what is|whats) {_THING} about)( please)?"
+)
+
+
+def is_summary_request(message: str) -> bool:
+    """True if the whole message asks for a summary, which search cannot answer."""
+    return _SUMMARY_REQUEST.fullmatch(_plain(message)) is not None
 
 
 # --- Loading files ------------------------------------------------------
@@ -169,6 +203,7 @@ class MiniLMEmbeddings(Embeddings):
 
 _lock = threading.Lock()
 _load_embeddings = lru_cache(maxsize=1)(MiniLMEmbeddings)
+_load_reranker = lru_cache(maxsize=1)(Reranker)
 
 
 @lru_cache(maxsize=1)
@@ -181,9 +216,24 @@ def get_embeddings() -> Embeddings:
         return _load_embeddings()
 
 
+def get_reranker() -> Reranker:
+    with _lock:
+        return _load_reranker()
+
+
 def get_client():
     with _lock:
         return _load_client()
+
+
+def with_file_name(chunk: Document) -> str:
+    """The chunk's text with its file name in front.
+
+    A page of a manual rarely repeats which product it is about, so without
+    this, similar pages from two manuals cannot be told apart.
+    """
+    title = re.sub(r"[_\W]+", " ", PurePosixPath(chunk.metadata["source"]).stem).strip()
+    return f"{title}\n{chunk.page_content}"
 
 
 class DocumentStore:
@@ -198,6 +248,8 @@ class DocumentStore:
             embedding_function=get_embeddings(),
             collection_configuration={"hnsw": {"space": "cosine"}},
         )
+        self._reranker = get_reranker()
+        self._chunks: list[Document] = []
         self._files: dict[str, str] = {}  # content hash -> file name
         # Free the memory once the user's session is gone.
         weakref.finalize(self, client.delete_collection, name)
@@ -207,7 +259,7 @@ class DocumentStore:
         return list(self._files.values())
 
     def count(self) -> int:
-        return len(self._db.get(include=[])["ids"])
+        return len(self._chunks)
 
     def add_file(self, name: str, content: bytes) -> bool:
         """Index a file. Returns False if the same content is already indexed."""
@@ -217,29 +269,64 @@ class DocumentStore:
         splitter = RecursiveCharacterTextSplitter(
             chunk_size=CHUNK_SIZE, chunk_overlap=CHUNK_OVERLAP
         )
-        self._db.add_documents(splitter.split_documents(load_document(name, content)))
+        chunks = splitter.split_documents(load_document(name, content))
+        if len(chunks) > MAX_CHUNKS:
+            raise DocumentError(f"{safe_file_name(name)}: this document is too long.")
+        first = len(self._chunks)
+        # Chroma only holds the vectors; each id is a position in self._chunks.
+        self._db.add_texts(
+            [with_file_name(chunk) for chunk in chunks],
+            ids=[str(first + i) for i in range(len(chunks))],
+        )
+        self._chunks += chunks
         self._files[digest] = safe_file_name(name)
         return True
 
-    def search(self, query: str) -> list[Document]:
+    def start_of_latest_file(self) -> list[Document]:
+        source = self._chunks[-1].metadata["source"]
+        return [c for c in self._chunks if c.metadata["source"] == source][:SUMMARY_CHUNKS]
+
+    def search(self, query: str, mode: str = "rerank") -> list[Document]:
         """Return up to TOP_K chunks, best first, leaving out weak matches."""
-        results = self._db.similarity_search_with_score(query, k=TOP_K)
+        if not self._chunks:
+            return []
         # Chroma returns cosine distance, which is 1 - cosine similarity.
-        return [doc for doc, distance in results if 1 - distance >= MIN_SIMILARITY]
+        by_meaning = [
+            (int(doc.id), 1 - distance)
+            for doc, distance in self._db.similarity_search_with_score(query, k=CANDIDATES)
+        ]
+        if mode == "vector":
+            best = [i for i, similarity in by_meaning if similarity >= MIN_SIMILARITY]
+            return [self._chunks[i] for i in best[:TOP_K]]
+
+        texts = [with_file_name(chunk) for chunk in self._chunks]
+        by_words = bm25_ranking(query, texts)[:CANDIDATES]
+        candidates = merge_rankings([i for i, _ in by_meaning], by_words)
+        if mode == "rerank":
+            scores = self._reranker.scores(query, [texts[i] for i in candidates])
+            ranked = sorted(zip(scores, candidates), reverse=True)
+            candidates = [i for score, i in ranked if score >= MIN_RERANK_SCORE]
+        return [self._chunks[i] for i in candidates[:TOP_K]]
 
 
 # --- Answering ----------------------------------------------------------
 
 
+def source_label(chunk: Document) -> str:
+    """For example "manual.pdf, page 3". Only PDFs have page numbers."""
+    page = chunk.metadata.get("page")
+    return chunk.metadata["source"] + (f", page {page}" if page else "")
+
+
 @dataclass
 class Answer:
     text: str
-    chunks: list[Document] = field(default_factory=list)
+    chunks: list[Document] = field(default_factory=list)  # what the model was given
 
     @property
     def sources(self) -> list[str]:
-        """File names of the chunks given to the model, without repeats."""
-        return list(dict.fromkeys(chunk.metadata["source"] for chunk in self.chunks))
+        """File and page of each chunk given to the model, without repeats."""
+        return list(dict.fromkeys(source_label(chunk) for chunk in self.chunks))
 
 
 def answer_question(query: str, store: DocumentStore, llm: LanguageModel) -> Answer:
@@ -249,12 +336,14 @@ def answer_question(query: str, store: DocumentStore, llm: LanguageModel) -> Ans
     if not store.file_names:
         return Answer(NO_DOCUMENTS)
 
-    chunks = store.search(query)
+    summary = is_summary_request(query)
+    chunks = store.start_of_latest_file() if summary else store.search(query)
     if not chunks:
         return Answer(NOT_FOUND)
 
-    context = "\n\n".join(chunk.page_content for chunk in chunks)
-    text = llm.generate(PROMPT.format(context=context, question=query)).strip()
-    if text.lower().rstrip(".") in ("", "i don't know", "no information available", "not sure"):
+    context = "\n\n".join(f"[{source_label(chunk)}]\n{chunk.page_content}" for chunk in chunks)
+    prompt = SUMMARY_PROMPT if summary else PROMPT
+    text = llm.generate(prompt.format(context=context, question=query)).strip()
+    if not text or re.match(r"(i don['’]t know|i do not know|not sure)\b", text, re.IGNORECASE):
         return Answer(NOT_FOUND)
     return Answer(text, chunks)
