@@ -240,7 +240,7 @@ def _running_lines(pages: list[tuple[int | None, str]]) -> set[str]:
 
 
 def _is_heading(text: str, numbered: bool) -> bool:
-    if len(text) > 90 or SENTENCE_END.search(text) or "|" in text:
+    if len(text) > 90 or SENTENCE_END.search(text) or "|" in text or "://" in text:
         return False
     if _OBLIGES.search(text) or len(re.findall(r"[^\W\d_]", text)) < len(text) * 0.5:
         return False

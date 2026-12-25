@@ -13,6 +13,7 @@ import json
 import sys
 import tempfile
 import urllib.request
+from datetime import date
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -78,14 +79,17 @@ class Handler(SimpleHTTPRequestHandler):
             request = json.loads(self.rfile.read(size))
             files = [(file["name"], base64.b64decode(file["data"])) for file in request["files"]]
             tender, *company = files
-        except (ValueError, KeyError, TypeError, binascii.Error):
+            given = request.get("given") or {}
+            if given.get("deadline"):
+                date.fromisoformat(given["deadline"])
+        except (ValueError, KeyError, TypeError, AttributeError, binascii.Error):
             return self.send_error(400)
         self._start("application/x-ndjson")
         try:
             if request.get("engine") == "quick":
-                self._line(message(run_quick(tender, company), "Done", 1, 1))
+                self._line(message(run_quick(tender, company, given), "Done", 1, 1))
             else:
-                for step in run_review(tender, company, llm.get_llm()):
+                for step in run_review(tender, company, llm.get_llm(), given=given):
                     self._line(message(step.review, step.message, step.done, step.total))
         except (DocumentError, llm.LLMError) as error:
             self._line({"error": str(error)})

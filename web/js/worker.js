@@ -50,17 +50,17 @@ def post(url, body, headers):
 def tell(review, message, done, total):
     page.send(json.dumps({"message": message, "done": done, "total": total, "review": review.to_dict()}))
 
-def check(files, engine):
+def check(files, engine, given):
     tender, *company = [(name, bytes(data)) for name, data in files.to_py()]
-    engine = engine.to_py()
+    engine, given = engine.to_py(), given.to_py()
     try:
         if engine["kind"] == "quick":
-            return tell(run_quick(tender, company), "Done", 1, 1)
+            return tell(run_quick(tender, company, given), "Done", 1, 1)
         if engine["kind"] == "google":
             model = GoogleModel(engine["model"], engine["key"], post)
         else:
             model = OllamaModel(engine["model"], engine["url"], post)
-        for step in run_review(tender, company, model, WordIndex):
+        for step in run_review(tender, company, model, WordIndex, given=given):
             tell(step.review, step.message, step.done, step.total)
     except (DocumentError, LLMError) as error:
         page.send(json.dumps({"error": str(error)}))
@@ -73,7 +73,7 @@ ready.then(() => postMessage({ ready: true }), () => postMessage({ error: "The e
 onmessage = async ({ data }) => {
   const check = await ready;
   try {
-    check(data.files, data.engine);
+    check(data.files, data.engine, data.given);
   } catch (error) {
     console.error(error);
     postMessage({ error: "Something went wrong while reading these files. Try them one by one." });

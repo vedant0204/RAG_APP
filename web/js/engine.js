@@ -30,13 +30,14 @@ const base64 = (bytes) => {
 
 /**
  * Check files: [{name, bytes}], the document with the requirements first.
+ * given: {title, deadline} for a document that does not say them, or {}.
  * Calls onProgress({message, done, total, review}). Returns {done, stop}.
  */
-export function startCheck(files, engine, onProgress) {
-  return server ? withServer(files, engine, onProgress) : withWorker(files, engine, onProgress);
+export function startCheck(files, engine, given, onProgress) {
+  return server ? withServer(files, engine, given, onProgress) : withWorker(files, engine, given, onProgress);
 }
 
-function withWorker(files, engine, onProgress) {
+function withWorker(files, engine, given, onProgress) {
   warmUp();
   const active = worker;
   let stop;
@@ -59,17 +60,17 @@ function withWorker(files, engine, onProgress) {
     };
     active.onerror = () => end(reject, new Error("The engine did not load. Reload the page and try again."));
   });
-  active.postMessage({ files: files.map(({ name, bytes }) => [name, bytes]), engine });
+  active.postMessage({ files: files.map(({ name, bytes }) => [name, bytes]), engine, given });
   return { done, stop };
 }
 
-function withServer(files, engine, onProgress) {
+function withServer(files, engine, given, onProgress) {
   const control = new AbortController();
   const work = async () => {
     const reply = await fetch("api/check", {
       method: "POST",
       signal: control.signal,
-      body: JSON.stringify({ engine: engine.kind, files: files.map(({ name, bytes }) => ({ name, data: base64(bytes) })) }),
+      body: JSON.stringify({ engine: engine.kind, given, files: files.map(({ name, bytes }) => ({ name, data: base64(bytes) })) }),
     });
     if (!reply.ok) throw new Error("These files are too large together.");
     const reader = reply.body.pipeThrough(new TextDecoderStream()).getReader();

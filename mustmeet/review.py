@@ -79,7 +79,13 @@ def _open(
     return review, blocks, items, sentences
 
 
-def _set_facts(review: Review, facts: dict[str, str]) -> tuple[date | None, date | None]:
+def _set_facts(review: Review, facts: dict[str, str], given: dict[str, str]) -> tuple[date | None, date | None]:
+    """Facts from the document. What the person typed in goes first."""
+    if given.get("title"):
+        facts["title"] = given["title"]
+    if given.get("deadline"):
+        day = date.fromisoformat(given["deadline"])
+        facts["deadline"] = f"{day.day} {day:%B %Y}"
     review.facts = facts
     dates = [next(iter(find_dates(facts[key])), None) for key in ("deadline", "start")]
     review.dates = {key: day.isoformat() if day else "" for key, day in zip(("deadline", "start"), dates)}
@@ -101,14 +107,18 @@ def run_review(
     llm: LanguageModel,
     make_index=EvidenceIndex,
     answers: bool = True,
+    given: dict[str, str] | None = None,
 ) -> Iterator[Progress]:
-    """Yields after every step, so the matrix can fill up while the user watches."""
+    """Yields after every step, so the matrix can fill up while the user watches.
+
+    "given" can hold a title and a deadline (2027-02-26) for a document that does not say them.
+    """
     review, blocks, items, sentences = _open(tender, evidence, llm.model)
     total = 1 + -(-len(items) // BATCH) + len(items)
     done = 0
     yield Progress("Reading the tender", done, total, review)
 
-    deadline, start = _set_facts(review, find_facts(blocks, llm))
+    deadline, start = _set_facts(review, find_facts(blocks, llm), given or {})
     done += 1
 
     for first in range(0, len(items), BATCH):
@@ -140,10 +150,10 @@ def run_review(
     yield Progress("Done", total, total, review)
 
 
-def run_quick(tender: tuple[str, bytes], evidence: list[tuple[str, bytes]]) -> Review:
+def run_quick(tender: tuple[str, bytes], evidence: list[tuple[str, bytes]], given: dict[str, str] | None = None) -> Review:
     """The check without a language model."""
     review, blocks, items, sentences = _open(tender, evidence, NAME)
-    deadline, _ = _set_facts(review, quick_facts(blocks))
+    deadline, _ = _set_facts(review, quick_facts(blocks), given or {})
     index = WordIndex(sentences)
     for item in items:
         quick_sort(item)

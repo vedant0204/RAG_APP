@@ -27,7 +27,7 @@ def test_numbered_headings_give_section_and_chapter():
     assert (calls.chapter, calls.ref) == ("4 The service", "4.1.2")
 
 
-@pytest.mark.parametrize("line", ["14 October 2028", "30 days after the start", "5 million pounds"])
+@pytest.mark.parametrize("line", ["14 October 2028", "30 days after the start", "5 million pounds", "1 https://example.org/a/long/address"])
 def test_dates_and_amounts_are_not_headings(line):
     assert texts(read_blocks("t.txt", f"Intro\n\n{line}".encode()), "heading") == ["Intro"]
 

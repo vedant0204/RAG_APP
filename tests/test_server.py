@@ -26,9 +26,9 @@ def address(tmp_path, monkeypatch, fake_models):
     running.server_close()
 
 
-def send(address, engine="ai", headers=None, tender=TENDER):
+def send(address, engine="ai", headers=None, tender=TENDER, given=None):
     files = [{"name": name, "data": base64.b64encode(data).decode()} for name, data in [("t.md", tender), ("p.md", PROOF)]]
-    request = urllib.request.Request(f"{address}/api/check", json.dumps({"engine": engine, "files": files}).encode(), headers or {})
+    request = urllib.request.Request(f"{address}/api/check", json.dumps({"engine": engine, "files": files, "given": given}).encode(), headers or {})
     with urllib.request.urlopen(request) as reply:
         return [json.loads(line) for line in reply]
 
@@ -50,6 +50,15 @@ def test_a_check_streams_its_progress(address):
 def test_quick_check_and_unusable_files(address):
     assert send(address, "quick")[0]["review"]["requirements"][0]["verdict"] == "check"
     assert "no requirements found" in send(address, tender=b"Hello.")[0]["error"]
+
+
+def test_a_typed_deadline_is_used_or_refused(address):
+    for engine in ("quick", "ai"):
+        assert send(address, engine, given={"deadline": "2027-02-26"})[-1]["review"]["dates"]["deadline"] == "2027-02-26"
+    for given in ({"deadline": "soon"}, "2027-02-26"):
+        with pytest.raises(urllib.error.HTTPError) as error:
+            send(address, given=given)
+        assert error.value.code == 400
 
 
 @pytest.mark.parametrize("headers", [{"Origin": "https://evil.example"}, {"Host": "evil.example"}])

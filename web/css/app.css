@@ -98,6 +98,7 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; accent-
 .engine label > span { display: grid; gap: 3px; } .engine b { color: var(--ink); font-weight: 680; font-size: 17px; }
 .engine small { color: var(--quiet); font-size: 14.5px; }
 .fields { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin: 14px 0 0 34px; }
+.given { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 12px 16px; max-width: 720px; margin-top: 24px; } .given p { grid-column: 1 / -1; font-size: 15px; color: var(--quiet); }
 .fields .field { flex: 1 1 220px; } .fields a { color: var(--link); padding-bottom: 10px; }
 .submit { margin-top: 28px; } .submit span { color: var(--quiet); }
 .button.big { min-height: 54px; padding-inline: 28px; font-size: 18px; }

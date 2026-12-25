@@ -43,8 +43,10 @@ await page.locator("input[type=file]").first().setInputFiles(join(folder, "tende
 await page.getByText("tender.pdf").waitFor();
 await page.locator("input[type=file]").last().setInputFiles(readdirSync(join(folder, "company")).map((file) => join(folder, "company", file)));
 await page.getByText("operations_handbook.md").waitFor();
+await page.getByLabel("Name of this check").fill("Bank review, spring");
 await page.getByRole("button", { name: "Start the quick check" }).click();
 await page.getByText("This was a quick check without AI.").waitFor({ timeout: 90_000 });
+assert.equal(await page.locator("h1").innerText(), "Bank review, spring");
 assert.match(await page.locator("main").innerText(), /Asked: at least £5 million\. Found: £3 million\./);
 
 // A decision is still there after the page was closed.

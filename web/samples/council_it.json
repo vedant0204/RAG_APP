@@ -31,7 +31,7 @@
   }
  ],
  "model": "gemma4:e4b",
- "created": "2026-12-25T07:04:40+00:00",
+ "created": "2026-12-25T07:28:53+00:00",
  "facts": {
   "title": "Invitation to Tender",
   "buyer": "Northmere City Council",
@@ -51,7 +51,7 @@
    "ref": "",
    "mandatory": true,
    "kind": "submit",
-   "title": "Tender Deadline: Bids Due 26 February 2027",
+   "title": "Bids must arrive by 12:00 on 26 February 2027",
    "verdict": "todo",
    "reason": "",
    "warning": "",
@@ -68,7 +68,7 @@
    "ref": "1.4",
    "mandatory": true,
    "kind": "none",
-   "title": "Tender Deadline: Bids Due 26 February 2027",
+   "title": "The Council will give the Supplier read access to its…",
    "verdict": "none",
    "reason": "",
    "warning": "",
@@ -85,7 +85,7 @@
    "ref": "1.4",
    "mandatory": true,
    "kind": "none",
-   "title": "Tender Deadline: Bids Due 26 February 2027",
+   "title": "The Council shall pay correct invoices within 30 days",
    "verdict": "none",
    "reason": "",
    "warning": "",
@@ -102,7 +102,7 @@
    "ref": "2.1",
    "mandatory": true,
    "kind": "submit",
-   "title": "Tender Deadline: Bids Due 26 February 2027",
+   "title": "Bids must be sent through the Council's tender portal by…",
    "verdict": "todo",
    "reason": "",
    "warning": "",
@@ -119,7 +119,7 @@
    "ref": "2.2",
    "mandatory": true,
    "kind": "submit",
-   "title": "Tender Deadline: Bids Due 26 February 2027",
+   "title": "The technical response must not be longer than 25 pages",
    "verdict": "todo",
    "reason": "",
    "warning": "",
@@ -136,7 +136,7 @@
    "ref": "",
    "mandatory": true,
    "kind": "submit",
-   "title": "Tender Deadline: Bids Due 26 February 2027",
+   "title": "The Form of Tender in Annex A, signed by a…",
    "verdict": "todo",
    "reason": "",
    "warning": "",
@@ -153,7 +153,7 @@
    "ref": "",
    "mandatory": true,
    "kind": "submit",
-   "title": "Tender Deadline: Bids Due 26 February 2027",
+   "title": "The completed price list in Annex B",
    "verdict": "todo",
    "reason": "",
    "warning": "",
@@ -170,7 +170,7 @@
    "ref": "",
    "mandatory": true,
    "kind": "submit",
-   "title": "Tender Deadline: Bids Due 26 February 2027",
+   "title": "A CV of the proposed Service Delivery Manager",
    "verdict": "todo",
    "reason": "",
    "warning": "",
@@ -206,7 +206,7 @@
    "kind": "qualify",
    "title": "Public liability insurance of £5 million",
    "verdict": "met",
-   "reason": "The policy is in force on the date of issue and shows £10 million for public liability.",
+   "reason": "The policy shows £10 million for public liability on the date of issue, which is greater than the required £5 million.",
    "warning": "",
    "quotes": [
     {
@@ -270,7 +270,7 @@
    "kind": "qualify",
    "title": "Employer's liability insurance of £10 million",
    "verdict": "met",
-   "reason": "The insurance is in force on the date of issue, and the employer's liability limit is £10 million.",
+   "reason": "The insurance is valid on the date of issue, and the employer's liability limit is £10 million.",
    "warning": "",
    "quotes": [
     {
@@ -288,7 +288,7 @@
      "header": "Type of cover Limit Valid until"
     }
    ],
-   "answer": "We have employer's liability insurance of £10 million, valid until 30 September 2027."
+   "answer": "We have employer's liability insurance of £10 million valid until 30 September 2027."
   },
   {
    "id": "R13",
@@ -327,8 +327,8 @@
    "kind": "qualify",
    "title": "Hold Cyber Essentials Plus certificate",
    "verdict": "conflict",
-   "reason": "The document shows the Cyber Essentials Plus certificate is valid until 31 January 2027, which is after the bid deadline.",
-   "warning": "Expires on 31 January 2027, before the bid deadline.",
+   "reason": "The certificate is valid until January 31, 2027, which is after the bid deadline of November 4, 2026.",
+   "warning": "Expires on 31 January 2027, before the deadline.",
    "quotes": [
     {
      "text": "Cyber Essentials Plus Whole company 31 January 2027",
@@ -375,9 +375,9 @@
    "ref": "",
    "mandatory": true,
    "kind": "qualify",
-   "title": "Average turnover of £3 million last 3 years",
+   "title": "Average turnover of £3 million over 3 years",
    "verdict": "met",
-   "reason": "The turnover for the three listed financial years is £4.1 million, £4.6 million, and £5.2 million, all exceeding the £3 million minimum.",
+   "reason": "The turnover for the three listed financial years is £4.1M, £4.6M, and £5.2M, which averages above £3 million.",
    "warning": "",
    "quotes": [
     {
@@ -402,7 +402,7 @@
      "header": "Financial year | Turnover | Profit before tax"
     }
    ],
-   "answer": "We had a turnover of £4.1 million in the 2023/24 financial year, £4.6 million in the 2024/25 financial year, and £5.2 million in the 2025/26 financial year."
+   "answer": "We had a turnover of £4.1 million in the financial year 2023/24, £4.6 million in the financial year 2024/25, and £5.2 million in the financial year 2025/26."
   },
   {
    "id": "R17",
@@ -416,7 +416,7 @@
    "kind": "qualify",
    "title": "Bidder must have 3 IT service desk contracts",
    "verdict": "partly",
-   "reason": "Only two contracts are explicitly for public sector customers, and the third is for a private company.",
+   "reason": "Only two contracts are explicitly for public sector customers, and the third is not shown.",
    "warning": "",
    "quotes": [
     {
@@ -455,7 +455,7 @@
    "kind": "qualify",
    "title": "Bidder must have 1 contract over 2,000 users",
    "verdict": "met",
-   "reason": "One case study explicitly states service for 3,400 users.",
+   "reason": "One contract covered 3,400 users, which is more than 2,000.",
    "warning": "",
    "quotes": [
     {
@@ -480,7 +480,7 @@
    "kind": "qualify",
    "title": "Service Delivery Manager must hold ITIL 4 certificate",
    "verdict": "partly",
-   "reason": "The document shows the Head of Service has the required certificate, but not the Service Delivery Manager.",
+   "reason": "The document shows the Head of Service holds the required certificate, but not the Service Delivery Manager.",
    "warning": "",
    "quotes": [
     {
@@ -545,7 +545,7 @@
    "ref": "",
    "mandatory": true,
    "kind": "qualify",
-   "title": "Bidder must have modern slavery statement",
+   "title": "Bidder must have board-approved modern slavery statement",
    "verdict": "met",
    "reason": "The statement was approved on 8 September 2026, which is within the last 12 months.",
    "warning": "",
@@ -558,7 +558,7 @@
      "header": ""
     }
    ],
-   "answer": "We had our board approve the current modern slavery statement on 8 September 2026."
+   "answer": "We approved the current modern slavery statement on 8 September 2026."
   },
   {
    "id": "R23",
@@ -604,11 +604,18 @@
    "kind": "deliver",
    "title": "Supplier must answer 90% of calls within 30 seconds",
    "verdict": "conflict",
-   "reason": "The document states the standard is 90% within 60 seconds, which is slower than the required 30 seconds.",
+   "reason": "The standard stated is 90% within 60 seconds, not 30 seconds.",
    "warning": "",
    "quotes": [
     {
      "text": "Our standard is to answer 90% of calls within 60 seconds.",
+     "file": "service_desk_handbook.md",
+     "page": null,
+     "section": "Phone calls",
+     "header": ""
+    },
+    {
+     "text": "In the last 12 months we answered 92% of calls within 60 seconds.",
      "file": "service_desk_handbook.md",
      "page": null,
      "section": "Phone calls",
@@ -629,7 +636,7 @@
    "kind": "deliver",
    "title": "Service desk response times for critical incidents",
    "verdict": "met",
-   "reason": "Sentence 2 confirms the 15-minute response time for critical incidents, and sentence 8 confirms 24/7 coverage via an on-call engineer.",
+   "reason": "The document states a 15-minute response time available 24/7 for critical incidents.",
    "warning": "",
    "quotes": [
     {
@@ -638,13 +645,6 @@
      "page": null,
      "section": "Incidents",
      "header": "Priority | Example | We respond within | Available"
-    },
-    {
-     "text": "Outside these hours an on-call engineer handles critical incidents.",
-     "file": "service_desk_handbook.md",
-     "page": null,
-     "section": "Opening hours",
-     "header": ""
     }
    ],
    "answer": "We respond within 15 minutes, 24 hours a day, seven days a week."
@@ -686,7 +686,7 @@
    "kind": "deliver",
    "title": "Ticket system integration with ServiceNow",
    "verdict": "met",
-   "reason": "The document states the ticket system has ready-made connections to ServiceNow.",
+   "reason": "The document states the ticket system has a ready-made connection to ServiceNow.",
    "warning": "",
    "quotes": [
     {
@@ -726,7 +726,7 @@
    "ref": "4.2.1",
    "mandatory": true,
    "kind": "deliver",
-   "title": "24/7 network security monitoring by analysts",
+   "title": "24/7 network security monitoring with analysts",
    "verdict": "conflict",
    "reason": "The monitoring is only provided during specific hours and days, not 24/7 by analysts.",
    "warning": "",
@@ -835,7 +835,7 @@
      "header": ""
     }
    ],
-   "answer": "We have switched on multi-factor authentication for all administrator accounts and for all remote access."
+   "answer": "We have switched on multi-factor authentication for all administrator accounts."
   },
   {
    "id": "R33",
@@ -847,7 +847,7 @@
    "ref": "4.2.5",
    "mandatory": true,
    "kind": "deliver",
-   "title": "1. Annual penetration test of Supplier systems",
+   "title": "Annual penetration test of Supplier's systems",
    "verdict": "met",
    "reason": "The document states that an independent testing company carries out a penetration test every year.",
    "warning": "",
@@ -872,7 +872,7 @@
    "ref": "4.2.6",
    "mandatory": true,
    "kind": "deliver",
-   "title": "2. Report security breach within 24 hours",
+   "title": "Report security breach within 24 hours",
    "verdict": "conflict",
    "reason": "The company reports breaches within 72 hours, which is longer than the required 24 hours.",
    "warning": "",
@@ -897,7 +897,7 @@
    "ref": "4.2.7",
    "mandatory": true,
    "kind": "deliver",
-   "title": "3. Daily data backup and quarterly restore test",
+   "title": "Daily data backup and quarterly restore test",
    "verdict": "partly",
    "reason": "Backups run every night, but the restore test is only done once a year, not every three months.",
    "warning": "",
@@ -929,10 +929,10 @@
    "ref": "4.2.8",
    "mandatory": true,
    "kind": "qualify",
-   "title": "4. Must have and test business continuity plan",
-   "verdict": "met",
+   "title": "Must have and test business continuity plan",
+   "verdict": "conflict",
    "reason": "The document confirms the plan was tested in March 2024, which satisfies the annual testing requirement.",
-   "warning": "",
+   "warning": "March 2024 is more than a year before the deadline.",
    "quotes": [
     {
      "text": "Our business continuity plan was last tested in March 2024.",
@@ -942,7 +942,7 @@
      "header": ""
     }
    ],
-   "answer": "We tested our business continuity plan in March 2024."
+   "answer": ""
   },
   {
    "id": "R37",
@@ -954,7 +954,7 @@
    "ref": "5.1",
    "mandatory": true,
    "kind": "deliver",
-   "title": "5. Submit monthly service report to Council",
+   "title": "Submit monthly service report to Council",
    "verdict": "met",
    "reason": "The documents state reports are sent in the first week of each month, which satisfies the monthly requirement.",
    "warning": "",
@@ -979,7 +979,7 @@
    "ref": "5.2",
    "mandatory": true,
    "kind": "deliver",
-   "title": "6. Hold review meeting every three months",
+   "title": "Hold review meeting every three months",
    "verdict": "met",
    "reason": "The company meets customers every quarter, which is equivalent to every three months.",
    "warning": "",
@@ -1004,9 +1004,9 @@
    "ref": "5.3",
    "mandatory": true,
    "kind": "deliver",
-   "title": "7. Hand over all Council data in open format",
+   "title": "Hand over all Council data in open format",
    "verdict": "missing",
-   "reason": "The documents do not mention the handover of data, the format, or the timeframe.",
+   "reason": "The documents do not mention the handover of Council data or the 30-day timeframe.",
    "warning": "",
    "quotes": [],
    "answer": ""
@@ -1021,7 +1021,7 @@
    "ref": "5.4",
    "mandatory": true,
    "kind": "qualify",
-   "title": "8. Employ at least two apprentices during contract",
+   "title": "Employ at least two apprentices during contract",
    "verdict": "met",
    "reason": "The company profile states they have three apprentices, which meets the requirement of at least two.",
    "warning": "",

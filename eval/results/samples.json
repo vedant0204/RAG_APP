@@ -48,6 +48,37 @@
    ],
    "seconds": 1264,
    "counts": true
+  },
+  "final_run": {
+   "requirements": 38,
+   "found": 38,
+   "kind_right": 36,
+   "judged": 32,
+   "verdict_right": 31,
+   "really_not_met": 16,
+   "really_met": 16,
+   "found_met": 16,
+   "quote_right": 26,
+   "quote_expected": 28,
+   "check_by_hand": 0,
+   "answers_drafted": 19,
+   "false_proven": 0,
+   "wrong": [
+    {
+     "text": "cyber security awareness course",
+     "kept": true,
+     "kind_ok": true,
+     "mandatory_ok": true,
+     "expected": [
+      "missing"
+     ],
+     "verdict": "partly",
+     "verdict_ok": false,
+     "quote_ok": null,
+     "reason": "The documents state all employees take a security course once a year, but do not specify it is a cyber security awareness course or for Council staff."
+    }
+   ],
+   "seconds": 528
   }
  },
  {

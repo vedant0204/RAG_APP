@@ -42,6 +42,19 @@ def test_facts_come_from_the_first_lines():
     assert (facts["title"], facts["buyer"], facts["deadline"]) == ("School cleaning", "Mill Lane School", "1 March 2027")
 
 
+def test_a_table_of_contents_holds_no_facts():
+    facts = quick_facts(read_blocks("t.md", b"# Tender\n\nContracting authority: who is the buyer? ..... 4\n\nBuyer: Mill Lane School"))
+    assert facts["buyer"] == "Mill Lane School"
+
+
+def test_a_typed_deadline_and_name_go_first():
+    given = {"title": "Our name", "deadline": "2027-01-02"}
+    review = run_quick(("tender.md", TENDER), COMPANY, given)
+    assert (review.facts["title"], review.facts["deadline"], review.dates["deadline"]) == ("Our name", "2 January 2027", "2027-01-02")
+    # The certificate ends on 5 January, so it is still valid on this earlier deadline.
+    assert not any(row["warning"] for row in review.requirements if "certificate" in row["text"])
+
+
 def test_word_search_ignores_endings_and_common_words():
     texts = ["The insurer covers fire.", "We are certified for food safety.", "The van is red."]
     index = WordIndex([Sentence(text, f"{i}.txt", None, "") for i, text in enumerate(texts)])

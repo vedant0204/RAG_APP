@@ -6,7 +6,7 @@ import { keepFiles, saveCheck, saveCheckFiles } from "./app.js";
 
 const TYPES = ".pdf,.docx,.xlsx,.txt,.md";
 const MODEL = "gemma4:e4b";
-const form = { job: "tender", list: null, papers: [], library: new Set(), engine: "quick", keep: false, error: "", url: "http://localhost:11434", model: MODEL, key: "", from: null };
+const form = { job: "tender", list: null, papers: [], library: new Set(), engine: "quick", keep: false, error: "", title: "", deadline: "", url: "http://localhost:11434", model: MODEL, key: "", from: null };
 let running = null;
 
 const read = async (file) => ({ name: file.name, bytes: new Uint8Array(await file.arrayBuffer()) });
@@ -15,7 +15,7 @@ const accepted = (file) => TYPES.split(",").some((type) => file.name.toLowerCase
 /** Start again with the files of an earlier check. */
 export async function prepareAgain(app, check) {
   const files = check.sample ? await sampleFiles(check.file) : check.files;
-  Object.assign(form, { job: check.job, list: files[0], papers: files.slice(1), library: new Set(), error: "", from: check });
+  Object.assign(form, { job: check.job, list: files[0], papers: files.slice(1), library: new Set(), error: "", title: "", deadline: "", ...check.given, from: check });
   app.go("new-again");
 }
 
@@ -31,7 +31,7 @@ async function sampleFiles(name) {
 
 export function newPage(app, route) {
   if (running) return progress(app);
-  if (route === "new" && form.from) Object.assign(form, { from: null, list: null, papers: [] });
+  if (route === "new" && form.from) Object.assign(form, { from: null, list: null, papers: [], title: "", deadline: "" });
   warmUp();
   const words = CASES[form.job];
   const papers = form.papers.length + form.library.size;
@@ -72,7 +72,11 @@ export function newPage(app, route) {
             [...form.library].map((name) => chip(name, () => form.library.delete(name), "saved"))) : null,
           app.library.some((file) => !form.library.has(file.name)) ? h("p", { class: "hintline" }, "Saved documents: ",
             h("button", { type: "button", class: "text", onclick: () => { app.library.forEach((file) => form.library.add(file.name)); app.draw(); } }, `Use all ${app.library.length}`)) : null,
-          form.papers.length ? h("label", { class: "tick" }, h("input", { type: "checkbox", checked: form.keep, onchange: (e) => (form.keep = e.target.checked) }), "Keep these documents in this browser for the next check") : null))),
+          form.papers.length ? h("label", { class: "tick" }, h("input", { type: "checkbox", checked: form.keep, onchange: (e) => (form.keep = e.target.checked) }), "Keep these documents in this browser for the next check") : null)),
+      h("div", { class: "given" },
+        h("label", { class: "field" }, h("span", {}, "Deadline"), h("input", { id: "given-deadline", type: "date", value: form.deadline, onchange: (e) => (form.deadline = e.target.value) })),
+        h("label", { class: "field" }, h("span", {}, "Name of this check"), h("input", { id: "given-title", value: form.title, maxlength: 90, oninput: (e) => (form.title = e.target.value) })),
+        h("p", {}, "Optional. Leave them empty to take them from the document. Certificates and insurance are compared with the deadline."))),
     h("section", {}, h("h2", {}, h("span", {}, "3"), "How should it check?"), engines(app)),
     form.error ? h("p", { class: "error", role: "alert" }, form.error) : null,
     h("div", { class: "row submit" },
@@ -109,9 +113,10 @@ async function begin(app) {
   if (form.keep) keepFiles(form.papers);
   const engine = form.engine === "google" ? { kind: "google", model: "gemma-4-26b-a4b-it", key: form.key.trim() } : { kind: form.engine === "server" ? "ai" : form.engine, url: form.url.trim(), model: form.model.trim() };
   const { job, from } = form;
+  const given = { title: form.title.trim(), deadline: form.deadline };
   running = { job, step: null, engine: form.engine };
   form.error = "";
-  const work = startCheck(files, engine, (step) => {
+  const work = startCheck(files, engine, given, (step) => {
     if (!running) return;
     running.step = step;
     if (location.hash.startsWith("#new")) app.draw();
@@ -123,14 +128,14 @@ async function begin(app) {
     const own = from && !from.sample;
     const check = {
       id: own ? from.id : `c${Date.now().toString(36)}`,
-      job, review, files,
+      job, review, files, given,
       decisions: from ? keepDecisions(from) : {},
       before: from ? Object.fromEntries(applyDecisions(from.review, from.decisions).map((row) => [row.id, row.verdict])) : null,
     };
     app.checks = [check, ...app.checks.filter((other) => other.id !== check.id)];
     saveCheck(check);
     saveCheckFiles(check);
-    Object.assign(form, { list: null, papers: [], library: new Set(), from: null, keep: false });
+    Object.assign(form, { list: null, papers: [], library: new Set(), from: null, keep: false, title: "", deadline: "" });
     running = null;
     if (location.hash.startsWith("#new")) app.go(`check-${check.id}`);
     else app.draw();

@@ -52,6 +52,8 @@ def quick_facts(blocks: list[Block]) -> dict[str, str]:
             facts["title"] += f" {after}" if after[0].islower() else f": {after}"
     for block in blocks[:40]:
         text = block.text.replace(" | ", " ")
+        if "?" in text or "....." in text:  # a table of contents
+            continue
         for name, label in _FACTS.items():
             match = re.match(rf"{label}:?\s+(?=\S)", text, re.I)
             if match and not facts[name] and len(text) < 120:
