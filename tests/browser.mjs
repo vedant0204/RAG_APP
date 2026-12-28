@@ -18,7 +18,9 @@ const server = createServer((request, response) => {
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const address = `http://127.0.0.1:${server.address().port}`;
 
-const browser = await playwright.chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: "chrome" });
+// The moving story needs WebGL. These switches let a machine without a graphics card draw it.
+const args = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"];
+const browser = await playwright.chromium.launch({ args, ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: "chrome" }) });
 const page = await browser.newPage();
 const errors = [];
 page.on("pageerror", (error) => errors.push(error.message));
@@ -32,6 +34,18 @@ for (const name of [...readdirSync(site).filter((file) => file.endsWith(".html")
   const wider = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   assert.ok(wider <= 0, `${name} is ${wider}px too wide on a phone`);
 }
+
+// The story moves with the page, and people who do not want movement get pictures.
+await page.goto(`${address}/index.html`);
+await page.waitForSelector("#story.ready canvas", { timeout: 60_000 });
+await page.evaluate(() => { const story = document.querySelector("#story"); scrollTo(0, story.offsetTop + story.offsetHeight - innerHeight); });
+await page.waitForFunction(() => getComputedStyle(document.querySelector("#story .chapter:last-of-type")).opacity === "1");
+const calm = await browser.newPage({ reducedMotion: "reduce" });
+await calm.goto(`${address}/index.html`);
+await calm.waitForSelector("#cases a");
+assert.equal(await calm.locator("#story.on").count(), 0);
+assert.match(await calm.locator("#story .chapter").nth(1).evaluate((el) => getComputedStyle(el).backgroundImage), /story-1\.webp/);
+await calm.close();
 
 // A person uploads files and gets a result, without any server.
 await page.setViewportSize({ width: 1280, height: 900 });

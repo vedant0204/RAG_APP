@@ -4,7 +4,7 @@
 
 Tenders, customer security reviews, grant calls and supplier codes are all the same thing: a long list of demands. MustMeet finds each demand, looks for the proof in your own documents and shows the exact sentence and page. Where there is no proof, or the proof does not fit, it says so and builds an action plan.
 
-![The overview of a finished check: the bid is not ready, every requirement is a coloured block, and the most serious points come first](docs/result.png)
+![The front page: a storm of tender pages calms down, the 39 demands line up, a certificate that ends too early comes forward, and everything lands in the app](docs/story.webp)
 
 It costs nothing to run. The quick check works inside the browser without any AI. The full check uses Gemma 4, an open model, on your own computer, so confidential files stay there.
 
@@ -22,6 +22,8 @@ It costs nothing to run. The quick check works inside the browser without any AI
 | **Papers that run out** | Every certificate and insurance with an end date, set against the deadline and the start. |
 | **Add proof and check again** | New files go in, decisions and notes stay. |
 | **Excel export** | The full compliance matrix, with who decided each status. |
+
+![The overview of a finished check: the bid is not ready, every requirement is a coloured block, and the most serious points come first](docs/result.png)
 
 ## Who uses it for what
 
@@ -124,7 +126,9 @@ pytest
 node --test tests/rules.test.mjs
 ```
 
-`tests/browser.mjs` opens the built website in a real browser, uploads files, runs a check, changes a decision, reloads and downloads the Excel file. GitHub runs all three on every pull request.
+`tests/browser.mjs` opens the built website in a real browser, plays the moving story, checks that people who do not want movement get pictures, uploads files, runs a check, changes a decision, reloads and downloads the Excel file. GitHub runs all three on every pull request.
+
+`tools/pictures.mjs` takes every picture of the website from the app itself. Run it after a change of the design.
 
 ## Limits
 
@@ -151,4 +155,4 @@ node --test tests/rules.test.mjs
 | `examples/` | Five invented cases with company documents |
 | `eval/` | Answer keys, measuring scripts and results |
 
-Fonts: Hanken Grotesk and Source Serif 4 (SIL Open Font License). Excel export: write-excel-file (MIT). Browser engine: Pyodide (MPL 2.0) and pypdf (BSD).
+Moving story on the front page: three.js (MIT). Fonts: Host Grotesk and Source Serif 4 (SIL Open Font License). Excel export: write-excel-file (MIT). Browser engine: Pyodide (MPL 2.0) and pypdf (BSD).

@@ -1,25 +1,18 @@
 MustMeet: check every requirement against your own documents
 MustMeet lists every demand in a tender, security review or grant call and finds the sentence in your files that proves it, or tells you it is missing.
-<section class="hero">
-  <div class="wide herotext">
-    <h1>Know what you can prove before you say yes</h1>
-    <div>
-      <p>Tenders, security reviews and grant calls are long lists of demands. MustMeet finds each one, looks for the proof in your files and shows you the exact sentence, or the gap.</p>
-      <div class="buttons"><a class="button big" href="app.html#new">Check your documents</a><a class="button plain big" href="app.html#check-tender">See a finished check</a></div>
-      <p class="small">Free, no account. The quick check runs inside your browser.</p>
-    </div>
-  </div>
-  <div class="wide demo" id="demo" data-case="0">
-    <div class="demotabs" role="group" aria-label="Choose an example"></div>
-    <div class="desk" aria-live="polite">
-      <article class="sheet asks"></article>
-      <div class="link"><div class="result"></div></div>
-      <article class="sheet says"></article>
-    </div>
+<section class="story" id="story" aria-label="How a pile of paper becomes a finished check">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="chapter c0"><h1>Somewhere in this pile is the line that loses the contract</h1><p>MustMeet reads the whole list of demands and checks each one against your own documents. You see the line that fails while there is still time to fix it.</p><div class="buttons"><a class="button big" href="app.html#new">Check your documents</a><a class="button plain big" href="app.html#check-tender">See a finished check</a></div></div>
+    <div class="chapter c1"><h2>First, it finds every demand</h2><p>This sample tender from a city council has 39 of them on four pages. Each “must”, “shall” and “should” gets its own sheet, so none can hide in a long paragraph.</p></div>
+    <div class="chapter c2"><h2>Then it looks for your proof</h2><p>Green: a sentence in your files proves it. Yellow: only half of it. Red: nothing found, or your own paper says the opposite. Blue: something to send.</p></div>
+    <div class="chapter c3"><h2>It sees what tired eyes miss</h2><p>The company has the right certificate. But it ends on 31 January, and the bid is due on 26 February. You only notice that with both pages side by side.</p></div>
+    <div class="chapter c4"><h2>And you know what to do next</h2><p>One clear answer, the gaps in order of danger, and a draft for every demand you can prove.</p></div>
+    <a class="pass" href="#gaps">Skip the story</a>
   </div>
 </section>
 
-<section class="wide gap">
+<section class="wide gap" id="gaps">
   <div class="intro">
     <h2>Four small gaps that can cost a contract</h2>
     <p>Each of these looks fine until somebody puts the two sentences next to each other. MustMeet does that for every line of the list. All four are from the sample checks in the app.</p>
@@ -33,16 +26,17 @@ MustMeet lists every demand in a tender, security review or grant call and finds
   </div>
 </section>
 
-<section class="dark">
+<section class="tour">
   <div class="wide">
-    <div class="intro"><h2>From a pile of files to a plan</h2><p>Every check opens with one clear answer: go, go with changes, your call, or not ready. Behind it is everything your team needs to act.</p></div>
-    <figure class="shot"><img src="img/overview.webp" alt="The overview of a finished check. It says that the bid is not ready, shows every requirement as a coloured block and lists what to fix first." width="1400" height="900"></figure>
-    <dl class="features">
-      <div><dt>A map of all demands</dt><dd>One block for each requirement, coloured by status. Tall blocks are pass or fail.</dd></div>
-      <div><dt>The proof, word for word</dt><dd>Quote, file and page for every “Proven”. The app copies the quote from your file, the AI cannot write one.</dd></div>
-      <div><dt>An action plan</dt><dd>Owners, dates counted back from the deadline, and a ready message to the colleague who can help.</dd></div>
-      <div><dt>Draft answers</dt><dd>An answer for each proven requirement that uses only facts from your documents.</dd></div>
+    <div class="intro"><h2>Everything the team needs to act</h2><p>Every check opens with one answer: go, go with changes, your call, or not ready. Behind it are the pages that get you from the last one to the first.</p></div>
+    <div class="panes">
+      <figure class="pane"><img src="img/proof.webp" alt="The list of requirements with one of them open. It shows what the tender asks and what the company document says, both word for word." width="1400" height="900" loading="lazy"><figcaption><b>The proof, word for word</b><span>Quote, file and page for every “Proven”. The app copies the quote from your file. The AI cannot write one.</span></figcaption></figure>
+      <figure class="pane"><img src="img/plan.webp" alt="The action plan: gaps in order of danger, each with an owner and a date." width="1400" height="900" loading="lazy"><figcaption><b>An action plan</b><span>The most dangerous gaps first, dates counted back from the deadline, and a ready message to the colleague who can help.</span></figcaption></figure>
+      <figure class="pane"><img src="img/answers.webp" alt="Draft answers, one for each requirement." width="1400" height="900" loading="lazy"><figcaption><b>Draft answers</b><span>One for each proven requirement, written only from facts in your documents.</span></figcaption></figure>
+    </div>
+    <dl class="also">
       <div><dt>Papers that run out</dt><dd>Certificates and insurance on a time line, set against the deadline and the start.</dd></div>
+      <div><dt>Questions to the buyer</dt><dd>Is a demand unclear? Copy a ready question that names the clause.</dd></div>
       <div><dt>An Excel file</dt><dd>The full matrix for people who do not use the app, with who decided each status.</dd></div>
     </dl>
   </div>

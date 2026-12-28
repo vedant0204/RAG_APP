@@ -57,7 +57,7 @@ function sidebar(route) {
   const item = (check) => link(`check-${check.id}`, h("span", {}, nameOf(check)), { class: "check", after: h("i", { class: `level-${decide(rowsOf(check), true, CASES[check.job]).level}`, "aria-hidden": "true" }) });
   document.querySelector("#side").replaceChildren(...[
     h("a", { class: "brand", href: "index.html" }, h("img", { src: "icon.svg", alt: "", width: 28, height: 28 }), "MustMeet"),
-    h("a", { class: "button mark", href: "#new" }, "New check"),
+    h("a", { class: "button", href: "#new" }, "New check"),
     h("div", { class: "links" }, link("home", "Dashboard"), link("library", "Company documents")),
     own.length ? h("div", { class: "group" }, h("h2", {}, "Your checks"), own.map(item)) : null,
     h("div", { class: "group" }, h("h2", {}, "Finished samples"), app.checks.filter((check) => check.sample).map(item)),
