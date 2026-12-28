@@ -26,7 +26,7 @@ ROOT = Path(__file__).parent.parent
 WEB = ROOT / "web"
 RESULTS = ROOT / "eval" / "results"
 CACHE = ROOT / ".cache"
-PAGES = {"index": "", "use-cases": "Use cases", "guide": "How to use it", "results": "Results"}
+PAGES = {"index": "", "case-study": "Case study", "use-cases": "Use cases", "guide": "Guide", "results": "Results"}
 
 # Python for the browser. Pinned, and refused if a single byte is different.
 PYODIDE_VERSION = "314.0.8"

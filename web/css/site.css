@@ -60,13 +60,24 @@ code { font: 15.5px ui-monospace, Consolas, monospace; background: #fff; border:
 .numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(28px, 4vw, 64px); } .numbers dd { font-size: clamp(52px, 6.4vw, 92px); line-height: 1; letter-spacing: -0.045em; font-weight: 500; color: var(--ink); } .numbers dt { margin-top: 12px; font-size: 18px; color: var(--ink); font-weight: 600; } .numbers p { margin-top: 6px; font-size: 16px; } .numbers div { border-top: 1.5px solid var(--ink); padding-top: 18px; display: flex; flex-direction: column; } .numbers dd { order: -1; }
 .text { max-width: 74ch; } .text p + p { margin-top: 14px; } .stack > * + * { margin-top: 28px; } .stack > * + .intro { margin-top: clamp(70px, 7vw, 110px); } .grid tbody th { min-width: 250px; }
 
+.pagehead.dark { background-image: url(../img/sky-storm.webp); } .pagehead.dark h1, .pagehead.dark p, .brief dd { color: #fff; }
+.brief div { padding: 15px 0 16px; border-top: 1px solid rgb(255 255 255 / 0.32); } .brief dt { color: #c4d3dc; font-size: 16px; } .brief dd { font-size: 19px; line-height: 1.38; font-weight: 500; }
+.timeline { display: grid; grid-template-columns: 30fr 26fr 24fr; margin: 0 0 clamp(36px, 4vw, 56px); color: var(--ink); } .timeline div { height: clamp(76px, 8vw, 112px); display: flex; align-items: center; padding: 0 clamp(10px, 1.8vw, 26px); font-size: clamp(16px, 2vw, 26px); font-weight: 550; letter-spacing: -0.025em; line-height: 1.1; }
+.timeline .ok { background: var(--good-text); color: #fff; border-radius: 14px 0 0 14px; } .timeline .late { background: repeating-linear-gradient(-55deg, #fbdcd7 0 10px, #fdebe8 10px 20px); color: var(--bad-text); } .timeline .rest { background: var(--wash); border-radius: 0 14px 14px 0; }
+.timeline p { border-left: 2px solid var(--ink); padding: 14px 8px 0 14px; line-height: 1.35; } .timeline p:first-of-type { grid-column: 2; } .timeline b { display: block; font-size: clamp(18px, 1.9vw, 25px); font-weight: 550; letter-spacing: -0.03em; } .timeline small { display: block; margin-top: 4px; font-size: 14.5px; color: var(--quiet); overflow-wrap: anywhere; }
+.courts article { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px clamp(24px, 4vw, 64px); padding: 30px 0; border-top: 1px solid #c3d3dd; } .courts h3 { font-size: clamp(24px, 2.3vw, 33px); line-height: 1.1; letter-spacing: -0.035em; font-weight: 500; } .courts .outcome { color: var(--ink); font-weight: 500; } .courts span { display: block; margin-top: 12px; font-size: 15.5px; font-weight: 400; color: var(--quiet); }
+.note { border-top: 1px solid #c3d3dd; padding-top: 26px; font-size: 19px; max-width: 66ch; color: var(--ink); } .intro a { color: var(--link); }
+
 @media (max-width: 1020px) {
+  .courts article { grid-template-columns: minmax(0, 1fr); }
   .intro, .split, .faq, .jobs section, .guide > li, .pagehead .two { grid-template-columns: minmax(0, 1fr); } .split > div { position: static; } .also, .numbers { grid-template-columns: 1fr 1fr; }
   .cases a { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .cases .end { grid-column: 1 / -1; }
 }
 @media (max-width: 720px) {
-  .nav { position: absolute; height: auto; padding: 9px 9px 7px 14px; flex-wrap: wrap; gap: 2px 14px; } .nav nav { order: 3; flex-basis: 100%; margin: 0; gap: 20px; font-size: 15.5px; } .nav .button { margin-left: auto; min-height: 42px; padding-inline: 15px; } .pagehead { padding-top: 160px; }
+  .nav { position: absolute; height: auto; padding: 9px 9px 7px 14px; flex-wrap: wrap; gap: 2px 14px; } .nav nav { order: 3; flex-basis: 100%; margin: 0; gap: 18px; font-size: 15.5px; white-space: nowrap; } .nav .button { margin-left: auto; min-height: 42px; padding-inline: 15px; } .pagehead { padding-top: 160px; }
   .chapter { gap: 14px; padding-top: 130px; min-height: 100vh; } .on .chapter { padding-top: 44px; } .c0 { padding-bottom: 84px; } .chapter p { font-size: 17px; } .panes { grid-template-columns: minmax(0, 1fr); } .on .pass { left: 18px; right: auto; bottom: 26px; }
+  .grid.rows { min-width: 0; } .rows thead { display: none; } .rows tr { display: block; padding: 18px 0; border-top: 1px solid #c3d3dd; } .rows th, .rows td { display: block; border: 0 !important; padding: 0 !important; width: auto !important; } .rows tbody th { color: var(--ink); font-size: 19px; line-height: 1.3; } .rows td { margin-top: 8px; } .rows td::before { content: attr(data-head) ": "; color: var(--quiet); }
+  .timeline { grid-template-columns: 24fr 28fr 28fr; } .timeline p { padding-left: 10px; } .timeline b { font-size: 17px; }
   .gaps > * { grid-template-columns: minmax(0, 1fr); padding: 18px 0; } .gaps .head { display: none; } .gaps [class^="v-"] { justify-self: start; } .gaps b:nth-child(2)::before { content: "You have: "; color: var(--quiet); font-weight: 450; }
   .also, .numbers, .foot .wide, .cases a { grid-template-columns: minmax(0, 1fr); } .jobs dl div { grid-template-columns: minmax(0, 1fr); } .buttons .button { flex: 1 1 100%; }
 }

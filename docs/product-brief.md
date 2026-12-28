@@ -8,6 +8,16 @@ Companies are often handed a long list of demands and asked to say yes. A public
 
 The usual tool is a spreadsheet. Bid teams call it a compliance matrix: one row per requirement, one column for the proof. Filling it means reading the list line by line and then searching old bids, certificates and policies for each row. It is slow, it happens under a deadline, and mistakes show up after the answer is sent.
 
+It really happens. Three bids that courts looked at:
+
+| What was wrong | What happened |
+|---|---|
+| A supplier registration was not active on the day of the offer (CGS-ASP Security, US Department of State) | Excluded. The company lost at the [audit office](https://www.gao.gov/products/b-420497) and in [court](https://law.justia.com/cases/federal/district-courts/federal-claims/cofce/1:2022cv00237/45104/41/) in 2022 |
+| Case studies were missing in the upload and came by email after the deadline (J B Leadbitter, Devon County Council) | Not considered. The [High Court](https://www.pinsentmasons.com/out-law/news/council-rejection-of-bungled-electronic-tender-was-fair-says-high-court) agreed with the council in 2009 |
+| 3 of 133 prices were above the limit, one of them worth £600 a year (Optima Health, UK Department for Work and Pensions) | Excluded. Optima lost in 2024 and won at the [Court of Appeal](https://www.bailii.org/ew/cases/EWCA/Civ/2025/127.html) in February 2025, because the rules were not clear |
+
+We found no trustworthy count of how many bids fail this way.
+
 Small and mid-size companies feel it most. They face the same lists as large companies but often have no team for them.
 
 ## Who it is for
@@ -72,7 +82,9 @@ Large proposal suites such as Loopio, Responsive and AutogenAI mainly help teams
 - It is built around the pass/fail question, before the writing starts.
 - One engine covers several kinds of lists, so a company can use the same saved documents for tenders and security reviews.
 
-Loopio's 2026 survey of proposal teams reports about 33 hours per response at mid-size companies and an average win rate of 39%. These figures come from a search summary of [the report](https://link.loopio.com/hubfs/Content%20Pieces/FY26%20Trends%20Report/trends-report-2026-digital-Master.pdf). Open the original before quoting them.
+Loopio's 2026 survey of 1,533 companies reports 33 hours per response on average (27 at small, 39 at the largest companies), an average win rate of 39%, and that half of the teams name capacity as a top problem. Loopio sells software to these teams. [Press release](https://www.businesswire.com/news/home/20260311267176/en/New-Loopio-Research-Finds-AI-Adoption-and-Leadership-Expectations-Are-Climbing-as-RFP-Revenue-Influence-Reaches-a-Five-Year-High), [report](https://link.loopio.com/hubfs/Content%20Pieces/FY26%20Trends%20Report/trends-report-2026-digital-Master.pdf).
+
+The survey and the court cases were read as excerpts from a search tool, not as full documents. Open the originals before quoting them.
 
 ## What we do not know yet
 

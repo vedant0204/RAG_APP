@@ -35,7 +35,7 @@ It costs nothing to run. The quick check works inside the browser without any AI
 | Supplier code or audit | Factories and quality managers | A textile factory and a fashion group |
 | Any other list of rules | Whoever has to sign it | Your own files |
 
-All companies in the samples are invented. The [product brief](docs/product-brief.md) covers the users, the decisions behind the product and what is still unproven about the idea.
+All companies in the samples are invented. The website has a [case study](web/pages/case-study.html) about the problem, with three real bids that were thrown out over one detail. The [product brief](docs/product-brief.md) covers the users, the decisions behind the product and what is still unproven about the idea.
 
 ## How often it is right
 
