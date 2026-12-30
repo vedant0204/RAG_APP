@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Downstream</title>
-<meta name="claude:search" content="Downstream is an interactive globe of the real Earth. Spin it, zoom from space to a city, search 46,000 cities, countries, sea routes and six weeks of news, earthquakes and storms. Close a sea route such as the Strait of Hormuz and see, day by day, which countries lose fuel, food and goods, and which ships take a longer way.">
-<meta name="description" content="A globe of the real Earth. Close one sea route and see what every country loses, day by day.">
+<title>Anywhen</title>
+<meta name="claude:search" content="Anywhen is a globe of the real Earth that travels in time. Drag the time line from the drifting continents 540 million years ago, through every empire, to this morning. Search a place, a year or an event such as Hiroshima or Operation Sindoor and watch it as a short film on the globe. Fly from one airport to another, zoom down to a stadium or a festival, see planes and ships, or close a sea route and see which countries lose goods.">
+<meta name="description" content="Go anywhere on Earth, at any time: from the first continents to this morning, on one globe.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="fonts/mukta-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,13 +13,14 @@
 </head>
 <body>
 <canvas id="globe" tabindex="0" role="img" aria-label="Globe. Drag to spin, scroll or pinch to zoom, click a city or country. Everything on it can also be reached with the search box."></canvas>
+<canvas id="stage" aria-hidden="true"></canvas>
 <canvas id="names" aria-hidden="true"></canvas>
 
 <header id="top">
-  <h1>Downstream</h1>
+  <h1>Anywhen</h1>
   <form id="find" role="search" autocomplete="off">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-    <input id="q" type="text" inputmode="search" enterkeyhint="go" spellcheck="false" placeholder="Search a city, sea route or event" aria-label="Search a city, country, sea route or event" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list">
+    <input id="q" type="text" inputmode="search" enterkeyhint="go" spellcheck="false" placeholder="Any place, year, event or flight" aria-label="Search a place, a year, an event or a flight" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list">
     <button type="button" id="clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
     <ul id="found" role="listbox" aria-label="Results" hidden></ul>
   </form>
@@ -35,14 +36,24 @@
   <label id="showing"><span>Show</span><select id="good"></select></label>
 </section>
 
+<section id="film" aria-label="Story" hidden></section>
+<section id="ride" aria-label="Flight" hidden></section>
+
+<section id="time" aria-label="Time line">
+  <button type="button" id="run" class="off" aria-label="Play all of history"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M8 5v14M16 5v14"/><path class="p2" d="M8 5.5v13l10.5-6.5z"/></svg></button>
+  <div id="year"><b>Now</b><small></small></div>
+  <canvas></canvas>
+</section>
+
 <div id="tools">
   <button type="button" id="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
   <button type="button" id="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
   <button type="button" id="night" aria-pressed="false" aria-label="Show the whole Earth at night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></svg></button>
+  <button type="button" id="moving" aria-pressed="true" aria-label="Show planes and ships"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 0 1.6 1.2 1.6 3v3.6l7 4.2v1.9l-7-2.1v4l2.1 1.7V21L12 19.9 8.3 21v-1.7l2.1-1.7v-4l-7 2.1v-1.9l7-4.2V6c0-1.8.6-3 1.6-3z"/></svg></button>
   <button type="button" id="whole" aria-label="Show the whole globe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c5 5 5 11 0 16M12 4c-5 5-5 11 0 16"/></svg></button>
 </div>
 
-<footer id="foot"><span id="now"></span><button type="button" id="about">What is real here</button></footer>
+<footer id="foot"><span id="credit"></span><button type="button" id="about">What is real here</button></footer>
 <div id="tip" role="tooltip" hidden></div>
 <div id="wait"><p>Loading the Earth</p><i></i></div>
 <noscript><p class="plain">This page draws a live globe and needs JavaScript.</p></noscript>

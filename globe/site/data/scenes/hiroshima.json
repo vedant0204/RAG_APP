@@ -1,0 +1,37 @@
+{
+"id":"hiroshima","title":"The atomic bombing of Hiroshima","kind":"war","from":"1945-08-06","to":"1945-08-06","year":1945.594,
+"words":["hiroshima","hiroshma","hirosima","atomic bomb","atom bomb","nuclear bomb","little boy","enola gay","ww2","world war 2","world war ii","second world war","1945","japan","tinian"],
+"at":[34.3947,132.4547],
+"sum":"On 6 August 1945 an American bomber dropped an atomic bomb on the Japanese city of Hiroshima. It was the first time such a weapon was used in war. Between 90,000 and 166,000 people had died by the end of that year.",
+"dispute":"The number of dead is not known exactly, because records burned and nobody knew how many people were in the city that morning. A United States report of 1946 counted 66,000 dead. Japanese studies in the 1970s found 140,000 by the end of 1945. The Radiation Effects Research Foundation gives 90,000 to 166,000. Sources give the height of the explosion as 580 to 600 m.",
+"sources":[
+{"t":"Atomic bombings of Hiroshima and Nagasaki, Wikipedia","u":"https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki"},
+{"t":"The realities of the atomic bombing, City of Hiroshima","u":"https://www.city.hiroshima.lg.jp/site/english/264912.html"},
+{"t":"Hiroshima log of the Enola Gay, Atomic Heritage Foundation","u":"https://ahf.nuclearmuseum.org/ahf/key-documents/hiroshima-log-enola-gay/"},
+{"t":"The Atomic Bombings of Hiroshima and Nagasaki, Manhattan Engineer District 1946, Project Gutenberg","u":"https://www.gutenberg.org/ebooks/685"},
+{"t":"The most fearsome sight: the atomic bombing of Hiroshima, National WWII Museum","u":"https://www.nationalww2museum.org/war/articles/atomic-bomb-hiroshima"},
+{"t":"Hiroshima Peace Memorial, Wikipedia","u":"https://en.wikipedia.org/wiki/Hiroshima_Peace_Memorial"},
+{"t":"Shima Hospital, Wikipedia (point below the explosion)","u":"https://en.wikipedia.org/wiki/Shima_Hospital"},
+{"t":"Hiroshima, Wikipedia (rebuilding)","u":"https://en.wikipedia.org/wiki/Hiroshima"}],
+"steps":[
+{"date":"6 August 1945, 02:45 on Tinian","iso":"1945-08-06T02:45+10:00","title":"Take-off from Tinian","say":"On the small Pacific island of Tinian, the American B-29 bomber Enola Gay takes off. It carries a single bomb of a new kind. Japan is about six hours away.","view":{"lat":15.03,"lon":145.63,"km":75,"pitch":48,"head":-25},"ms":8000},
+{"date":"6 August 1945, 05:55 on Tinian","iso":"1945-08-06T05:55+10:00","title":"Dawn over Iwo Jima","say":"Near Iwo Jima two more B-29s join, one with measuring instruments and one with cameras. Together they turn towards Japan.","view":{"lat":25,"lon":139.5,"km":5800,"pitch":0,"head":0},"ms":9000,"sun":true},
+{"date":"6 August 1945, about 07:30","iso":"1945-08-06T07:31+09:00","title":"The alarm is lifted","say":"About 340,000 to 350,000 people are in Hiroshima. An air raid alarm has just ended, so many are outside and going about their day.","view":{"lat":34.395,"lon":132.455,"km":13,"pitch":40,"head":0},"ms":8500,"sun":true},
+{"date":"6 August 1945, 08:15","iso":"1945-08-06T08:15+09:00","title":"The bomb","say":"At 08:15 the bomb is released. It falls for about 44 seconds, misses the bridge by some 240 m and explodes about 600 m above the Shima Hospital.","view":{"lat":34.395,"lon":132.455,"km":16,"pitch":55,"head":20},"ms":10500,"sun":true},
+{"date":"6 August 1945, 08:16","iso":"1945-08-06T08:16+09:00","title":"What one bomb does","say":"Within about 1.6 km the destruction is total. Within 2 km almost every building is broken or burnt. Even 3.5 km away the heat burns bare skin.","view":{"lat":34.393,"lon":132.455,"km":17,"pitch":25,"head":0},"ms":10000,"sun":true},
+{"date":"6 August 1945, morning","iso":"1945-08-06T10:00+09:00","title":"Fire and black rain","say":"The fires grow together into a firestorm. More than 90 percent of the city's doctors and nurses are killed or hurt. One to two hours after the explosion a black, radioactive rain falls.","view":{"lat":34.398,"lon":132.455,"km":20,"pitch":50,"head":-35},"ms":10500,"sun":true},
+{"date":"End of 1945","iso":"1945-12-31","title":"The dead","say":"Between 90,000 and 166,000 people had died by the end of the year, from the blast, the fire and the radiation. Most were civilians. Thousands of Korean labourers were among them.","view":{"lat":34.393,"lon":132.455,"km":14,"pitch":30,"head":0},"ms":10500},
+{"date":"1949","year":1949.6,"title":"A city is built again","say":"In 1949 a national law gives money and land to rebuild Hiroshima as a city of peace. By 1955 it has as many people as before the war.","view":{"lat":34.39,"lon":132.455,"km":11,"pitch":55,"head":15},"ms":9000},
+{"date":"Since 1996","iso":"1996-12-31","title":"The ruin that was kept","say":"This building stood only about 150 m from the point below the explosion, and part of its walls remained. Its ruin has been kept as a memorial and is a World Heritage Site since 1996.","view":{"lat":34.3955,"lon":132.4534,"km":1.8,"pitch":50,"head":-10},"ms":10500}],
+"things":[
+{"type":"mark","at":[15.072,145.638],"s":[0,1],"label":"North Field, Tinian"},
+{"type":"route","by":"bomber","side":"a","path":[[15.072,145.638],[24.78,141.324],[34.3964,132.4526]],"s":[1,2],"label":"Enola Gay","real":true,"note":"Take-off, meeting place near Iwo Jima and target are recorded in the navigator's log. Between them the line is the shortest way."},
+{"type":"mark","at":[24.78,141.324],"s":[1,1],"label":"Iwo Jima"},
+{"type":"mark","at":[34.3964,132.4526],"s":[2,4],"label":"Aioi Bridge, the aiming point"},
+{"type":"mark","at":[34.4028,132.4592],"s":[2,2],"label":"Hiroshima Castle, army headquarters"},
+{"type":"blast","at":[34.3947,132.4547],"s":[3,6],"power":"nuclear","hob":600,"top":13.7,"rings":[{"km":1.6,"label":"Total destruction"},{"km":2,"label":"Almost all buildings broken or burnt"},{"km":3.5,"label":"Burns on bare skin"}],"note":"The crew judged the cloud to be 45,000 feet (13.7 km) high soon after the explosion."},
+{"type":"mark","at":[34.3947,132.4547],"s":[3,8],"label":"Point below the explosion"},
+{"type":"mark","at":[34.3956,132.4536],"s":[7,8],"label":"Hiroshima Peace Memorial"}],
+"sides":{"a":{"name":"United States","ink":"#8fd0ff"}},
+"close":"hiroshima-1945"
+}

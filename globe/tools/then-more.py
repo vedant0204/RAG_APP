@@ -1,0 +1,1478 @@
+"""Events that must be there, by their English Wikipedia article, and firsts of science, travel and culture that Wikidata has no event for.
+One per line:  Article | t=title to show ; d=date ; p=article of the place ; k=kind ; w=more search words
+Without d and p the date and place come from Wikidata. Every d is checked against the text of the article by then-build.py, which prints what it cannot find.
+Dates: 1853-04-16, 1928, -261, 1632/1653. A year with ~ in front is about right only."""
+SOUTH_ASIA = """
+Mohenjo-daro | t=Mohenjo-daro is built ; d=~-2500 ; k=founding ; w=indus valley civilisation harappa
+Harappa | d=~-2600 ; k=founding ; t=Harappa grows into a city ; w=indus valley civilisation
+Battle of the Hydaspes | w=alexander porus jhelum
+Kalinga War | w=ashoka odisha
+First Buddhist council
+Third Buddhist council
+Sanchi | t=The Great Stupa of Sanchi ; d=~-250 ; k=building ; w=ashoka
+Ajanta Caves | k=building
+Ellora Caves | k=building
+Nalanda mahavihara | k=founding
+Muhammad ibn al-Qasim | t=Arab conquest of Sindh ; d=711 ; p=Debal ; k=war ; w=sindh
+Sack of Somnath
+First Battle of Tarain
+Second Battle of Tarain
+Siege of Chittorgarh (1303)
+Siege of Chittorgarh (1535)
+Siege of Chittorgarh (1567–1568)
+Capture of Delhi by Timur
+First Battle of Panipat
+Second Battle of Panipat
+Third Battle of Panipat
+Battle of Khanwa
+Battle of Chausa
+Battle of Ghaghra
+Battle of Kannauj
+Battle of Haldighati
+Battle of Talikota
+Battle of Saraighat
+Battle of Pratapgad
+Battle of Pavan Khind
+Battle of Sinhagad
+Treaty of Purandar (1665)
+Battle of Surat
+Battle of Karnal
+Battle of Plassey
+Battle of Buxar
+Battle of Wandiwash
+Battle of Colachel
+Black Hole of Calcutta
+Great Bengal famine of 1770
+Chalisa famine
+Doji bara famine
+Siege of Seringapatam (1799)
+First Anglo-Mysore War
+Second Anglo-Mysore War
+Third Anglo-Mysore War
+Fourth Anglo-Mysore War
+First Anglo-Maratha War
+Second Anglo-Maratha War
+Third Anglo-Maratha War
+Battle of Assaye
+Battle of Koregaon
+Vellore Mutiny
+First Anglo-Sikh War
+Second Anglo-Sikh War
+Indian Rebellion of 1857 | w=sepoy mutiny 1857 first war of independence
+Siege of Cawnpore
+Siege of Lucknow
+Siege of Delhi
+Capture of Jhansi | p=Jhansi Fort
+Battle of Saragarhi
+Orissa famine of 1866
+Great Famine of 1876–1878
+1897 Assam earthquake
+1950 Assam–Tibet earthquake
+1934 Nepal–India earthquake
+Partition of Bengal (1905) | p=Kolkata ; k=politics
+Delhi Durbar | t=Delhi Durbar of 1911 ; d=1911-12-12 ; p=Coronation Park, Delhi ; k=politics
+Champaran Satyagraha
+Kheda Satyagraha of 1918
+Jallianwala Bagh massacre | w=amritsar
+Non-cooperation movement (1919–1922)
+Chauri Chaura incident
+Kakori conspiracy
+Chittagong armoury raid
+Salt March | w=dandi gandhi
+Bardoli Satyagraha
+Quit India Movement | p=Gowalia Tank
+Bengal famine of 1943
+Royal Indian Navy mutiny
+Direct Action Day | w=great calcutta killings
+Noakhali riots
+Partition of India | p=New Delhi
+Indian independence movement | p=New Delhi ; w=freedom struggle gandhi
+Indian Independence Act 1947
+Tryst with Destiny | t=India becomes independent ; d=1947-08-15 ; p=New Delhi ; k=independence ; w=independence day freedom nehru tryst with destiny
+Assassination of Mahatma Gandhi | p=Gandhi Smriti
+Annexation of Hyderabad | w=operation polo
+Annexation of Junagadh
+Annexation of Goa | w=operation vijay
+Constitution of India | t=India becomes a republic ; d=1950-01-26 ; p=New Delhi ; k=politics ; w=republic day constitution
+Republic Day (India)
+1951–52 Indian general election | p=New Delhi
+Indo-Pakistani war of 1947–1948
+Indo-Pakistani war of 1965
+Indo-Pakistani war of 1971
+Kargil War | w=operation vijay tiger hill
+Battle of Tololing
+Battle of Tiger Hill
+2025 India–Pakistan conflict | w=operation sindoor
+2025 India–Pakistan strikes
+2025 Pahalgam attack
+Battle of Longewala
+Battle of Asal Uttar
+Battle of Chawinda
+Battle of Dograi
+Battle of Basantar
+Operation Trident (1971)
+Tashkent Declaration
+Shimla Agreement
+Sino-Indian War
+Nathu La and Cho La clashes
+Battle of Rezang La
+2020–2021 China–India skirmishes | w=galwan
+2016 Uri attack
+2016 Indian Line of Control strike | w=uri surgical strike
+2019 Pulwama attack
+2019 Balakot airstrike
+Siachen conflict
+Operation Meghdoot
+2001–2002 India–Pakistan standoff
+Naxalbari uprising
+Chipko movement
+Green Revolution in India
+Smiling Buddha | w=pokhran nuclear
+Pokhran-II | w=nuclear 1998
+The Emergency (India) | p=New Delhi
+Operation Blue Star | w=golden temple
+Assassination of Indira Gandhi
+1984 anti-Sikh riots
+Bhopal disaster | w=gas tragedy union carbide
+Air India Flight 182 | w=kanishka
+Assassination of Rajiv Gandhi
+Economic liberalisation in India | p=New Delhi ; k=politics
+Demolition of the Babri Masjid | w=ayodhya
+Bombay riots
+1993 Bombay bombings | w=mumbai blasts
+1995 Purulia arms drop
+Charkhi Dadri mid-air collision
+1999 Odisha cyclone
+Indian Airlines Flight 814 | w=ic 814 kandahar
+1993 Latur earthquake
+2001 Gujarat earthquake | w=bhuj
+2001 Indian Parliament attack
+2002 Gujarat violence | w=godhra riots
+Akshardham Temple attack
+2004 Indian Ocean earthquake and tsunami
+Maharashtra floods of 2005 | w=mumbai floods 26 july ; t=Mumbai floods of 2005 ; p=Mumbai
+2006 Mumbai train bombings
+2007 Samjhauta Express bombings
+2008 Mumbai attacks | w=26/11 taj hotel cst
+2008 Jaipur bombings
+2010 Commonwealth Games
+2011 Indian anti-corruption movement | w=anna hazare
+2012 Delhi gang rape and murder | w=nirbhaya
+2012 India blackouts
+2013 North India floods | w=kedarnath uttarakhand
+2014 Kashmir floods
+2015 South Indian floods | w=chennai floods
+2016 Indian banknote demonetisation | p=New Delhi ; w=note ban modi
+2018 Kerala floods
+Cyclone Fani
+Cyclone Amphan
+Cyclone Tauktae
+Revocation of the special status of Jammu and Kashmir | w=article 370
+Citizenship Amendment Act protests
+2020 Delhi riots
+2020–2021 Indian farmers' protest
+Visakhapatnam gas leak
+2021 Uttarakhand flood
+2022 Morbi bridge collapse
+2023 Odisha train collision | w=balasore coromandel express
+2023–2025 Manipur violence
+Uttarakhand tunnel rescue
+2023 G20 New Delhi summit
+Ram Mandir | t=Ram Mandir opens in Ayodhya ; d=2024-01-22 ; k=building ; w=ram temple pran pratishtha
+2024 Wayanad landslides
+Kumbh Mela
+2013 Prayag Kumbh Mela
+2019 Prayag Ardh Kumbh Mela
+2025 Prayag Maha Kumbh Mela | w=mahakumbh prayagraj allahabad
+2025 Prayag Maha Kumbh Mela crowd crush
+1954 Prayag Kumbh Mela stampede
+Air India Flight 171 | w=ahmedabad crash
+2025 Bengaluru crowd crush
+2025 Delhi car explosion
+1996 Air India
+Air India Flight 101
+Air India Express Flight 812
+Air India Express Flight 1344
+1995 Firozabad rail collision
+Gaisal train collision
+1981 Bihar train derailment
+Gyaneshwari Express train derailment
+1983 Cricket World Cup | w=kapil dev
+1983 Cricket World Cup final | w=kapil dev lords
+2011 Cricket World Cup final | w=dhoni wankhede
+2011 Cricket World Cup
+1996 Cricket World Cup final
+2007 World Twenty20 final
+2007 World Twenty20
+2023 Cricket World Cup final
+2024 Men's T20 World Cup final
+1987 Cricket World Cup final
+2025 Women's Cricket World Cup final
+1951 Asian Games
+1982 Asian Games
+Mumbai to Thane railway
+Chandrayaan-1
+Chandrayaan-2
+Chandrayaan-3 | w=vikram moon
+Mars Orbiter Mission | w=mangalyaan
+Aryabhata (satellite)
+Rohini Satellite 1
+Aditya-L1
+Gaganyaan
+PSLV-C37
+Raja Harishchandra | t=Raja Harishchandra, India's first feature film ; d=1913 ; p=Mumbai ; k=culture ; w=bollywood cinema phalke
+Vasco da Gama | t=Vasco da Gama reaches Calicut ; d=1498-05-20 ; p=Kozhikode ; k=expedition ; w=india sea route
+Discovery of the sea route to India
+Portuguese conquest of Goa
+Battle of Diu (1509)
+Siege of Diu (1538)
+Raman scattering | t=Discovery of the Raman effect ; d=1928-02-28 ; p=Kolkata ; k=science ; w=cv raman
+Great Trigonometrical Survey
+Taj Mahal
+Qutb Minar
+Red Fort
+Gateway of India
+Chhatrapati Shivaji Terminus | w=victoria terminus cst vt
+Brihadisvara Temple, Thanjavur
+Konark Sun Temple
+Hampi
+Fatehpur Sikri
+Harmandir Sahib | w=golden temple
+Lotus Temple
+Statue of Unity
+Mumbai Trans Harbour Link | w=atal setu
+Bandra–Worli Sea Link
+Bhakra Dam
+Sardar Sarovar Dam
+Navi Mumbai International Airport
+Salim-Javed
+Sri Lankan Civil War
+Black July
+Battle of Mullaitivu (1996)
+Assassination of Ranasinghe Premadasa
+Indian intervention in the Sri Lankan Civil War | w=ipkf
+2019 Sri Lanka Easter bombings
+2022 Sri Lankan protests | w=aragalaya
+1987–1989 JVP insurrection
+Nepalese Civil War
+Nepalese royal massacre
+April 2015 Nepal earthquake
+2025 Nepalese Gen Z protests
+2025 Nepalese Gen Z protests
+Anglo-Nepalese War
+1953 British Mount Everest expedition | t=First climb of Mount Everest ; w=hillary tenzing summit ; p=Mount Everest
+1996 Mount Everest disaster
+2014 Mount Everest ice avalanche
+1970 Bhola cyclone
+Bengali language movement | w=language martyrs day ekushey
+Operation Searchlight
+Bangladesh Liberation War
+Bangladesh genocide
+Assassination of Sheikh Mujibur Rahman
+1991 Bangladesh cyclone
+Rana Plaza collapse
+July Revolution (Bangladesh) | w=sheikh hasina
+Lahore Resolution
+Assassination of Liaquat Ali Khan
+Assassination of Benazir Bhutto
+2005 Kashmir earthquake
+2010 Pakistan floods
+2022 Pakistan floods
+2014 Peshawar school massacre
+Killing of Osama bin Laden | w=abbottabad operation neptune spear
+2008 Islamabad Marriott Hotel bombing
+1935 Quetta earthquake
+Chagai-I
+1992 Cricket World Cup final
+First Anglo-Burmese War
+Third Anglo-Burmese War
+8888 Uprising
+Cyclone Nargis
+2021 Myanmar coup d'état
+2025 Myanmar earthquake
+Rohingya genocide
+Rohingya conflict
+First Anglo-Afghan War
+Second Anglo-Afghan War
+Third Anglo-Afghan War
+1842 retreat from Kabul
+Soviet–Afghan War
+2001 fall of Kabul
+Fall of Kabul (2021)
+Battle of Tora Bora
+Buddhas of Bamiyan | t=Destruction of the Buddhas of Bamiyan ; d=2001-03 ; k=event
+2023 Herat earthquakes
+2025 Kunar earthquake
+1959 Tibetan uprising
+British expedition to Tibet
+1988 Maldives coup attempt | w=operation cactus
+Sikkim expedition
+"""
+ASIA = """
+Battle of Zhuolu
+Battle of Muye
+Battle of Changping
+Qin's wars of unification
+Terracotta Army
+Great Wall of China
+Battle of Gaixia
+Battle of Red Cliffs
+Yellow Turban Rebellion
+Battle of Fei River
+Grand Canal (China)
+Battle of Talas
+An Lushan rebellion
+Battle of Yamen
+Siege of Baghdad
+Siege of Xiangyang | w=mongol
+Mongol invasions of Japan
+Mongol invasions and conquests
+Battle of Ain Jalut
+Battle of Kalka River
+Mongol conquest of the Khwarazmian Empire
+Siege of Samarkand (1220)
+Battle of Lake Poyang
+Ming treasure voyages | w=zheng he ; p=Nanjing
+Forbidden City
+1556 Shaanxi earthquake
+Battle of Shanhai Pass
+Yangzhou massacre
+First Opium War
+Second Opium War
+Treaty of Nanking
+Taiping Rebellion | w=nanjing hong xiuquan
+Boxer Rebellion | w=beijing
+First Sino-Japanese War
+Second Sino-Japanese War
+Nanjing Massacre | w=rape of nanking
+Marco Polo Bridge incident
+Mukden incident
+Long March
+1911 Revolution
+Wuchang Uprising
+May Fourth Movement
+Proclamation of the People's Republic of China
+Chinese Civil War
+Huaihai campaign
+Great Leap Forward | p=Beijing
+Great Chinese Famine
+Cultural Revolution | p=Beijing
+1976 Tangshan earthquake
+1989 Tiananmen Square protests and massacre
+2008 Sichuan earthquake
+2008 Summer Olympics
+2008 Summer Olympics opening ceremony
+1931 China floods
+1938 Yellow River flood
+1975 Banqiao Dam failure
+Three Gorges Dam
+Handover of Hong Kong
+2014 Hong Kong protests
+2019–2020 Hong Kong protests
+February 28 incident
+1999 Jiji earthquake
+Taipei 101
+Shenzhou 5
+Chang'e 4
+Chang'e 5
+Expo 2010
+Sino-Vietnamese War
+Sino-Soviet border conflict
+Battle of Sekigahara
+Battle of Okehazama
+Battle of Nagashino
+Honnō-ji incident
+Siege of Osaka
+Genpei War
+Battle of Dan-no-ura
+Ōnin War
+Shimabara Rebellion
+Perry Expedition
+Meiji Restoration
+Boshin War
+Battle of Hakodate
+Satsuma Rebellion
+Russo-Japanese War
+Battle of Tsushima
+Siege of Port Arthur
+Battle of Mukden
+1923 Great Kantō earthquake
+Attack on Pearl Harbor
+Battle of Midway
+Battle of Iwo Jima
+Battle of Okinawa
+Bombing of Tokyo
+Atomic bombings of Hiroshima and Nagasaki
+Bombing of Nagasaki
+Bombing of Hiroshima
+Surrender of Japan
+1964 Summer Olympics
+Expo '70
+Great Hanshin earthquake
+Tokyo subway sarin attack
+2011 Tōhoku earthquake and tsunami
+Fukushima nuclear accident
+2024 Noto earthquake
+Assassination of Shinzo Abe
+Japan Air Lines Flight 123
+Shinkansen
+Tokyo Skytree
+Imjin War
+Battle of Myeongnyang
+Battle of Hansan Island
+Donghak Peasant Revolution
+March First Movement
+Korean War
+Battle of Inchon
+Battle of Chosin Reservoir
+Pusan Perimeter
+Korean Armistice Agreement
+Gwangju Uprising
+1988 Summer Olympics
+2002 FIFA World Cup
+Sinking of MV Sewol
+Seoul Halloween crowd crush
+2024 South Korean martial law crisis
+Korean Air Lines Flight 007
+2006 North Korean nuclear test
+2018 North Korea–United States Singapore Summit
+2018 Winter Olympics
+Battle of Bạch Đằng (938)
+Battle of Bạch Đằng (1288)
+Battle of Ngọc Hồi–Đống Đa
+Battle of Dien Bien Phu
+Vietnam War
+Tet Offensive
+Mỹ Lai massacre
+Fall of Saigon
+Gulf of Tonkin incident
+Battle of Khe Sanh
+Battle of Huế
+Operation Rolling Thunder
+Hanoi Citadel
+Trưng sisters' rebellion
+Proclamation of Independence of the Democratic Republic of Vietnam
+Angkor Wat
+Cambodian genocide
+Fall of Phnom Penh
+Cambodian Civil War
+Tham Luang cave rescue
+Burmese–Siamese War (1765–1767)
+1997 Asian financial crisis | p=Bangkok
+1973 Thai popular uprising
+2025 Cambodia–Thailand conflict
+Death Railway | w=burma railway kwai
+1815 eruption of Mount Tambora
+1883 eruption of Krakatoa
+Borobudur
+Java War
+Indonesian National Revolution
+Proclamation of Indonesian Independence
+Indonesian mass killings of 1965–66
+Bandung Conference
+2002 Bali bombings
+2006 Yogyakarta earthquake
+2018 Sulawesi earthquake and tsunami
+2018 Lombok earthquake
+Indonesian invasion of East Timor
+Fall of Singapore
+Malayan Emergency
+Malayan campaign
+Fall of Malacca
+Proclamation of Singapore
+Capture of Malacca (1511)
+Petronas Towers
+Malaysia Airlines Flight 370
+Independence of Malaya
+Battle of Mactan
+Philippine–American War
+Philippine Revolution
+Battle of Manila (1945)
+Battle of Leyte Gulf
+Bataan Death March
+People Power Revolution
+Assassination of Ninoy Aquino
+1991 eruption of Mount Pinatubo
+Typhoon Haiyan
+Battle of Marawi
+MV Doña Paz
+Battle of Manila Bay
+Sri Vijaya
+"""
+MIDDLE = """
+Uruk | t=Uruk grows into a city ; d=~-4000 ; k=founding
+Battle of Megiddo (15th century BC)
+Battle of Kadesh
+Great Pyramid of Giza
+Fall of Babylon
+Fall of Nineveh
+Siege of Lachish
+Siege of Jerusalem (587 BC)
+Battle of Opis
+Battle of Gaugamela
+Battle of Issus
+Siege of Tyre (332 BC)
+Battle of the Granicus
+Battle of Carrhae
+Siege of Jerusalem (70 CE)
+Siege of Masada
+Bar Kokhba revolt
+Crucifixion of Jesus
+Battle of Badr
+Battle of Uhud
+Battle of the Trench
+Conquest of Mecca
+Hijrah
+Battle of the Yarmuk
+Battle of al-Qadisiyyah
+Battle of Nahavand
+Battle of Karbala
+Battle of Siffin
+Round city of Baghdad
+Battle of Manzikert
+Siege of Jerusalem (1099)
+Battle of Hattin
+Siege of Jerusalem (1187)
+Siege of Acre (1189–1191)
+Fall of Acre
+Siege of Antioch
+Siege of Baghdad (1258)
+Siege of Aleppo (1400)
+Battle of Ankara
+Fall of Constantinople
+Battle of Chaldiran
+Battle of Marj Dabiq
+Battle of Ridaniya
+Siege of Rhodes (1522)
+Battle of Mosul (2016–2017)
+Siege of Kut
+Gallipoli campaign
+Battle of Megiddo (1918)
+Arab Revolt
+Armenian genocide
+Sykes–Picot Agreement
+Balfour Declaration
+Turkish War of Independence
+Greco-Turkish War (1919–1922)
+Burning of Smyrna
+Treaty of Lausanne
+Proclamation of the Republic of Turkey
+1948 Arab–Israeli War
+Israeli Declaration of Independence
+Nakba
+Deir Yassin massacre
+King David Hotel bombing
+Suez Crisis
+Six-Day War
+Yom Kippur War
+1953 Iranian coup d'état
+Iranian Revolution
+Iran hostage crisis
+Iran–Iraq War
+Halabja chemical attack
+Operation Opera
+Grand Mosque seizure
+Lebanese Civil War
+Sabra and Shatila massacre
+1983 Beirut barracks bombings
+2020 Beirut explosion
+Camp David Accords
+Assassination of Yitzhak Rabin
+First Intifada
+Second Intifada
+Gulf War
+Invasion of Kuwait
+Kuwaiti oil fires
+Highway of Death
+2003 invasion of Iraq
+Iraq War
+Fall of Baghdad (2003)
+Execution of Saddam Hussein
+Capture of Saddam Hussein
+2006 Lebanon War
+Syrian civil war
+Battle of Aleppo (2012–2016)
+Fall of Damascus (2024)
+Ghouta chemical attack
+Siege of Kobani
+Sinjar massacre
+Gaza war
+October 7 attacks
+Battle of Raqqa (2017)
+Yemeni civil war (2014–present)
+Battle of Aden
+2003 Bam earthquake
+1990 Manjil–Rudbar earthquake
+1978 Tabas earthquake
+2023 Turkey–Syria earthquakes
+1999 İzmit earthquake
+2016 Turkish coup attempt
+Mahsa Amini protests
+Assassination of Qasem Soleimani
+Ukraine International Airlines Flight 752
+Twelve-Day War
+2024 Iran–Israel conflict
+2025 United States strikes on Iranian nuclear sites
+2015 Mina stampede
+Burj Khalifa
+2022 FIFA World Cup final
+2022 FIFA World Cup
+Expo 2020
+Suez Canal
+2021 Suez Canal obstruction
+526 Antioch earthquake
+1138 Aleppo earthquake
+Persepolis
+Göbekli Tepe
+Hagia Sophia
+Blue Mosque, Istanbul
+Dome of the Rock
+Timur
+Battle of the Kondurcha River
+Siege of Isfahan (1722)
+Nader Shah's invasion of India
+1948 Ashgabat earthquake
+Battle of Geok Tepe
+Dissolution of the Soviet Union
+Aral Sea
+Baikonur Cosmodrome
+Samarkand
+First Nagorno-Karabakh War
+Second Nagorno-Karabakh War
+1988 Armenian earthquake
+Russo-Georgian War
+"""
+AFRICA = """
+Unification of Upper and Lower Egypt
+Battle of Actium
+Battle of the Nile
+Library of Alexandria
+Lighthouse of Alexandria
+Founding of Alexandria
+Alexandria | t=Alexandria is founded ; d=-331 ; k=founding
+Battle of Zama
+Third Punic War
+Siege of Carthage (Third Punic War)
+Carthage | t=Carthage is founded ; d=~-814 ; k=founding
+Kingdom of Aksum
+Obelisk of Axum
+Church of Saint George, Lalibela
+Great Zimbabwe | k=building
+Great Mosque of Djenné
+Battle of Kirina
+Mansa Musa | t=Pilgrimage of Mansa Musa ; d=1324 ; p=Mecca ; k=expedition ; w=mali hajj timbuktu
+Battle of Tondibi
+Battle of Wayna Daga
+Battle of Mbwila
+Battle of Alcácer Quibir
+Elmina Castle
+Gorée
+Atlantic slave trade
+Battle of Isandlwana
+Battle of Rorke's Drift
+Battle of Ulundi
+Battle of Blood River
+Great Trek
+Anglo-Zulu War
+Mfecane
+First Boer War
+Second Boer War
+Siege of Mafeking
+Siege of Ladysmith
+Battle of Majuba Hill
+Witwatersrand Gold Rush
+Battle of Adwa
+Second Italo-Ethiopian War
+Battle of Omdurman
+Siege of Khartoum
+Mahdist War
+Fashoda Incident
+Berlin Conference
+Herero and Nama genocide
+Maji Maji Rebellion
+Anglo-Asante wars
+War of the Golden Stool
+Anglo-Zanzibar War
+Benin Expedition of 1897
+Atrocities in the Congo Free State
+French conquest of Algeria
+Algerian War
+Battle of Algiers (1956–1957)
+Rif War
+Battle of Annual
+First Battle of El Alamein
+Second Battle of El Alamein
+Siege of Tobruk
+Battle of Kasserine Pass
+Operation Torch
+Mau Mau rebellion
+Sharpeville massacre
+Soweto uprising
+Rivonia Trial
+Release of Nelson Mandela
+Nelson Mandela | t=Nelson Mandela walks free ; d=1990-02-11 ; p=Drakenstein Correctional Centre ; k=politics ; w=apartheid prison release
+1994 South African general election
+Inauguration of Nelson Mandela
+1995 Rugby World Cup final
+2010 FIFA World Cup
+2010 FIFA World Cup final
+Marikana massacre
+2021 South African unrest
+Congo Crisis
+Assassination of Patrice Lumumba
+First Congo War
+Second Congo War
+The Rumble in the Jungle | w=ali foreman kinshasa
+1976 Ebola outbreak
+Western African Ebola epidemic
+Nigerian Civil War
+Nigerian Civil War | w=biafra
+1966 Nigerian coup d'état
+Chibok schoolgirls kidnapping
+Boko Haram insurgency
+End SARS
+Independence of Ghana
+Gold Coast (British colony)
+Rwandan genocide
+Assassination of Juvénal Habyarimana and Cyprien Ntaryamira
+Burundian genocide
+Uganda–Tanzania War
+Operation Entebbe
+Zanzibar Revolution
+1998 United States embassy bombings
+Westgate shopping mall attack
+Garissa University College attack
+2007–2008 Kenyan crisis
+Battle of Mogadishu (1993)
+Somali Civil War
+14 October 2017 Mogadishu bombings
+1983–1985 famine in Ethiopia
+Live Aid
+Ethiopian Revolution
+Eritrean War of Independence
+Eritrean–Ethiopian War
+Tigray war
+Grand Ethiopian Renaissance Dam
+Ogaden War
+First Sudanese Civil War
+Second Sudanese Civil War
+War in Darfur
+Sudanese civil war (2023–present)
+El Fasher massacre
+South Sudanese Civil War
+2011 South Sudanese independence referendum
+2011 Egyptian revolution
+Egyptian revolution of 1952
+Assassination of Anwar Sadat
+Luxor massacre
+Tunisian revolution
+First Libyan Civil War
+Killing of Muammar Gaddafi
+Battle of Tripoli (2011)
+Storm Daniel
+2023 Marrakesh–Safi earthquake
+1960 Agadir earthquake
+Green March
+2013 In Amenas hostage crisis
+Mali War
+Battle of Timbuktu
+Liberian Civil War
+First Liberian Civil War
+Sierra Leone Civil War
+Guinea-Bissau War of Independence
+Angolan Civil War
+Angolan War of Independence
+Battle of Cuito Cuanavale
+Mozambican War of Independence
+Mozambican Civil War
+Cyclone Idai
+Cyclone Freddy
+Rhodesian Bush War
+2017 Zimbabwean coup d'état
+Lake Nyos disaster
+MV Le Joola
+Malagasy Uprising
+Chilembwe uprising
+Casablanca Conference
+Aswan High Dam
+Aswan Dam
+Abu Simbel
+Discovery of the tomb of Tutankhamun | w=king tut howard carter
+Tutankhamun | t=Tutankhamun's tomb is opened ; d=1922-11 ; p=Valley of the Kings ; k=science ; w=king tut howard carter tomb
+Rosetta Stone | t=The Rosetta Stone is found ; d=1799-07 ; p=Rosetta ; k=science
+Lucy (Australopithecus) | t=Lucy is found ; d=1974-11-24 ; p=Hadar, Ethiopia ; k=science ; w=fossil human ancestor
+2019 Africa Cup of Nations final
+Kariba Dam
+Christiaan Barnard | t=First human heart transplant ; d=1967-12-03 ; p=Groote Schuur Hospital ; k=science ; w=heart transplant barnard cape town
+"""
+AMERICAS = """
+Teotihuacan
+Chichen Itza
+Machu Picchu
+Tikal
+Cahokia
+Voyages of Christopher Columbus
+Christopher Columbus | t=Columbus reaches the Americas ; d=1492-10-12 ; p=San Salvador Island ; k=expedition ; w=columbus america 1492 discovery bahamas
+L'Anse aux Meadows
+Treaty of Tordesillas
+Fall of Tenochtitlan
+La Noche Triste
+Cholula massacre
+Battle of Otumba
+Battle of Cajamarca
+Siege of Cusco
+Execution of Atahualpa
+Spanish conquest of the Inca Empire
+Magellan expedition | w=around the world first circumnavigation elcano
+Founding of Mexico-Tenochtitlan
+Roanoke Colony
+Jamestown, Virginia | t=Jamestown is founded ; d=1607 ; k=founding
+Mayflower
+Pequot War
+King Philip's War
+Salem witch trials
+Battle of Cartagena de Indias
+Siege of Cartagena de Indias
+Haitian Revolution
+Battle of Vertières
+French and Indian War
+Battle of the Plains of Abraham
+Boston Massacre
+Boston Tea Party
+American Revolutionary War
+Battles of Lexington and Concord
+Battle of Bunker Hill
+United States Declaration of Independence
+Battles of Saratoga
+Siege of Yorktown
+Louisiana Purchase
+Lewis and Clark Expedition
+War of 1812
+Burning of Washington
+Battle of New Orleans
+Mexican War of Independence
+Cry of Dolores
+Spanish American wars of independence
+Battle of Boyacá
+Battle of Carabobo
+Battle of Ayacucho
+Battle of Maipú
+Battle of Chacabuco
+Crossing of the Andes
+Battle of Junín
+May Revolution
+Argentine Declaration of Independence
+Independence of Brazil
+Cry of Ipiranga
+Battle of the Alamo
+Battle of San Jacinto
+Trail of Tears
+Mexican–American War
+Battle of Chapultepec
+California gold rush
+American Civil War
+Battle of Fort Sumter
+Battle of Antietam
+Battle of Gettysburg
+Siege of Vicksburg
+Battle of Appomattox Court House
+Sherman's March to the Sea
+Emancipation Proclamation
+Assassination of Abraham Lincoln
+First transcontinental railroad
+Great Chicago Fire
+Battle of the Little Bighorn
+Wounded Knee Massacre
+Paraguayan War
+Battle of Tuyutí
+War of the Pacific
+Battle of Angamos
+Battle of Puebla
+Second French intervention in Mexico
+Chaco War
+War of Canudos
+Mexican Revolution
+Tlatelolco massacre
+1968 Summer Olympics
+1985 Mexico City earthquake
+2017 Puebla earthquake
+Spanish–American War
+Battle of San Juan Hill
+USS Maine (1889)
+Panama Canal
+Galveston hurricane
+1900 Galveston hurricane
+1906 San Francisco earthquake
+1902 eruption of Mount Pelée
+Triangle Shirtwaist Factory fire
+Halifax Explosion
+1919 Boston Molasses Flood
+Great Molasses Flood
+Tulsa race massacre
+Wall Street crash of 1929
+Dust Bowl
+Hindenburg disaster
+Empire State Building
+Statue of Liberty
+Golden Gate Bridge
+Brooklyn Bridge
+Hoover Dam
+Mount Rushmore
+Trinity (nuclear test)
+Manhattan Project
+Chicago Pile-1
+Cuban Revolution
+Attack on the Moncada Barracks
+Bay of Pigs Invasion
+Cuban Missile Crisis
+Assassination of John F. Kennedy
+March on Washington for Jobs and Freedom
+Selma to Montgomery marches
+Montgomery bus boycott
+Assassination of Martin Luther King Jr.
+Assassination of Malcolm X
+Stonewall riots
+Woodstock
+Kent State shootings
+Watergate scandal
+Three Mile Island accident
+1980 eruption of Mount St. Helens
+Murder of John Lennon
+Space Shuttle Challenger disaster
+Space Shuttle Columbia disaster
+Waco siege
+Oklahoma City bombing
+1992 Los Angeles riots
+1996 Summer Olympics
+Columbine High School massacre
+September 11 attacks | w=9/11 twin towers world trade center
+Hurricane Katrina
+Hurricane Sandy
+Hurricane Maria
+Hurricane Harvey
+Deepwater Horizon oil spill
+US Airways Flight 1549
+Boston Marathon bombing
+Sandy Hook Elementary School shooting
+Orlando nightclub shooting
+2017 Las Vegas shooting
+Murder of George Floyd
+January 6 United States Capitol attack
+2023 Hawaii wildfires
+January 2025 Southern California wildfires
+Attempted assassination of Donald Trump in Pennsylvania
+Francis Scott Key Bridge collapse
+Astroworld Festival crowd crush
+Assassination of Charlie Kirk
+2025 Potomac River mid-air collision
+Exxon Valdez oil spill
+1964 Alaska earthquake
+Klondike Gold Rush
+1960 Valdivia earthquake
+2010 Chile earthquake
+1973 Chilean coup d'état
+2010 Copiapó mining accident
+2010 Haiti earthquake
+2021 Haiti earthquake
+Assassination of Jovenel Moïse
+1970 Ancash earthquake
+2007 Peru earthquake
+Armero tragedy
+La Violencia
+Bogotazo
+Killing of Pablo Escobar
+Pablo Escobar
+Tenerife airport disaster
+Jonestown
+Falklands War
+Sinking of ARA General Belgrano
+1976 Argentine coup d'état
+AMIA bombing
+1986 FIFA World Cup
+1986 FIFA World Cup final
+1978 FIFA World Cup final
+1950 FIFA World Cup
+1930 FIFA World Cup
+1930 FIFA World Cup final
+1970 FIFA World Cup final
+Uruguay v Brazil (1950 FIFA World Cup)
+2014 FIFA World Cup final
+Brazil v Germany (2014 FIFA World Cup)
+2016 Summer Olympics
+Brumadinho dam disaster
+Mariana dam disaster
+Christ the Redeemer (statue)
+Brasília
+Itaipu Dam
+Rock in Rio
+Candelária massacre
+Kiss nightclub fire
+2023 Brazilian Congress attack
+1964 Brazilian coup d'état
+Uruguayan Air Force Flight 571
+Nicaraguan Revolution
+1972 Nicaragua earthquake
+Salvadoran Civil War
+El Mozote massacre
+Assassination of Óscar Romero
+Guatemalan Civil War
+1954 Guatemalan coup d'état
+Hurricane Mitch
+Football War
+United States invasion of Panama
+United States invasion of Grenada
+2026 United States strikes in Venezuela
+2024 Venezuelan presidential election
+Death of Che Guevara
+Execution of Che Guevara
+Tupac Amaru rebellion
+Rebellion of Túpac Amaru II
+Nazca lines
+Battle of Vuelta de Obligado
+Cepeda
+2026 FIFA World Cup
+2026 FIFA World Cup final
+Expo 67
+1976 Summer Olympics
+2010 Winter Olympics
+CN Tower
+Hawaii overthrow
+Overthrow of the Hawaiian Kingdom
+"""
+EUROPE = """
+Stonehenge
+Trojan War
+Battle of Marathon
+Battle of Thermopylae
+Battle of Salamis
+Battle of Plataea
+Parthenon
+Peloponnesian War
+Ancient Olympic Games
+Battle of Chaeronea (338 BC)
+Founding of Rome
+Rome | t=The founding of Rome, by tradition ; d=-753 ; k=founding ; w=romulus
+Battle of Cannae
+Battle of Lake Trasimene
+Third Servile War
+Battle of Alesia
+Assassination of Julius Caesar
+Battle of the Teutoburg Forest
+Great Fire of Rome
+Eruption of Mount Vesuvius in 79 AD | w=pompeii
+Colosseum
+Pantheon, Rome
+Battle of the Milvian Bridge
+First Council of Nicaea
+Edict of Milan
+Battle of Adrianople
+Sack of Rome (410)
+Battle of the Catalaunian Plains
+Fall of the Western Roman Empire
+Battle of Tours
+Coronation of Charlemagne
+Battle of Hastings
+Battle of Clermont
+Council of Clermont
+First Crusade
+Third Crusade
+Sack of Constantinople
+Fourth Crusade
+Magna Carta
+Battle of Legnica
+Battle on the Ice
+Battle of Bouvines
+Battle of Las Navas de Tolosa
+Battle of Bannockburn
+Black Death
+Hundred Years' War
+Battle of Crécy
+Battle of Agincourt
+Siege of Orléans
+Execution of Joan of Arc
+Joan of Arc
+Battle of Grunwald
+Battle of Kosovo
+Battle of Bosworth Field
+Printing press | t=Gutenberg's printing press ; d=~1450 ; p=Mainz ; k=science ; w=gutenberg printing book
+Fall of Granada
+Granada War
+Ninety-five Theses | w=luther reformation wittenberg
+Diet of Worms (1521)
+Siege of Vienna (1529)
+Battle of Vienna
+Siege of Szigetvár
+Battle of Lepanto
+Battle of Mohács
+Great Siege of Malta
+Spanish Armada
+St. Bartholomew's Day massacre
+Gunpowder Plot
+Thirty Years' War
+Defenestrations of Prague
+Peace of Westphalia
+Execution of Charles I
+Great Fire of London
+Great Plague of London
+Glorious Revolution
+Battle of the Boyne
+Battle of Poltava
+Founding of Saint Petersburg
+1755 Lisbon earthquake
+Partitions of Poland
+Storming of the Bastille
+French Revolution
+Execution of Louis XVI
+Reign of Terror
+Women's March on Versailles
+Napoleonic Wars
+Battle of Trafalgar
+Battle of Austerlitz
+French invasion of Russia
+Battle of Borodino
+Battle of Leipzig
+Battle of Waterloo
+Congress of Vienna
+Peterloo Massacre
+Battle of Navarino
+Greek War of Independence
+Great Famine (Ireland)
+Revolutions of 1848
+Great Exhibition
+Crimean War
+Siege of Sevastopol (1854–1855)
+Charge of the Light Brigade
+Expedition of the Thousand
+Battle of Solferino
+Battle of Sedan
+Paris Commune
+Franco-Prussian War
+Eiffel Tower
+1896 Summer Olympics
+1908 Messina earthquake
+Sinking of the Titanic | w=iceberg ship rms titanic
+Assassination of Archduke Franz Ferdinand | w=sarajevo
+World War I
+Battle of the Marne
+First Battle of the Marne
+Battle of Tannenberg
+Second Battle of Ypres
+Sinking of the RMS Lusitania
+Battle of Verdun
+Battle of the Somme
+Battle of Jutland
+Battle of Passchendaele
+Armistice of 11 November 1918
+Christmas truce
+Easter Rising
+Russian Revolution
+October Revolution
+Bloody Sunday (1905)
+Murder of the Romanov family
+Russian Civil War
+Treaty of Versailles
+Spanish flu
+Irish War of Independence
+March on Rome
+Beer Hall Putsch
+Reichstag fire
+Night of the Long Knives
+1936 Summer Olympics
+Kristallnacht
+Holodomor
+Spanish Civil War
+Bombing of Guernica
+Munich Agreement
+World War II | w=ww2 wwii second world war
+Invasion of Poland
+Battle of France
+Dunkirk evacuation
+Battle of Britain
+The Blitz
+Operation Barbarossa
+Siege of Leningrad
+Battle of Moscow
+Battle of Stalingrad
+Battle of Kursk
+The Holocaust
+Auschwitz concentration camp
+Babi Yar
+Warsaw Ghetto Uprising
+Warsaw Uprising
+Normandy landings | w=d-day dday
+Operation Overlord
+Battle of Monte Cassino
+Liberation of Paris
+Battle of the Bulge
+Bombing of Dresden
+Yalta Conference
+Potsdam Conference
+Battle of Berlin
+Death of Adolf Hitler
+Death of Benito Mussolini
+Victory in Europe Day
+Nuremberg trials
+Katyn massacre
+Berlin Blockade
+Hungarian Revolution of 1956
+Berlin Wall | t=The Berlin Wall is built ; d=1961-08-13 ; k=politics ; w=cold war
+Fall of the Berlin Wall
+Prague Spring
+Warsaw Pact invasion of Czechoslovakia
+May 68
+Carnation Revolution
+Bloody Sunday (1972)
+The Troubles
+Munich massacre
+1966 FIFA World Cup final
+Aberfan disaster
+Vajont Dam
+Seveso disaster
+Chernobyl disaster
+Pan Am Flight 103
+Heysel Stadium disaster
+Hillsborough disaster
+Romanian revolution
+Velvet Revolution
+Solidarity (Polish trade union)
+Bosnian War
+Siege of Sarajevo
+Srebrenica massacre
+Kosovo War
+NATO bombing of Yugoslavia
+MS Estonia
+Kursk submarine disaster
+Death of Diana, Princess of Wales
+Good Friday Agreement
+Beslan school siege
+Moscow theater hostage crisis
+2004 Madrid train bombings
+7 July 2005 London bombings
+2010 eruptions of Eyjafjallajökull
+2011 Norway attacks
+2012 Summer Olympics
+2014 Winter Olympics
+Revolution of Dignity
+Annexation of Crimea by the Russian Federation
+Malaysia Airlines Flight 17
+Charlie Hebdo shooting
+November 2015 Paris attacks
+2016 Nice truck attack
+2016 Brussels bombings
+Manchester Arena bombing
+Grenfell Tower fire
+Notre-Dame fire
+Notre-Dame de Paris fire
+2016 United Kingdom European Union membership referendum
+Russian invasion of Ukraine
+Bucha massacre
+Siege of Mariupol
+Battle of Bakhmut
+Battle of Kyiv (2022)
+Destruction of the Kakhovka Dam
+Wagner Group rebellion
+Death and state funeral of Elizabeth II
+Coronation of Charles III and Camilla
+Coronation of Elizabeth II
+Germanwings Flight 9525
+2024 Summer Olympics
+2024 Crocus City Hall attack
+Crocus City Hall attack
+Costa Concordia disaster
+2021 European floods
+October 2024 Spain floods
+2025 Iberian Peninsula blackout
+Big Ben
+Leaning Tower of Pisa
+Sagrada Família
+Sistine Chapel ceiling
+St. Peter's Basilica
+Palace of Versailles
+Channel Tunnel
+Alhambra
+Neuschwanstein Castle
+Sydney Opera House
+"""
+OCEANIA = """
+Treaty of Waitangi
+Musket Wars
+New Zealand Wars
+First voyage of James Cook
+First Fleet
+Sydney | t=Sydney is founded ; d=1788-01-26 ; k=founding ; w=first fleet australia day
+Mutiny on the Bounty
+Death of James Cook
+Eureka Rebellion
+Burke and Wills expedition
+Black War
+Myall Creek massacre
+Federation of Australia
+Sydney Harbour Bridge
+Bombing of Darwin
+Kokoda Track campaign
+Battle of the Coral Sea
+Guadalcanal campaign
+Battle of Tarawa
+Battle of Saipan
+Battle of Peleliu
+Battle of Milne Bay
+Castle Bravo
+Operation Crossroads
+1931 Hawke's Bay earthquake
+2011 Christchurch earthquake
+Christchurch mosque shootings
+Mount Erebus disaster
+Sinking of the Rainbow Warrior
+2000 Summer Olympics
+Port Arthur massacre (Australia)
+Cyclone Tracy
+Black Saturday bushfires
+2019–20 Australian bushfire season
+2022 Hunga Tonga–Hunga Ha'apai eruption and tsunami
+2019 Whakaari / White Island eruption
+Bougainville conflict
+1998 Papua New Guinea earthquake
+2009 Samoa earthquake and tsunami
+Easter Island | t=Europeans reach Easter Island ; d=1722-04-05 ; k=expedition ; w=rapa nui roggeveen moai
+Pitcairn Islands
+Ballarat
+2025 Bondi Beach shooting
+Amundsen's South Pole expedition | w=first south pole
+Terra Nova Expedition | w=scott south pole
+Imperial Trans-Antarctic Expedition | w=shackleton endurance
+Antarctic Treaty System
+Christmas Island
+"""
+SCIENCE = """
+Apollo 11 | t=Apollo 11, first people on the Moon ; k=space ; w=moon landing neil armstrong buzz aldrin
+Apollo 8 | k=space
+Apollo 13 | k=space
+Apollo 17 | k=space
+Apollo 1 | k=space
+Apollo–Soyuz
+Sputnik 1 | k=space ; w=first satellite
+Sputnik 2 | k=space ; w=laika dog
+Vostok 1 | k=space ; w=yuri gagarin first human in space
+Vostok 6 | k=space ; w=valentina tereshkova first woman in space
+Voskhod 2 | k=space ; w=leonov first spacewalk
+Luna 2 | k=space
+Luna 9 | k=space
+Voyager 1 | k=space
+Voyager 2 | k=space
+Viking 1 | k=space ; w=mars
+Pioneer 10 | k=space
+Hubble Space Telescope | k=space
+James Webb Space Telescope | k=space
+International Space Station | k=space
+STS-1 | k=space ; w=first space shuttle columbia
+Curiosity (rover) | k=space ; w=mars
+Perseverance (rover) | k=space ; w=mars
+Falcon 9 flight 20 | k=space ; w=spacex first landing booster
+SpaceX Starship integrated flight test 1 | k=space
+Artemis I | k=space
+Artemis II | k=space
+Shenzhou 5 | k=space ; w=yang liwei
+Explorer 1 | k=space
+Freedom 7 | k=space
+Friendship 7 | k=space ; w=mercury-atlas 6 john glenn
+Mercury-Redstone 3 | k=space
+Mercury-Atlas 6 | k=space
+Soyuz 1 | k=space
+Soyuz 11 | k=space
+Soyuz T-11 | k=space ; w=rakesh sharma india first indian in space
+Salyut 1 | k=space
+Mir | k=space
+Rosetta (spacecraft) | k=space
+New Horizons | k=space ; w=pluto
+Cassini–Huygens | k=space ; w=saturn
+Beresheet | k=space
+Hayabusa | k=space
+Axiom Mission 4 | k=space ; w=shubhanshu shukla india
+Wright Flyer | t=The first powered flight ; d=1903-12-17 ; p=Wright Brothers National Memorial ; k=science ; w=wright brothers plane kitty hawk airplane aeroplane
+Montgolfier brothers | t=First people fly in a balloon ; d=1783-11-21 ; p=Château de la Muette ; k=science ; w=montgolfier balloon hot air
+Spirit of St. Louis | t=Lindbergh flies alone across the Atlantic ; d=1927-05-20 ; p=Roosevelt Field (airport) ; k=expedition ; w=lindbergh atlantic flight
+Transatlantic flight of Alcock and Brown | k=expedition
+Amelia Earhart | t=Amelia Earhart disappears ; d=1937-07-02 ; p=Howland Island ; k=expedition ; w=earhart plane lost
+Concorde | t=First flight of Concorde ; d=1969-03-02 ; p=Toulouse–Blagnac Airport ; k=science ; w=supersonic plane
+Bell X-1 | t=First flight faster than sound ; d=1947-10-14 ; p=Edwards Air Force Base ; k=science ; w=chuck yeager sound barrier
+Boeing 747 | t=First flight of the Boeing 747 ; d=1969-02-09 ; p=Paine Field ; k=science ; w=jumbo jet
+Airbus A380 | t=First flight of the Airbus A380 ; d=2005-04-27 ; p=Toulouse–Blagnac Airport ; k=science
+Liverpool and Manchester Railway | t=The first railway between two cities opens ; d=1830-09-15 ; p=Liverpool ; k=science ; w=train steam rocket stephenson
+Stockton and Darlington Railway | t=The first public railway with steam trains opens ; d=1825-09-27 ; p=Darlington ; k=science ; w=train steam
+Metropolitan Railway | t=The first underground railway opens ; d=1863-01-10 ; p=London Paddington station ; k=science ; w=london tube metro
+Alexander Graham Bell | t=The first telephone call ; d=1876-03-10 ; p=Boston ; k=science ; w=bell telephone watson phone
+Samuel Morse | t=The first long telegraph message in the United States ; d=1844-05-24 ; p=Washington, D.C. ; k=science ; w=morse telegraph
+Transatlantic telegraph cable | t=The first telegraph cable across the Atlantic ; d=1858 ; p=Telegraph Field, Valentia Island ; k=science
+Guglielmo Marconi | t=First radio signal across the Atlantic ; d=1901-12-12 ; p=Signal Hill, St. John's ; k=science ; w=marconi radio wireless
+Incandescent light bulb | t=Edison's light bulb ; d=1879 ; p=Menlo Park, New Jersey ; k=science ; w=edison electric lamp
+Benz Patent-Motorwagen | t=The first car ; d=1886 ; p=Mannheim ; k=science ; w=benz automobile car
+Penicillin | t=Discovery of penicillin ; d=1928 ; p=St Mary's Hospital, London ; k=science ; w=alexander fleming antibiotic
+Smallpox vaccine | t=The first vaccine ; d=1796 ; p=Berkeley, Gloucestershire ; k=science ; w=jenner smallpox vaccination
+1854 Broad Street cholera outbreak | w=john snow
+X-ray | t=Discovery of X-rays ; d=1895-11-08 ; p=Würzburg ; k=science ; w=rontgen roentgen
+Radium | t=Discovery of radium ; d=1898-12 ; p=Paris ; k=science ; w=marie curie
+Nucleic acid double helix | t=The shape of DNA ; d=1953 ; p=Cavendish Laboratory ; k=science ; w=watson crick franklin double helix gene
+Dolly (sheep) | t=Dolly the sheep, the first cloned mammal from an adult cell ; d=1996-07-05 ; p=Roslin Institute ; k=science ; w=clone
+Louise Brown | t=The first baby from IVF ; d=1978-07-25 ; p=Royal Oldham Hospital ; k=science ; w=test tube baby
+World Wide Web | t=The World Wide Web is invented ; d=1989 ; p=CERN ; k=science ; w=tim berners-lee internet website
+ARPANET | t=The first message on ARPANET ; d=1969-10-29 ; p=University of California, Los Angeles ; k=science ; w=internet first
+Transistor | t=The first transistor ; d=1947-12 ; p=Bell Labs ; k=science
+ENIAC | t=ENIAC, an early electronic computer ; d=1945 ; p=University of Pennsylvania ; k=science ; w=computer
+Large Hadron Collider | t=The Higgs boson is found ; d=2012-07-04 ; p=CERN ; k=science ; w=higgs boson lhc particle
+First observation of gravitational waves | p=LIGO ; k=science
+Galileo Galilei | t=Galileo sees the moons of Jupiter ; d=1610-01 ; p=Padua ; k=science ; w=telescope galileo
+Philosophiæ Naturalis Principia Mathematica | t=Newton publishes the Principia ; d=1687-07-05 ; p=London ; k=science ; w=isaac newton gravity
+On the Origin of Species | t=Darwin publishes On the Origin of Species ; d=1859-11-24 ; p=London ; k=science ; w=charles darwin evolution
+Second voyage of HMS Beagle | w=darwin ; k=expedition ; p=Plymouth
+Annus mirabilis papers | t=Einstein's year of wonders ; d=1905 ; p=Bern ; k=science ; w=einstein relativity e=mc2
+Eddington experiment | k=science
+Nuclear fission | t=Discovery of nuclear fission ; d=1938-12 ; p=Berlin ; k=science ; w=otto hahn meitner
+Rutherford model | t=Rutherford finds the nucleus of the atom ; d=1911 ; p=University of Manchester ; k=science
+Watt steam engine | t=James Watt's steam engine ; d=1776 ; p=Birmingham ; k=science ; w=industrial revolution
+Gregor Mendel | t=Mendel's peas and the rules of heredity ; d=1865 ; p=Brno ; k=science ; w=genetics
+Louis Pasteur | t=The first rabies vaccine ; d=1885-07-06 ; p=Paris ; k=science ; w=pasteur rabies
+First flight of the Wright brothers
+Human Genome Project | t=The Human Genome Project is declared complete ; d=2003-04-14 ; p=Bethesda, Maryland ; k=science ; w=dna gene
+Smallpox | t=Smallpox is declared gone ; d=1980 ; p=Geneva ; k=science ; w=eradicated who
+Polio vaccine | t=Polio vaccine is declared safe and effective ; d=1955-04-12 ; p=Ann Arbor, Michigan ; k=science ; w=salk polio
+Deep Blue versus Garry Kasparov | k=science ; p=New York City ; w=chess computer ibm
+AlphaGo versus Lee Sedol | k=science ; w=go ai deepmind
+iPhone (1st generation) | t=The first iPhone is shown ; d=2007-01-09 ; p=Moscone Center ; k=science ; w=apple steve jobs smartphone
+Google | t=Google is founded ; d=1998-09-04 ; p=Menlo Park, California ; k=science ; w=search larry page sergey brin
+Bitcoin | t=The first Bitcoin block ; d=2009-01-03 ; p=World ; k=science
+Titanic (wreck)
+Wreck of the Titanic | k=science
+Trieste (bathyscaphe) | t=First dive to the deepest point of the sea ; d=1960-01-23 ; p=Challenger Deep ; k=expedition ; w=mariana trench piccard
+Hiram Bingham III | t=Hiram Bingham shows Machu Picchu to the world ; d=1911-07-24 ; p=Machu Picchu ; k=expedition
+Troy | t=Schliemann digs at Troy ; d=1871 ; k=science
+Terracotta Army | t=The Terracotta Army is found ; d=1974 ; k=science ; w=xi'an warriors
+Dead Sea Scrolls | t=The Dead Sea Scrolls are found ; d=1947 ; p=Qumran Caves ; k=science
+Lascaux | t=The cave paintings of Lascaux are found ; d=1940-09-12 ; k=science
+Marco Polo | t=Marco Polo sets out for China ; d=1271 ; p=Venice ; k=expedition
+Ibn Battuta | t=Ibn Battuta sets out from Tangier ; d=1325 ; p=Tangier ; k=expedition
+Xuanzang | t=Xuanzang sets out for India ; d=~629 ; p=Xi'an ; k=expedition ; w=hiuen tsang buddhist monk
+Northwest Passage | t=First ship through the Northwest Passage ; d=1903/1906 ; p=Gjoa Haven ; k=expedition ; w=amundsen gjoa
+Franklin's lost expedition | k=expedition
+Robert Peary | t=Peary says he has reached the North Pole ; d=1909-04-06 ; p=North Pole ; k=expedition
+David Livingstone | t=Stanley finds Livingstone ; d=1871 ; p=Ujiji ; k=expedition ; w=dr livingstone i presume
+Victoria Falls | t=Livingstone sees Victoria Falls ; d=1855-11 ; k=expedition
+Beatles
+The Beatles on The Ed Sullivan Show | t=The Beatles on The Ed Sullivan Show ; k=culture ; p=New York City
+Premiere of The Rite of Spring
+The Rite of Spring | t=First night of The Rite of Spring ; d=1913-05-29 ; p=Théâtre des Champs-Élysées ; k=culture ; w=stravinsky riot ballet
+Auguste and Louis Lumière | t=The first public film show with paid seats ; d=1895-12-28 ; p=Paris ; k=culture ; w=lumiere cinema movie
+Symphony No. 9 (Beethoven) | t=First night of Beethoven's Ninth Symphony ; d=1824-05-07 ; p=Vienna ; k=culture ; w=beethoven ninth
+Disneyland | t=Disneyland opens ; d=1955-07-17 ; k=culture ; w=disney
+Monterey International Pop Festival
+Altamont Free Concert
+Isle of Wight Festival 1970
+Glastonbury Festival | t=The first Glastonbury Festival ; d=1970-09-19 ; k=culture
+Tomorrowland (festival)
+Coachella
+Theft of the Mona Lisa
+Mona Lisa | t=The Mona Lisa is stolen ; d=1911-08-21 ; p=Louvre ; k=culture ; w=theft louvre
+2025 Louvre heist
+"""
+PARTS = (SOUTH_ASIA, ASIA, MIDDLE, AFRICA, AMERICAS, EUROPE, OCEANIA, SCIENCE)
+if __name__ == "__main__":
+    rows = [l for part in PARTS for l in part.strip().split("\n")]; print(len(rows), "lines,", len({l.split(" | ")[0] for l in rows}), "articles")

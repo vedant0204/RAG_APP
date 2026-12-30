@@ -60,7 +60,7 @@ export class Globe extends EventTarget {
     this.gl = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance", alpha: false }); this.gl.outputColorSpace = T.LinearSRGBColorSpace; this.gl.setClearColor(0, 1); this.gl.autoClear = true;
     this.scene = new T.Scene(); this.cam = new T.PerspectiveCamera(32, 1, 0.01, 120);
     this.at = { lat: 14, lon: 60, alt: 4.2 }; this.goal = null; this.spin = [0, 0]; this.zoomTo = null; this.shift = [0, 0]; this.shiftTo = [0, 0]; this.dark = 0; this.darkTo = 0; this.time = () => Date.now(); this.idle = !still;
-    this.max = 3.4; this.min = 0.075; this.tiles = new Map(); this.ships = []; this.day = 0; this.moved = true;
+    this.max = 3.4; this.min = 0.075; this.tiles = new Map(); this.ships = []; this.day = 0; this.moved = true; this.extras = [];
     this.state = new Uint8Array(256 * 4).fill(0); for (let i = 0; i < 256; i++) this.state[4 * i] = 255; this.keep = new Float32Array(256).fill(1); this.keepTo = new Float32Array(256).fill(1); this.focus = new Float32Array(256); this.focusTo = new Float32Array(256);
     this.#listen();
   }
@@ -201,6 +201,7 @@ export class Globe extends EventTarget {
     if (this.web) { const u = this.web.material.uniforms, w = this.webTo ?? 0; u.power.value = mix(u.power.value, w * mix(1, 0.75, this.dark ? 0 : 1), this.still ? 1 : e); if (this.blocked) u.turnTo.value = this.still ? 1 : mix(u.turnTo.value, 1, 1 - Math.exp(-1.3 * dt)); else u.turnTo.value = mix(u.turnTo.value, 0, e); this.web.visible = u.power.value > 0.004; }
     if (this.boats) { this.boats.material.uniforms.scale.value = mix(1.5, 2.3, close) * (this.small ? 0.85 : 1); this.#sail(this.still ? 0 : dt * (this.pace ?? 0.35)); }
     if (now - (this.tiled || 0) > 220) { this.tiled = now; this.#tiles(); } for (const t of this.tiles.values()) if (t.mesh) { const u = t.mesh.material.uniforms.fade; u.value = Math.min(1, u.value + dt * 3.2); }
+    for (const x of this.extras) x.frame(now, dt);
     this.gl.render(this.scene, this.cam);
   }
 }

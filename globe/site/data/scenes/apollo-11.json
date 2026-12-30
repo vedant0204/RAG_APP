@@ -1,0 +1,29 @@
+{
+"id":"apollo-11","title":"Apollo 11, the first people on the Moon","kind":"science","from":"1969-07-16","to":"1969-07-24","year":1969.54,
+"words":["apollo 11","apollo","appolo","moon landing","moon","neil armstrong","buzz aldrin","michael collins","saturn v","nasa","kennedy space center","cape canaveral","1969","space"],
+"at":[28.6083,-80.6041],
+"sum":"On 16 July 1969 Neil Armstrong, Buzz Aldrin and Michael Collins left Florida for the Moon. On 20 July Armstrong and Aldrin landed there. Eight days after the start all three came down safely in the Pacific.",
+"sources":[
+{"t":"Apollo 11, Wikipedia","u":"https://en.wikipedia.org/wiki/Apollo_11"},
+{"t":"Apollo 11 Flight Journal, Earth orbit and translunar injection, NASA","u":"https://www.nasa.gov/history/afj/ap11fj/02earth-orbit-tli.html"},
+{"t":"Apollo by the Numbers, Apollo 11 summary, NASA SP-4029","u":"https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_11a_Summary.htm"},
+{"t":"Kennedy Space Center Launch Complex 39A, Wikipedia","u":"https://en.wikipedia.org/wiki/Kennedy_Space_Center_Launch_Complex_39A"}],
+"steps":[
+{"date":"16 July 1969, 09:32 in Florida","iso":"1969-07-16T09:32-04:00","title":"Launch","say":"A Saturn V rocket lifts off from launch pad 39A. On top sit Neil Armstrong, Buzz Aldrin and Michael Collins. About one million people watch from beaches and roads.","view":{"lat":28.6083,"lon":-80.6041,"km":9,"pitch":60,"head":-50},"ms":9500,"sun":true},
+{"date":"Twelve minutes later","iso":"1969-07-16T13:44Z","title":"Into orbit","say":"The rocket flies east over the Atlantic. After twelve minutes the astronauts are in orbit, about 185 km above the Earth.","view":{"lat":26,"lon":-42,"km":9500,"pitch":0,"head":0},"ms":9000,"sun":true},
+{"date":"Once around the Earth","iso":"1969-07-16T14:40Z","title":"Checking the ship","say":"One turn around the Earth takes about an hour and a half. The crew checks every system before the long way out.","view":{"lat":-5,"lon":95,"km":15500,"pitch":0,"head":0},"ms":9000,"sun":true},
+{"date":"16 July 1969, 16:16 UTC","iso":"1969-07-16T16:16Z","title":"Off to the Moon","say":"After one and a half turns, high above the Pacific, the last rocket stage burns again for almost six minutes. It sends Apollo 11 towards the Moon.","view":{"lat":2,"lon":172,"km":14500,"pitch":0,"head":0},"ms":9500,"sun":true},
+{"date":"21 July 1969, 02:56 UTC","iso":"1969-07-21T02:56Z","title":"The first step","say":"Armstrong steps onto the Moon. At least 600 million people watch on television. This side of the Earth is turned towards the Moon at that moment.","view":{"lat":-6.1,"lon":-153,"km":21000,"pitch":0,"head":0},"ms":10000,"sun":true},
+{"date":"24 July 1969, 16:50 UTC","iso":"1969-07-24T16:50Z","title":"Home","say":"The capsule falls into the Pacific on parachutes, 24 km from the ship USS Hornet. The astronauts bring back 21.5 kg of Moon rock and dust.","view":{"lat":14.5,"lon":-166,"km":2600,"pitch":20,"head":0},"ms":9500,"sun":true}],
+"things":[
+{"type":"mark","at":[28.6083,-80.6041],"s":[0,1],"label":"Launch pad 39A"},
+{"type":"route","by":"rocket","side":"a","path":[[28.61,-80.6],[30.46,-73.26],[32.22,-63.36],[32.5,-52.67],[31.85,-38.15],[29.42,-24.13],[25.44,-11.01],[20.25,1.09],[14.18,12.3],[7.55,22.86]],"s":[1,1],"label":"Apollo 11","real":true,"top":185,"note":"Worked out from the recorded launch direction, orbit height and tilt of the orbit."},
+{"type":"route","by":"rocket","side":"a","path":[[7.55,22.86],[0.64,33.06],[-6.3,43.24],[-13.01,53.71],[-19.2,64.78],[-24.58,76.71],[-28.8,89.65],[-31.53,103.52],[-32.52,117.99],[-31.65,132.47],[-29.03,146.4],[-24.89,159.41],[-19.58,171.4]],"s":[2,2],"label":"Apollo 11","real":true,"top":185},
+{"type":"route","by":"rocket","side":"a","path":[[-31.19,113.7],[-28.18,127.44],[-23.74,140.2],[-18.2,151.97],[-11.9,162.92],[-5.14,173.31]],"s":[3,3],"real":true,"top":185},
+{"type":"mark","at":[-5.14,173.31],"s":[3,3],"label":"The engine starts again"},
+{"type":"mark","at":[-32.998,148.263],"s":[4,4],"label":"Parkes radio telescope, Australia","note":"The first minutes on television came through Honeysuckle Creek near Canberra, most of the rest through Parkes."},
+{"type":"mark","at":[29.558,-95.089],"s":[4,4],"label":"Mission Control, Houston"},
+{"type":"mark","at":[13.317,-169.15],"s":[5,5],"label":"Splashdown"},
+{"type":"mark","at":[21.305,-157.857],"s":[5,5],"label":"Honolulu"}],
+"sides":{"a":{"name":"Apollo 11","ink":"#ffd68c"}}
+}

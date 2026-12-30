@@ -1,0 +1,35 @@
+{
+"id":"titanic","title":"The sinking of the Titanic","kind":"disaster","from":"1912-04-10","to":"1912-04-15","year":1912.274,
+"words":["titanic","titanik","rms titanic","iceberg","shipwreck","carpathia","southampton","1912","white star line","atlantic"],
+"at":[41.7256,-49.9469],
+"sum":"The Titanic, the largest ship of its time, hit an iceberg on its first voyage from Southampton to New York. It sank in the early hours of 15 April 1912. About 1,500 people died and 712 were saved.",
+"dispute":"The number of dead is given as 1,490 to 1,517 in the official inquiries. Later research counts 1,495. The position sent out by radio, 41.77 north and 50.23 west, was wrong. The wreck lies about 24 km from it.",
+"sources":[
+{"t":"Sinking of the Titanic, Wikipedia","u":"https://en.wikipedia.org/wiki/Sinking_of_the_Titanic"},
+{"t":"Titanic, Wikipedia","u":"https://en.wikipedia.org/wiki/Titanic"},
+{"t":"Wreck of the Titanic, Wikipedia","u":"https://en.wikipedia.org/wiki/Wreck_of_the_Titanic"},
+{"t":"RMS Carpathia, Wikipedia","u":"https://en.wikipedia.org/wiki/RMS_Carpathia"},
+{"t":"British inquiry, evidence of Joseph Boxhall (turning point 42 N 47 W), Titanic Inquiry Project","u":"https://www.titanicinquiry.org/BOTInq/BOTInq13Boxhall03.php"},
+{"t":"United States Senate inquiry, Knapp memorandum (position of the Californian), Titanic Inquiry Project","u":"https://www.titanicinquiry.org/USInq/AmInq17KnappMemo03.php"}],
+"steps":[
+{"date":"10 April 1912, noon","iso":"1912-04-10T12:00Z","title":"The first voyage","say":"The largest ship in the world leaves Southampton for New York. It takes on more passengers at Cherbourg in France and at Queenstown in Ireland.","view":{"lat":50.7,"lon":-5.2,"km":1350,"pitch":20,"head":0},"ms":9000},
+{"date":"11 to 14 April 1912","iso":"1912-04-14T20:50Z","title":"Ice ahead","say":"More than 2,200 people are on board. On 14 April other ships warn by radio of ice on the route. The Titanic goes on at about 41 km an hour.","view":{"lat":46.5,"lon":-30,"km":5600,"pitch":0,"head":0},"ms":9500},
+{"date":"14 April 1912, 23:40 ship's time","iso":"1912-04-15T02:38Z","title":"The iceberg","say":"The sea is calm and there is no moon. The lookouts see an iceberg straight ahead. The ship turns, but the ice opens its side below the water.","view":{"lat":41.9,"lon":-50,"km":560,"pitch":35,"head":0},"ms":9500,"sun":true},
+{"date":"15 April 1912, after midnight","iso":"1912-04-15T03:40Z","title":"Too few boats","say":"The lifeboats have room for 1,178 people, about half of those on board, and many leave with empty seats. The Titanic calls for help by radio. The Carpathia, about 107 km away, turns round.","view":{"lat":41.5,"lon":-49.6,"km":420,"pitch":30,"head":0},"ms":10500,"sun":true},
+{"date":"15 April 1912, 02:20 ship's time","iso":"1912-04-15T05:18Z","title":"The ship sinks","say":"Two hours and forty minutes after the collision the Titanic goes down. About 1,500 people die, most of them within minutes in the freezing water.","view":{"lat":41.7256,"lon":-49.9469,"km":160,"pitch":45,"head":0},"ms":9500,"sun":true},
+{"date":"15 April 1912, morning","iso":"1912-04-15T09:00Z","title":"The rescue","say":"The Carpathia reaches the first boats at about four in the morning. By 09:15 it has taken all 712 survivors on board. It brings them to New York.","view":{"lat":41.4,"lon":-62,"km":3600,"pitch":0,"head":0},"ms":9000,"sun":true},
+{"date":"1 September 1985","iso":"1985-09-01","title":"The wreck","say":"French and American scientists find the ship, broken in two, about 3,800 m deep. It lies some 600 km from Newfoundland.","view":{"lat":44,"lon":-51,"km":1500,"pitch":25,"head":0},"ms":8500},
+{"date":"Since 1914","iso":"1985-09-02","title":"New rules at sea","say":"After the disaster countries agreed on common safety rules for ships. Radios had to be manned day and night, and a patrol began to watch the icebergs in the North Atlantic.","view":{"lat":45,"lon":-38,"km":7000,"pitch":0,"head":0},"ms":9500}],
+"things":[
+{"type":"mark","at":[50.907,-1.404],"s":[0,0],"label":"Southampton"},
+{"type":"mark","at":[49.639,-1.625],"s":[0,0],"label":"Cherbourg"},
+{"type":"mark","at":[51.851,-8.297],"s":[0,0],"label":"Queenstown, today Cobh"},
+{"type":"route","by":"ship","side":"a","path":[[50.89,-1.39],[50.74,-1.1],[50.55,-1.1],[49.67,-1.62],[49.95,-3],[49.7,-5.6],[51.75,-8.25]],"s":[0,1],"label":"Titanic","real":true},
+{"type":"route","by":"ship","side":"a","path":[[51.75,-8.25],[51.35,-9.6],[42,-47],[41.7256,-49.9469]],"s":[1,2],"label":"Titanic","real":true,"note":"The usual way for ships going west: past Fastnet Rock, along a great circle to 42 north 47 west, then towards New York."},
+{"type":"mark","at":[41.7256,-49.9469],"s":[2,7],"label":"Place of the wreck"},
+{"type":"mark","at":[42.083,-50.117],"s":[2,4],"label":"Californian, stopped in the ice"},
+{"type":"route","by":"ship","side":"b","path":[[41.17,-49.21],[41.7,-49.92]],"s":[3,4],"label":"Carpathia","real":false,"note":"The distance is recorded, the direction is approximate."},
+{"type":"route","by":"ship","side":"b","path":[[41.7,-49.92],[40.6,-65],[40.45,-73.6]],"s":[5,5],"label":"Carpathia to New York","real":false},
+{"type":"mark","at":[40.713,-74.006],"s":[5,5],"label":"New York"}],
+"sides":{"a":{"name":"Titanic","ink":"#ffd68c"},"b":{"name":"Carpathia","ink":"#8fd0ff"}}
+}
