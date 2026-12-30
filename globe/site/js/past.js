@@ -74,6 +74,11 @@ export class Past {
     }
     return this;
   }
+  /** One border map out of its pack of twelve. The last four packs stay in memory. */
+  async #border(year) {
+    const i = this.map.years.indexOf(year), k = Math.floor(i / this.map.pack), P = (this.packs ||= new Map()); let p = P.get(k); P.delete(k); p ||= fetch(url(`data/past/map/p${k}.json`)).then((r) => { if (!r.ok) throw new Error(`borders ${k} ${r.status}`); return r.json(); }); P.set(k, p); while (P.size > 4) P.delete(P.keys().next().value);
+    const text = await p.catch((e) => { P.delete(k); throw e; }); return createImageBitmap(new Blob([Uint8Array.from(atob(text[i % this.map.pack]), (c) => c.charCodeAt(0))], { type: "image/webp" }), { colorSpaceConversion: "none", premultiplyAlpha: "none" });
+  }
   async #bitmap(f) { const r = await fetch(url(f)); if (!r.ok) throw new Error(`${f} ${r.status}`); return createImageBitmap(await r.blob(), { colorSpaceConversion: "none", premultiplyAlpha: "none" }); }
 
   // ---- the year ----
@@ -142,7 +147,7 @@ export class Past {
   async #fetch() {
     const y = this.want; if (this.busy || y === null) return; const p = this.pics.get(y), go = (z) => z !== undefined && !this.pics.has(z) && z; let f = p ? null : y; if (p) { p.used = performance.now(); const i = this.map.years.indexOf(y); f = go(this.map.years[i + this.way]) || null; if (this.pics.size > 2 && f) { const seen = [...this.pics.values()].filter((q) => q !== p && q !== this.shown && q !== this.next); if (!seen.length) return; } } if (f === null) return;
     this.busy = true; try {
-      const bits = await this.#bitmap(`data/past/map/${f}.webp`), ids = new T.Texture(bits); Object.assign(ids, { format: T.RedFormat, flipY: false, minFilter: T.NearestFilter, magFilter: T.NearestFilter, generateMipmaps: false, unpackAlignment: 1, needsUpdate: true }); const pal = new T.DataTexture(new Uint8Array(1024), 256, 1), q = { year: f, bits, ids, pal, used: performance.now() }; this.#paint(q); this.G.gl.initTexture(ids); this.pics.set(f, q); const most = this.G.small ? 3 : 4;
+      const bits = await this.#border(f), ids = new T.Texture(bits); Object.assign(ids, { format: T.RedFormat, flipY: false, minFilter: T.NearestFilter, magFilter: T.NearestFilter, generateMipmaps: false, unpackAlignment: 1, needsUpdate: true }); const pal = new T.DataTexture(new Uint8Array(1024), 256, 1), q = { year: f, bits, ids, pal, used: performance.now() }; this.#paint(q); this.G.gl.initTexture(ids); this.pics.set(f, q); const most = this.G.small ? 3 : 4;
       for (const o of [...this.pics.values()].sort((a, b) => a.used - b.used)) { if (this.pics.size <= most) break; if (o === this.shown || o === this.next || o.year === this.want) continue; o.ids.dispose(); o.pal.dispose(); o.bits.close(); this.pics.delete(o.year); }
     } catch (e) { console.warn("past", e.message); this.lost = f; } this.busy = false; if (this.lost !== this.want) this.#fetch();
   }

@@ -50,7 +50,7 @@ There is no server, no key and no build step. `site/` is the whole product: plai
 | `site/js/globe.js` | The Earth, its light, ships and lanes, drawn on the graphics card |
 | `site/js/ground.js` and `ground-*.js` | Close-up pictures, hills, air and sky |
 | `site/js/build.js` | 3D buildings |
-| `site/js/past.js` | Old borders, cities and continents |
+| `site/js/past.js` | Old borders, cities and continents. `tools/past-pack.py` puts the border maps 12 to a file |
 | `site/js/then.js` | Search in the events of history |
 | `site/js/scene*.js`, `film.js` | Stories, played step by step |
 | `site/js/journey.js`, `airliner.js`, `ride.js` | Flights |
