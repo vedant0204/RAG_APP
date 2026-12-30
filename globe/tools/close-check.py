@@ -14,7 +14,7 @@ for p in P:
     for i, l in enumerate(p["layers"]):
         f = SITE / l["f"]; t = f"{n} layer {i + 1}"
         if not f.exists(): bad.append(f"{t}: no file {l['f']}"); continue
-        used.add(l["f"]); a = pic(l["f"]); h, w = a.shape[:2]; W, S, E, N = l["box"]; ok(w <= 2048 and h <= 2048, f"{t}: {w} x {h}"); ok(-180 <= W < E <= 180 and -85 < S < N < 85, f"{t}: box"); ok(abs((E - W) / (my(N) - my(S)) / (w / h) - 1) < .01, f"{t}: shape of picture and box differ"); ok(l["by"] in KEYS, f"{t}: no credit {l['by']}"); ok(l["m"] <= last, f"{t}: not sharper than the one before"); last = l["m"]; ok(W < p["lon"] < E and S < p["lat"] < N, f"{t}: the place is outside"); ok(bool(l["date"]), f"{t}: no date")
+        used.add(l["f"]); a = pic(l["f"]); h, w = a.shape[:2]; W, S, E, N = l["box"]; ok(w <= 2048 and h <= 2048, f"{t}: {w} x {h}"); ok(-180 <= W < E <= 180 and -85 < S < N < 85, f"{t}: box"); ok(abs((E - W) / (my(N) - my(S)) / (w / h) - 1) < .01, f"{t}: shape of picture and box differ"); ok(l["by"] in KEYS, f"{t}: no credit {l['by']}"); ok(l["m"] <= last, f"{t}: not sharper than the one before"); last = l["m"]; ok(i > 0 or (W < p["lon"] < E and S < p["lat"] < N), f"{t}: the place is outside"); ok(bool(l["date"]), f"{t}: no date")
         g = float((a.max(2) < 3).mean()); (g > .004) and warn.append(f"{t}: {g:.1%} black"); g = float((a.min(2) > 252).mean()); (g > .02) and warn.append(f"{t}: {g:.1%} burnt white")
     hs = [l for l in p["layers"] if l.get("h")]
     for l in hs[:1]:

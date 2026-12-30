@@ -53,12 +53,17 @@ def draw(L, p, under):
             if both.sum() > 3000: c = (c - c[both].mean(0)) * np.clip(a[both].std(0) / c[both].std(0), .7, 1.4) + a[both].mean(0)
             t = np.clip(ndimage.distance_transform_edt(m) / 40, 0, 1)[..., None]; a = np.where(both[..., None], a * t + c * (1 - t), np.where((n & ~m)[..., None], c, a)).astype(np.float32); m = m | n
         if not m.all(): print("   empty share", round(float(1 - m.mean()), 4))
-        a = fill(a, m) if m.mean() > .5 else a; a = S.tone(a, m, **L.get("tone", {})); L["_m"] = 10; own = L["km"] * 1000 / W   # own = metres in one picture dot
+        gap = None if m.all() else m; a = fill(a, m) if m.mean() > .5 else a; a = S.tone(a, m, **L.get("tone", {}))
+        if gap is not None:   # outside the pass of that day: the cloudless picture of 2016 goes on, in the same light
+            c, n, _ = S.wms(S.EOX, b, W, H); c = match(c, m, a, 1, 0); t = np.clip(ndimage.distance_transform_edt(m) / 40, 0, 1)[..., None]; a = (a * t + c * (1 - t)).astype(np.float32)
+        L["_m"] = 10; own = L["km"] * 1000 / W   # own = metres in one picture dot
         if own < 9: a = sharpen(a, 8.5 / own, .75)
         elif own < 14: a = sharpen(a, 1.0, .35)
         else: a = sharpen(a, .8, .25)
     else:
-        if s in S.TILES: a, m, info = S.tiles(s, b, W, H, L.get("z"))
+        if s in S.TILES:
+            a, m, info = S.tiles(s, b, W, H, L.get("z"))
+            if s == "ign": z = ndimage.binary_opening(np.pad(a.min(2) > .975, 20, mode="edge"), iterations=12); m &= ~ndimage.binary_dilation(z, iterations=8)[20:-20, 20:-20]   # far out at sea there is only white
         elif s in ("pdok", "naip", "eox"): a, m, info = S.wms({"pdok": S.PDOK.replace("{L}", L.get("layer", "Actueel_orthoHR")), "naip": S.NAIP, "eox": S.EOX}[s], b, W, H, *({"naip": (1024, 3, 170)}.get(s, (1024, 3, 90))))
         elif s == "spacenet": a, m, info = S.spacenet(L["urls"], b, W, H); a = stretch(a, m, L.get("gamma", 1.35), wb=L.get("wb", 0))
         elif s == "satellogic": a, m, info = S.satellogic(b, W, H, L["days"]); a = stretch(a, m, L.get("gamma", 1.35), wb=.5)
@@ -74,7 +79,8 @@ def draw(L, p, under):
     if L.get("bright"): a = np.clip(a, 0, 1) ** (1 / L["bright"])
     print("  ", s, L.get("date", ""), info if len(str(info)) < 300 else str(info)[:300], a.shape); return a, b
 def ground(b, f):
-    h = np.clip(S.heights(b), -11000, 9000) + 32768; r, g = h // 256, h % 256 // 1; bl = (h % 1 * 256) // 16 * 16   # 1/16 m is enough and packs better
+    h = np.clip(S.heights(b), 0, 9000)   # the sea is flat: its floor is not wanted
+    h = h + 32768; r, g = h // 256, h % 256 // 1; bl = (h % 1 * 256) // 16 * 16   # 1/16 m is enough and packs better
     Image.fromarray(np.stack([r, g, bl], -1).astype(np.uint8)).save(f, optimize=True); return f.stat().st_size // 1024, round(float(h.min() - 32768)), round(float(h.max() - 32768))
 
 def make(p, P):

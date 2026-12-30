@@ -29,7 +29,7 @@ export class Sky {
     this.u = u; const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
     this.mesh = new T.Mesh(g, new T.ShaderMaterial({
       uniforms: { ...u, amount: { value: 0 }, back: { value: new T.Matrix4() } }, transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor,
-      vertexShader: "uniform mat4 back; varying vec3 vD; void main(){ vec4 p=back*vec4(position.xy,1.,1.); vD=p.xyz/p.w; gl_Position=vec4(position.xy,.9999999,1.); }",
+      vertexShader: "uniform mat4 back; varying vec3 vD; void main(){ vec4 p=back*vec4(position.xy,-1.,1.); vD=p.xyz/p.w; gl_Position=vec4(position.xy,.9999999,1.); }",
       fragmentShader: `precision highp float; varying vec3 vD; uniform float amount; ${AIR}
 float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 float thick(float c){ float X=${H.toFixed(1)}+high; float q=sqrt(1.5708*X); if(c>=0.) return q/((q-1.)*c+1.)*exp(-high); float x0=max(X*sqrt(max(0.,1.-c*c)),${H.toFixed(1)}); return 2.*sqrt(1.5708*x0)*exp(${H.toFixed(1)}-x0)-q/((q-1.)*-c+1.)*exp(-high); }

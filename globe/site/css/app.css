@@ -106,6 +106,7 @@ body.film #tools,body.ride #tools,body.film #starts,body.ride #starts{opacity:0;
   #time{grid-template-columns:42px 1fr;padding-top:18px;gap:2px 11px}#run{width:42px;height:42px}#time canvas{grid-column:1/-1;height:54px}#year b{font-size:22px}#year small{-webkit-line-clamp:1}
   #starts{flex-direction:row;overflow-x:auto;gap:7px;margin:9px calc(-1*var(--pad)) 0;padding:2px var(--pad) 6px;scrollbar-width:none}#starts::-webkit-scrollbar{display:none}#starts button{flex:none;padding:7px 13px 7px 9px;background:var(--glass);border:1px solid var(--line);border-radius:20px;font-size:15px}
   #tools,body.carded #tools{bottom:142px;right:var(--pad)}body.carded #time{display:none}#foot{top:auto;bottom:128px;right:auto;left:var(--pad)}#credit{display:none}
+  body:has(#film:not([hidden]),#ride:not([hidden])) #foot{top:102px;bottom:auto;font-size:12px}body:has(#film:not([hidden]),#ride:not([hidden])) #about{display:none}body:has(#film:not([hidden]),#ride:not([hidden])) #credit{display:block;text-align:left}#foot{max-width:80vw}
   #film,#ride{padding:90px var(--pad) calc(12px + env(safe-area-inset-bottom))}body.carded #film,body.carded #ride{right:0;visibility:hidden}.cap h2{font-size:25px}.cap .say{font-size:17px}.cap .date{font-size:16px}.reel{gap:2px;margin-top:10px}.reel ol{margin:0 4px;gap:3px}
   #ride{grid-template-columns:1fr}.dials{gap:14px;margin-top:10px}.dials dd{font-size:18px}#ride .dials div{min-width:0}#ride .dials div:last-child{min-width:0}
 }
