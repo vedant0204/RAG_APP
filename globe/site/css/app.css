@@ -92,7 +92,7 @@ body.carded #film,body.carded #ride{right:392px;padding-inline:var(--pad)}
 .reel b{font-weight:600;font-size:18px;padding:0 6px}.reel input{flex:1;min-width:40px;accent-color:#ffd68c;height:30px}
 #ride{display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 30px}#ride .reel{grid-column:1/-1}.dials{display:flex;gap:28px;margin:0}.dials div{display:grid}.dials dt{font-size:14.5px}.dials dd{text-align:left;font-size:25px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}#ride .dials div{min-width:104px}#ride .dials div:last-child{min-width:215px}
 #about{white-space:nowrap}#credit{text-align:right;text-wrap:balance}
-body.low #starts{opacity:0;visibility:hidden}
+body.low #starts,body.then #starts{opacity:0;visibility:hidden}
 body.film #tools,body.ride #tools,body.film #starts,body.ride #starts{opacity:0;visibility:hidden}
 
 @media (max-width:860px){

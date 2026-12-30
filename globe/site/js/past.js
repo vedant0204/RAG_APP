@@ -88,10 +88,16 @@ export class Past {
   #dates(i) { const s = this.map.states[i], d = this.map.dates[`${s[0]}|${s[1] || s[0]}`], a = this.map.span[i]; return d || a; }
   /** The states of the current year with a place for the name, largest first. */
   names() {
-    const y = this.want; if (y === null) return []; if (this.namesOf === y) return this.named; const M = this.map, out = [], all = [];
+    const y = this.want; if (y === null) return this.#lands(); if (this.namesOf === y) return this.named; const M = this.map, out = [], all = [];
     for (const r of M.wholes) if (r[1] <= y && y <= r[2] && r[7]) all.push(["w" + r[0], r]); for (const r of this.#rows(y)) all.push([r[0], r]);
     for (const [id, r] of all) { const s = M.states[r[0]], [from, to] = this.#dates(r[0]); if (all.some((q) => q[1] !== r && typeof q[0] === "string" && M.states[q[1][0]][0] === s[0] && r[5] <= q[1][5])) continue; out.push({ name: this.#say(s[0], y), at: [r[3], r[4]], km: r[5], id, from, to, wiki: s[1] || s[0], ink: M.inks[s[3]], km2: r[6] * 1000 }); }
     this.namesOf = y; return (this.named = out.sort((a, b) => b.km - a.km));
+  }
+  /** Lands of deep time, moved with their plates. */
+  #lands() {
+    const y = this.year, out = []; if (y === null || y > -3e6) return out;
+    for (const [i, p] of (this.deep?.places || []).entries()) { const w = p.way, n = w.length; if (y < p.from || y > p.to || !n) continue; let k = 0; while (k < n - 2 && w[k + 1][0] <= y) k++; const a = w[k], b = w[Math.min(k + 1, n - 1)], t = b[0] > a[0] ? clamp((y - a[0]) / (b[0] - a[0]), 0, 1) : 0; out.push({ name: p.name, at: [mix(a[1], b[1], t), wrap(a[2] + wrap(b[2] - a[2]) * t)], km: p.km, id: "land" + i, from: p.from, to: p.to, wiki: p.wiki, ink: [230, 236, 240] }); }
+    return out.sort((a, b) => b.km - a.km);
   }
   /** Which state held this place in the current year. */
   at(lat, lon) {

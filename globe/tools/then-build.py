@@ -73,6 +73,7 @@ def when(e, sort):
     elif sort == "spaceflight": a = best(e, "launched") or best(e, "at") or best(e, "start")
     elif sort == "shipwreck" and set(GROUP.get(e, [])) & {"sunk", "shipwreck"} and not best(e, "at"):
         s = [x for x in SHIPS.get(e, {}).get("did", []) if x[0] in ("Q906512", "Q30880545", "Q2620513") and x[1]]; a = day(s[0][1], int(s[0][2]), s[0][3]) if s else best(e, "gone")
+    elif sort in ("election", "referendum"): a = best(e, "at") or best(e, "end") or best(e, "start")
     else: a = best(e, "at") or best(e, "start"); s = best(e, "start"); f = best(e, "end"); a, b = (s, f) if s and (f or best(e, "at") is None) else (a, None)
     box = dates(boxed(r, "date", "dates", "local date", "launch date", "date signed", "signed", "opened" if sort == "building" else "date")) if r else []; ys = years(t) if t else set(); bys = years(boxed(r, "date", "dates", "local date", "launch date", "date signed", "signed")) if r else set()
     if not a:
@@ -178,7 +179,7 @@ def where(e, sort):
             i = country(at); known = flat((TEXT.get(e) or {}).get("text", "") + " " + boxed(TEXT.get(e), "location", "areas affected", "epicenter", "epicentre"))
             if art and km(at, art) < 60 or loc and any(km(at, W[q]["at"]) < 300 for q in loc) or i >= 0 and flat(NAME[i]) in known or "gibraltar" in known or sort in ("nuclear test", "earthquake"): return at, size(loc[0]) > 0 if loc else False, "own"
             fix = next((W[q]["at"] for q in loc if min(far(W[q]["at"], i) for i in nat) < 1), None); note["place outside its country" + (", moved to its town" if fix else ", dropped")] += 1; show["outside"].append((D[e].get("wiki"), at, [NAME[i] for i in nat], fix)); return (fix, True, "town") if fix else None
-        rough = sort in ("war", "campaign", "conflict", "genocide", "famine", "heat wave") or any(km(at, W[c]["at"]) < 25 for q in p.get("P17", []) for c in [q] if W.get(c, {}).get("at")); return at, rough, "own"
+        rough = sort in ("war", "campaign", "conflict", "genocide", "famine", "heat wave") or any(km(at, W[c]["at"]) < 3 for q in p.get("P17", []) for c in [q] if W.get(c, {}).get("at")); return at, rough, "own"
     if loc: loc.sort(key=lambda q: (size(q), -W[q].get("s", 0))); q = loc[0]; z = size(q); return (W[q]["at"], z > 0 or sort in ("war", "campaign", "battle", "siege") and z > 0 or sort in ("war", "campaign", "conflict", "genocide", "famine", "epidemic", "storm", "flood"), "town") if z < 2 or sort in WIDE_KIND or sort in ("earthquake", "disaster", "event", "conference", "attack", "massacre") and z < 2 else None
     town = [q for q in p.get("P131", []) if W.get(q, {}).get("at") and size(q) < 2]
     if town and sort not in ("war", "campaign"): return W[town[0]]["at"], size(town[0]) > 0, "town"
@@ -208,7 +209,9 @@ def byhand():
     out = []
     for part in more.PARTS:
         for l in part.strip().split("\n"):
-            b = l.split(" | "); x = {"page": b[0].strip()} | dict(f.split("=", 1) for f in (b[1].strip().split(" ; ") if len(b) > 1 else []) if f.strip()); x = {k.strip(): v.strip() for k, v in x.items()}; x["id"] = TITLES[x["page"]]["id"]; out.append(x)
+            b = l.split(" | "); x = {"page": b[0].strip()} | dict(f.split("=", 1) for f in (b[1].strip().split(" ; ") if len(b) > 1 else []) if f.strip()); x = {k.strip(): v.strip() for k, v in x.items()}; 
+            if x["page"] not in TITLES or not TITLES[x["page"]]["id"] or x.get("p") and x["p"] not in TITLES: print("not looked up yet:", x["page"]); continue
+            x["id"] = TITLES[x["page"]]["id"]; out.append(x)
     return out
 def written(d):
     """A date from the list: 1853-04-16, -261, 1632/1653, ~1450"""
@@ -239,6 +242,9 @@ def sentences(t):
         out.append(t[start:m.end()].strip()); start = m.end()
     if t[start:].strip(): out.append(t[start:].strip())
     return out
+def unhat(t, title):
+    """The dataset puts a second name from the box in front of the text: 'Toyohara Yuzhno-Sakhalinsk is a city'."""
+    i = t.find(title); j = i - 4 if i >= 4 and t[i - 4:i] in ("The ", "the ") else i; head = t[:max(j, 0)].strip(); return t[j:] if 0 < j <= 90 and head and not re.search(r"[.,:]|\b(?:is|was|were|are|and|by|when|after|during)\b", head) and all(w[0].isupper() or w[0].isdigit() or not w[0].isascii() or w in ("of", "the", "in", "de", "at") for w in head.split()) and not re.match(r"(?:The|On|In|A|An|At|During|After)\b", head) else t
 def lead(t, room=330):
     ss = sentences(strip(t.split("\n")[0] if len(t.split("\n")[0]) > 60 else t.replace("\n", " ")))
     if not ss: return ""
@@ -263,13 +269,14 @@ def main():
         if not wiki or re.match(r"(List|Lists|Timeline|Outline|Index|Bibliography|Category|Casualties|Order of battle|Aftermath|Media|Reactions) (of|in|to) |.* order of battle$|.*\b(squads|medal table|qualification)\b", wiki): lost["no article or a list"] += 1; continue
         if not x and s < min(FLOOR.get(k, 5), 5 if k not in FLOOR else 99): lost["too few languages"] += 1; continue
         if e not in TEXT and s >= 8: need.append((s, e, wiki))
+        if k == "spaceflight" and not x and re.search(r"\b(?:proposed|cancell?ed|planned|will be|is expected|scheduled to)\b", TEXT.get(e, {}).get("text", "")[:260]): lost["never flew"] += 1; continue
         w = when(e, k)
         if not w: lost["no date, or the article does not know it"] += 1; x and show["hand"].append((x["page"], "no date")); continue
         a, b, how = w
         if how == "unread" and not x: lost["article not read"] += 1; continue
         if how == "unsure" and not x: lost["date not in the article"] += 1; show["unsure"].append((wiki, a)); continue
         if a[0] > 2026 or (a[0] < -4500 and k != "founding"): lost["odd year"] += 1; continue
-        recs[e] = {"id": e, "q": e, "t": x.get("t", title(e)) if x else title(e), "k": k, "a": a, "b": b, "s": s, "wiki": TEXT[e]["wiki"] if e in TEXT else wiki, "hand": bool(x), "more": (x or {}).get("w", ""), "x": x, "how": how}
+        recs[e] = {"id": e, "q": e, "t": x.get("t", title(e)) if x else title(e), "k": k, "a": a, "b": b, "s": s, "wiki": TEXT[e]["wiki"] if e in TEXT else wiki, "hand": bool(x), "more": (x or {}).get("w", ""), "x": x, "how": how, "open": k in ("war", "conflict", "campaign", "rebellion", "protest") and not b and not best(e, "at") and not best(e, "end") and best(e, "start") is not None}
     # places; a war without one stands where its best known battle was
     kids = collections.defaultdict(list); names = {flat(r["wiki"]): e for e, r in recs.items()} | {flat(D[e].get("name") or "~"): e for e in recs}
     for e, r in recs.items():
@@ -280,7 +287,7 @@ def main():
         long = lambda q: value(recs[q]["b"] or recs[q]["a"]) - value(recs[q]["a"]); up = [q for q in up if long(q) >= long(e) and not (long(q) == long(e) and recs[q]["s"] <= r["s"])]
         if up: up.sort(key=lambda q: (recs[q]["k"] != "war", long(q))); r["up"] = up[0]; kids[up[0]].append(e)
     for e in list(recs):
-        r = recs[e]; x = r["x"]; p = (x or {}).get("p") or more.AT.get((x or {}).get("page")); w = None
+        r = recs[e]; x = r["x"]; p = (x or {}).get("p") or more.AT.get((x or {}).get("page")); p = p if p in TITLES else None; w = None
         if p and (TITLES[p]["at"] and TITLES[p]["at"][1] is not None or W.get(TITLES[p]["id"], {}).get("at")): r["at"] = TITLES[p]["at"] or W[TITLES[p]["id"]]["at"]; r["rough"] = r["k"] in ("war",) or size(TITLES[p]["id"]) == 2; r["how2"] = "hand"; continue
         w = where(e, r["k"])
         if w: r["at"], r["rough"], r["how2"] = w
@@ -296,7 +303,7 @@ def main():
         lost["no place"] += 1; r["x"] and show["hand"].append((r["wiki"], "no place")); del recs[e]
     for x in hand:  # firsts and foundings that have no event of their own
         if "t" not in x and "d" not in x: continue
-        q = x["id"]; p = TITLES[x.get("p") or more.AT.get(x["page"]) or x["page"]]; at = p["at"] if p["at"] and p["at"][0] is not None else W.get(p["id"], {}).get("at") or (P.get(q, {}).get("at") or [[None]])[0][:2]
+        q = x["id"]; p = TITLES.get(x.get("p") or more.AT.get(x["page"]) or x["page"]) or TITLES[x["page"]]; at = p["at"] if p["at"] and p["at"][0] is not None else W.get(p["id"], {}).get("at") or (P.get(q, {}).get("at") or [[None]])[0][:2]
         if not at or at[0] is None:
             if "d" not in x and q in recs: recs[q]["t"] = x.get("t", recs[q]["t"]); recs[q]["more"] += " " + x.get("w", ""); recs[q]["hand"] = True; recs[q]["k"] = x.get("k", recs[q]["k"]); continue
             if q in GROUP and "d" not in x: at = (where(q, x.get("k", "event")) or [None])[0]
@@ -328,4 +335,38 @@ def main():
     print(len(recs), "events;", dict(lost)); print(dict(note)); need.sort(reverse=True); (RAW / "need.json").write_text(json.dumps([n for n in need if n[1] not in TEXT])); print(len(need), "articles with 8 languages or more not read yet")
     print(collections.Counter(r["k"] for r in recs.values()).most_common()); print(collections.Counter(r["con"] for r in recs.values()).most_common()); print(sorted(collections.Counter(max(-30, cent(r["a"][0])) for r in recs.values()).items())); print(collections.Counter(r["how2"] for r in recs.values()), sum(r["rough"] for r in recs.values()), "rough"); print("South Asia", sum(NAME[r["c"]] in SOUTH for r in recs.values() if r["c"] >= 0))
     return recs, kids
-if __name__ == "__main__": main()
+# ---- the small files ----
+def code(d):
+    y, m, dd, how = d; m = {"decade": 13, "century": 14, "about": 15}.get(how, m); dd = 0 if m > 12 else dd; return (1 if y > 0 else -1) * (abs(y) * 10000 + m * 100 + dd)
+def whole(x):
+    """A hand-made entry speaks of one moment in a long article: the sentence that names its year is the one to show."""
+    y = str(abs(x["a"][0])); t = TEXT.get(x["q"], {}).get("text", ""); ss = sentences(strip(t)); hit = [s for s in ss if re.search(rf"\b{y}\b", s) and len(s) < 420]; return hit[0] if hit else lead(t)
+def pack(recs, most=18500):
+    order = sorted(recs, key=lambda e: -recs[e]["w"])[:most]; at = {e: i for i, e in enumerate(order)}; top = math.log(1 + recs[order[0]]["w"]); kinds = sorted({recs[e]["k"] for e in order}); lands = sorted({NAME[recs[e]["c"]] for e in order if recs[e]["c"] >= 0})
+    I = dict(kinds=kinds, lands=lands, q=[], t=[], d=[], e={}, a=[], o=[], k="", r="", c=[], p={}, s=[], w=[], f=[]); say = {}
+    for i, e in enumerate(order):
+        r = recs[e]; I["q"].append(int(e[1:]) if re.fullmatch(r"Q\d+", e) else e); I["t"].append(r["t"]); I["d"].append(code(r["a"]))
+        if r["b"] and code(r["b"]) != code(r["a"]): I["e"][i] = code(r["b"])
+        I["a"].append(round(r["at"][0] * 1000)); I["o"].append(round(r["at"][1] * 1000)); I["k"] += chr(48 + kinds.index(r["k"])); I["r"] += str((1 if r["rough"] else 0) + (2 if r.get("open") and not r["b"] else 0)); I["c"].append(lands.index(NAME[r["c"]]) if r["c"] >= 0 else -1); I["s"].append(round(100 * math.log(1 + r["w"]) / top))
+        up = r.get("up"); seen = {e}
+        while up and up not in at and up in recs and up not in seen: seen.add(up); up = recs[up].get("up")
+        if up in at and at[up] != i: I["p"][i] = at[up]
+        pr = P.get(r["q"], {}); have = set(words(r["t"])); more_w = []; room = 110 if r["w"] > 40 else 60 if r["w"] > 14 else 34
+        who = [W.get(q, {}).get("name") or "" for q in pr.get("P276", [])[:2]] + ([D[q].get("name") or "" if q in D else W.get(q, {}).get("name") or "" for q in pr.get("P710", [])[:6]] if r["k"] in ("war", "conflict", "campaign", "treaty") else [])
+        for w in words(r["more"]) + [w for n in who for w in words(n)] + ([] if r.get("first") else [w for n in pr.get("also", []) if n.isascii() or r["w"] > 40 for w in words(n)]):
+            if w in have or len(w) < 2 or w in ("the", "of", "in", "and", "at", "on", "to", "de", "by", "for") or w == str(abs(r["a"][0])): continue
+            if room < len(w) and w not in words(r["more"]): continue
+            have.add(w); more_w.append(w); room -= len(w) + 1
+        I["w"].append(" ".join(more_w)); t = TEXT.get(r["q"], {}); s = (whole(r) if r.get("first") else lead(unhat(t.get("text", ""), title(r["q"])))) or (P.get(r["q"], {}).get("say") or D.get(r["q"], {}).get("say") or ""); say[i] = [s, r["wiki"]] if r["wiki"] != r["t"] else [s]
+    OUT.mkdir(parents=True, exist_ok=True); [f.unlink() for f in OUT.glob("*.json")]; dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")); size_ = lambda x: len(dump(x).encode()); part = {}; n = 0; got = 0
+    for i in sorted(say, key=lambda i: (abs(I["d"][i]) // 10000 * (1 if I["d"][i] > 0 else -1), i)):  # texts by period
+        z = size_(say[i]) + 9; y = recs[order[i]]["a"][0]
+        if got + z > 640000 and I["f"] and y != last: (OUT / f"{n}.json").write_text(dump(part)); n += 1; part = {}; got = 0
+        if not part: I["f"].append(y)
+        part[i] = say[i]; got += z; last = y
+    (OUT / f"{n}.json").write_text(dump(part)); (OUT / "index.json").write_text(dump(I)); fs = {f.name: f.stat().st_size for f in OUT.glob("*.json")}; print(len(order), "events packed;", fs, sum(fs.values())); print("no text:", sum(not v[0] for v in say.values()), "| parents:", len(I["p"]), "| rough:", I["r"].count("1") + I["r"].count("3"))
+def handcheck():
+    """Looks for the year of every hand-written date in the article it is taken from."""
+    full = load("full.json", {}); no = [(x["page"], x["d"]) for x in byhand() if "d" in x and not x["d"].startswith("~") and str(abs(written(x["d"])[0][0])) not in full.get(TITLES[x["page"]]["wiki"], "") + TEXT.get(x["id"], {}).get("text", "")]; print("hand-written dates whose year is not in the article:", no)
+if __name__ == "__main__": handcheck(); pack(main()[0])
+

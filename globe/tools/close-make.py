@@ -65,7 +65,7 @@ def draw(L, p, under):
         gap = None
         if m.mean() < .99999: print("   share with picture", round(float(m.mean()), 4)); L["_gap"] = round(float(1 - m.mean()), 4); gap = m if m.mean() < .9995 else None; a = fill(a, m)
         if L.get("grey"): g = a @ LUM; v = g[m]; lo, hi = np.percentile(v, [.5, 99.5]); g = np.clip((g - lo) / (hi - lo), 0, 1) ** L.get("ggamma", 1); a = np.repeat((g * .94 + .02)[..., None], 3, -1).astype(np.float32)
-        r = under and next((x for x in (at(u, b, W, H) for u in reversed(under)) if x is not None), None)
+        r = next((x for x in (at(u, b, W, H) for u in reversed(under)) if x is not None), None)
         if r is not None and not L.get("grey") and L.get("k", .7): a = match(a, m, r, *(L.get(q, v) for q, v in zip(("k", "local", "chroma"), (.35, .12, .3) if s in ("ign", "pnoa", "pdok", "gsi", "naip") else (.6, .2, .7))))
         if not L.get("grey"): a = levels(a, m)
         if L.get("sharp"): a = sharpen(a, 1, L["sharp"])

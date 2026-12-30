@@ -201,7 +201,7 @@ def shard(n):
 def wikitext():
     import concurrent.futures as cf
     with cf.ProcessPoolExecutor(3) as p: list(p.map(shard, range(86)))
-def latest():
+def latest(most=400):
     """What the snapshot does not have: the whole article behind every date in then-more.py, and the first lines of articles the snapshot lacks (need.json, written by then-build.py)."""
     import importlib.util; sp = importlib.util.spec_from_file_location("more", pathlib.Path(__file__).with_name("then-more.py")); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); T = load("titles.json", {})
     pages = sorted({T[l.split(" | ")[0].strip()]["wiki"] for part in m.PARTS for l in part.strip().split("\n") if re.search(r"\bd=", l)}); full = load("full.json", {}); todo = [p for p in pages if p not in full]; print(len(todo), "whole articles to read")
@@ -215,7 +215,7 @@ def latest():
             if not more: break
             time.sleep(2)
         save("full.json", full); time.sleep(2)
-    got = load("latest.json", {}); need = [n for n in load("need.json", []) if n[1] not in got][:int(sys.argv[2]) if len(sys.argv) > 2 else 400]; print(len(need), "first lines to read")
+    got = load("latest.json", {}); need = [n for n in load("need.json", []) if n[1] not in got][:int(most)]; print(len(need), "first lines to read")
     for n in range(0, len(need), 20):
         part = need[n:n + 20]; q = {"titles": "|".join(x[2] for x in part), "redirects": "1", "prop": "extracts|description", "exintro": "1", "explaintext": "1", "exlimit": "max"}; more = {}; pages = {}; to = {}
         while True:
