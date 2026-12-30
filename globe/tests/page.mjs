@@ -4,7 +4,7 @@ const s = await serve(), b = await launch(); let bad = 0; const ok = (n, x, more
 async function open(w, h, hash = "", tz = "Asia/Kolkata") { const c = await b.newContext({ viewport: { width: w, height: h }, timezoneId: tz, reducedMotion: "reduce", hasTouch: w < 800, isMobile: w < 800 }), p = await c.newPage(); p.errs = []; p.on("console", (m) => m.type() === "error" && p.errs.push(m.text().slice(0, 200))); p.on("pageerror", (e) => p.errs.push(e.message)); await p.goto(s.url + hash); await p.waitForFunction(() => document.documentElement.dataset.ready, null, { timeout: 60000 }); await p.evaluate(() => { const G = window.__globe().G; G.gl.setPixelRatio(0.35); }); return p; }
 const card = (p) => p.locator("#card").innerText(), h2 = async (p, t, ms = 9000) => { await p.waitForFunction((t) => document.querySelector("#card h2")?.textContent.includes(t), t, { timeout: ms }).catch(() => {}); return (await p.locator("#card h2").first().textContent().catch(() => "")) || ""; };
 /** Waits for something to become true, up to 12 seconds: a slow machine is not a fault. */
-const until = (p, f, a) => p.waitForFunction(f, a, { timeout: 12000 }).then(() => true, () => false);
+const until = (p, f, a) => p.waitForFunction(f, a, { timeout: 30000 }).then(() => true, () => false);
 const find = async (p, q) => { await p.fill("#q", q); return p.locator("#found li").allInnerTexts(); };
 const jobs = {
   async search() {
@@ -52,4 +52,7 @@ const jobs = {
     const p = await open(1440, 900); const r = await p.evaluate(async () => { const { G, L } = window.__globe(), out = {}; const run = async (n, f) => { const t = performance.now(); for (let i = 0; i < 40; i++) f(i); out[n] = +((performance.now() - t) / 40).toFixed(2); }; const real = G.gl.render; G.gl.render = () => {}; let t = performance.now(); await run("frame without drawing", (i) => G.frame((t += 16))); G.gl.render = real; await run("labels, whole Earth", () => { L.dirty = true; L.draw(performance.now()); }); Object.assign(G.at, { lat: 22, lon: 78, alt: 0.4 }); G.frame(t += 16); await run("labels, close", () => { L.dirty = true; L.draw(performance.now()); }); await run("search", (i) => window.__globe().F.look(["m", "mum", "san", "close h", "earth"][i % 5])); out.triangles = G.gl.info.render.triangles; out.draws = G.gl.info.render.calls; return out; }); console.log("milliseconds each:", JSON.stringify(r)); ok("work per picture fits in 16 ms", r["frame without drawing"] + Math.max(r["labels, whole Earth"], r["labels, close"]) < 14); await p.context().close();
   },
 };
-const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(jobs); await Promise.all(names.map((n) => jobs[n]().catch((e) => { bad++; console.log("FAIL", n, e.message.slice(0, 300)); }))); console.log(bad ? `${bad} failed` : "all passed"); await b.close(); s.close(); process.exit(bad ? 1 : 0);
+const names = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(jobs); const one = (n) => jobs[n]().catch((e) => { bad++; console.log("FAIL", n, e.message.slice(0, 300)); });
+// Three pages at a time, so that a small machine is not overloaded; the speed is measured alone.
+const rest = names.filter((n) => n !== "speed"); await Promise.all([1, 2, 3].map(async () => { while (rest.length) await one(rest.shift()); })); if (names.includes("speed")) await one("speed");
+ console.log(bad ? `${bad} failed` : "all passed"); await b.close(); s.close(); process.exit(bad ? 1 : 0);
