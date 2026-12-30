@@ -115,7 +115,7 @@ export class Traffic {
   frame(now, dt) {
     const G = this.G, alt = G.at.alt, k = this.strength; if (G.pos && G.pos !== this.src) this.#fleet(); if (G.boats) G.boats.visible = false; if (!this.sheet) return;
     const high = smooth(0.0012, 0.004, alt), e = G.still ? 1 : 1 - Math.exp(-6 * dt); for (const w of ["planes", "ships"]) { const to = this.shown[w] ? k * high : 0; this.level[w] = Math.abs(to - this.level[w]) < 0.004 ? to : mix(this.level[w], to, e); }
-    const pace = this.pace ?? (G.still ? 1 : clamp(alt * 22, 1, 75)); this.time += dt * pace; this.seaTime = Math.min(1200, (this.seaTime || 0) + dt * pace);
+    const pace = this.pace ?? (G.still ? 1 : clamp(alt * 230, 1, 800)), slow = this.pace ?? (G.still ? 1 : clamp(alt * 22, 1, 75)); this.time += dt * pace; this.seaTime = Math.min(1200, (this.seaTime || 0) + dt * slow);
     const near = 1 - smooth(0.03, 0.9, alt), view = (0.5 * G.h) / Math.tan((G.cam.fov * RAD) / 2), small = G.small ? 0.92 : 1;
     for (const [m, w] of [[this.planes, "planes"], [this.fleet, "ships"], [this.real, "ships"]]) {
       if (!m) continue; m.visible = this.level[w] > 0.004; if (!m.visible) continue; const u = m.material.uniforms, plane = w === "planes"; u.eye.value.copy(G.cam.position); u.view.value = view; u.alpha.value = this.level[w]; u.base.value = (plane ? mix(15.5, 25, near) : mix(21, 31, near)) * small; u.room.value = plane ? mix(25, 36, near) : mix(24, 36, near); u.lift.value = plane ? 1 + mix(0.0018, 0.0035, 1 - near) : 1 + mix(0.0001, 0.0016, 1 - near); u.real.value = (plane ? 0.05 : 0.2) / R_KM;

@@ -111,7 +111,7 @@ class Route extends Thing {
   }
   late(c, V, now, words) {
     const { way, a } = this; let at = way.km * this.u, seen = a; if (this.done && this.x.loop && !this.still) { const T = 9000; at = way.km * ((this.age * 1000) % T) / T; seen *= smooth(0, 0.05, at / way.km) * (1 - smooth(0.95, 1, at / way.km)); } else if (this.done && !this.stays) seen *= 1 - smooth(0, 0.7, this.after);
-    if (this.by === "rocket" && !this.done) seen *= 1; way.point(at); const size = this.P.G.small ? 24 : 29; let ok = false; if (seen > 0.01) { if (this.by === "shell") { if ((ok = V.at(...way.o))) { light(c, this.ink, V.x, V.y, 12, seen); c.globalAlpha = seen; c.fillStyle = "#fff"; c.beginPath(); c.arc(V.x, V.y, 1.8, 0, 7); c.fill(); } } else ok = lay(c, V, this.form, way, size, this.ink, seen * (this.done && this.stays ? 0.9 : 1), this.P.G); }
+    if (this.by === "rocket" && !this.done) seen *= 1; way.point(at); const size = (this.x.size || 29) * (this.P.G.small ? 0.83 : 1); let ok = false; if (seen > 0.01) { if (this.by === "shell") { if ((ok = V.at(...way.o))) { light(c, this.ink, V.x, V.y, 12, seen); c.globalAlpha = seen; c.fillStyle = "#fff"; c.beginPath(); c.arc(V.x, V.y, 1.8, 0, 7); c.fill(); } } else ok = lay(c, V, this.form, way, size, this.ink, seen * (this.done && this.stays ? 0.9 : 1), this.P.G); }
     if (ok) { this.hx = V.x; this.hy = V.y; this.hr = 16; words.block(V.x - 11, V.y - 11, V.x + 11, V.y + 11); if (this.label) { this.w.key = this.done ? 0 : 40; this.w.ask(V.x, V.y, size * 0.55 + 3, a); } }
     else { this.hr = 0; if (this.label) { const m = this.middle(V); if (m) { this.w.key = -20; this.w.ask(V.x, V.y, 8, a * 0.85); this.hx = V.x; this.hy = V.y; this.hr = 10; } } } c.globalAlpha = 1;
   }

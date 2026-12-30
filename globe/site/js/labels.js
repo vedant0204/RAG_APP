@@ -6,7 +6,7 @@ export const shown = (n) => ({ "Bab el-Mandeb Strait": "Bab el-Mandeb", "Oresund
 export const the = (n) => (n.startsWith("Bab") ? "" : "the ") + shown(n);
 
 export class Labels {
-  constructor(canvas, globe, { countries, cities, seas, gates }) {
+  constructor(canvas, globe, { countries, cities, seas, gates, states = [], rivers = [] }) { this.states = states; this.rivers = rivers;
     Object.assign(this, { canvas, globe, countries, cities, seas, gates }); this.ctx = canvas.getContext("2d"); this.live = new Map(); this.hits = []; this.pins = []; this.showPins = true; this.closed = []; this.width = new Map(); this.picked = -1;
     const n = cities.name.length; this.p = new Float32Array(n * 3); this.cells = new Map(); for (let i = 0; i < n; i++) { const la = cities.lat[i] / 1e3, lo = cities.lon[i] / 1e3; this.p.set(vec(la, lo, 1.0005), 3 * i); const k = Math.floor((la + 90) / 10) * 36 + Math.floor((lo + 180) / 10); let c = this.cells.get(k); if (!c) this.cells.set(k, (c = { mid: vec(Math.floor(la / 10) * 10 + 5, Math.floor(lo / 10) * 10 + 5), list: [] })); c.list.push(i); }
     this.cp = countries.map((c) => vec(...c.at)); this.sp = seas.map((s) => vec(s[1], s[2])); this.gp = gates.map((g) => vec(g.lat, g.lon, 1.0015));
@@ -31,6 +31,9 @@ export class Labels {
     if (now0) this.gates.forEach((r, i) => { const big = MAJOR.has(r.name), shut = this.closed.includes(r.name); if (z < (shut ? 0 : big ? 2.6 : 4.4)) return; add("g" + i, this.gp[i], shown(r.name), { kind: "gate", prio: shut ? 200 : 90 + (big ? 5 : 0), font: `500 ${big ? 13.5 : 13}px ${FONT}`, ink: shut ? "255,110,88" : "165,222,240", go: { type: "gate", name: r.name }, mark: "gate", shut }); });
     // countries
     if (now0 && z < 6.8) this.countries.forEach((r, i) => { if (!r.pop && r.rank > 4) return; const need = r.rank + (this.quiet ? 0.75 : 0.1); if (z < need) return; const size = clamp(11.5 + (z - need) * 1.7, 12, 18); add("c" + i, this.cp[i], r.short.length > 14 && r.name.length > r.short.length ? r.short : r.name, { kind: "country", prio: 70 - r.rank * 4, font: `600 ${Math.round(size)}px ${FONT}`, ink: i === this.picked ? "255,255,255" : "228,236,241", alpha: i === this.picked ? 1 : 0.86 * (1 - clamp((z - 5.9) / 0.9, 0, 1)), go: { type: "country", id: i } }); });
+    // states and provinces, where the name fits into them; and the great rivers
+    if (now0 && z > 3.9) { const e = g.eye, L = Math.hypot(...e), reach = Math.cos(Math.min(1.3, g.at.alt * 1.1 + 0.02)); for (let i = 0; i < this.states.length; i++) { const r = this.states[i], px = ((r[5] || 60) / 6371) * R; if (px < 62 || px > g.w * 1.3) continue; const p = (r.p ||= vec(r[2], r[3], 1.001)); if ((p[0] * e[0] + p[1] * e[1] + p[2] * e[2]) / L < reach) continue; if (px < this.measure(r[0], `600 13px ${FONT}`) * 0.8) continue; add("q" + i, p, r[0], { kind: "country", prio: 58 + Math.log10(r[5] + 1), font: `600 13px ${FONT}`, ink: "196,210,222", alpha: 0.92, go: { type: "state", id: i } }); } }
+    if (!era?.deep) this.rivers.forEach((r, i) => { if (z < 3.1 + r[1] * 0.36 || z > 8) return; add("r" + i, (r.p ||= vec(r[2], r[3], 1.001)), r[0], { kind: "sea", prio: 34 - r[1], font: `italic 400 13px ${FONT}`, ink: "128,186,240", alpha: 0.85 }); });
     // seas
     if (!era?.deep) this.seas.forEach((r, i) => { const px = r[4] * R * RAD, w = this.measure(r[0], `400 14px ${FONT}`); if (px < w * 1.25 || px > w * 26) return; add("s" + i, this.sp[i], r[0], { kind: "sea", prio: 30, font: `400 14px ${FONT}`, ink: "128,176,206", alpha: 0.75, go: { type: "sea", id: i } }); });
     // cities

@@ -14,7 +14,7 @@ A globe of the real Earth that goes to any place and any time. Type a place, a y
 - **Time line.** 500 million years: moving continents, ice ages, 508 maps of old borders from 3400 BC to today, city sizes, and what happened in each year.
 - **Stories.** 14 events told step by step on the globe, with routes, times and sources: Hiroshima, Nagasaki, D-Day, Stalingrad, Pearl Harbor, the 1971 war, Operation Sindoor, Apollo 11, the Titanic and others. Where accounts differ, both are shown.
 - **The real Earth on 14 days.** Whole-globe satellite pictures of the day itself, such as 11 September 2001 or the day before Hurricane Katrina reached New Orleans.
-- **Close-ups.** Satellite and aeroplane pictures of 47 places, some from 1945 to 1947, with 3D buildings in 19 of them.
+- **Close-ups.** Satellite and aeroplane pictures of 49 places, some from 1945 to 1947, with 3D buildings in 19 of them.
 - **Flights.** Type "Mumbai to Greece" and ride along, from runway to runway.
 - **Planes and ships.** 4,343 real flights at one saved moment. Ships are drawn from yearly trade.
 - **Downstream.** Close one or more of 28 sea routes. Every cargo looks for another way, and each country shows what it loses, when, and who else sells it.
@@ -39,7 +39,7 @@ The page says this itself, under "What is real here".
 - **Estimated:** old borders, city sizes, heights of most buildings, the path of each cargo. Dates and places of events come from Wikidata. In a check of 45 random events, about 4 were wrong.
 - **Drawn:** explosions, armies and vehicles in the stories, the stages and crowd at Rolling Loud, the colours of the Earth millions of years ago, and the path of a flight you ride.
 
-Not live: the planes are a snapshot, and only the 47 places are sharp when you come close.
+Not live: the planes are a snapshot, and only the 49 places are sharp when you come close.
 
 ## How it is built
 

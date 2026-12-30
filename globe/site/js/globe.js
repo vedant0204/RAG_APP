@@ -78,7 +78,7 @@ export class Globe extends EventTarget {
     this.mat = mat; this.earth = new T.Mesh(new T.SphereGeometry(1, 256, 128), mat(day, new T.Vector4(0, 0, 1, 1))); this.scene.add(this.earth);
     const air = new T.Mesh(new T.SphereGeometry(1.14, 128, 64), new T.ShaderMaterial({ vertexShader: AIR_V, fragmentShader: AIR_F, uniforms: this.u, side: T.BackSide, blending: T.AdditiveBlending, transparent: true, depthWrite: false })); air.renderOrder = -1; this.scene.add(air);
     const thin = (g, ink) => { const m = new T.LineSegments(g, new T.ShaderMaterial({ vertexShader: THIN_V, fragmentShader: THIN_F, uniforms: { ink: { value: new T.Color(...ink) }, power: { value: 0 } }, transparent: true, blending: T.AdditiveBlending, depthWrite: false })); m.renderOrder = 3; m.frustumCulled = false; this.scene.add(m); return m; };
-    this.coast = thin(coast, [0.62, 0.80, 0.88]); this.border = thin(border, [0.86, 0.90, 0.95]);
+    this.thin = thin; this.coast = thin(coast, [0.62, 0.80, 0.88]); this.border = thin(border, [0.86, 0.90, 0.95]);
     const c = document.createElement("canvas"); c.width = where.image.width; c.height = where.image.height; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(where.image, 0, 0); const px = x.getImageData(0, 0, c.width, c.height).data; this.map = { w: c.width, h: c.height, id: new Uint8Array(c.width * c.height) }; for (let i = 0; i < this.map.id.length; i++) this.map.id[i] = px[4 * i];
     this.#stars(); fetch(url("data/sharp.json")).then((r) => r.json()).then((x) => (this.sharp = new Set(x))).catch(() => {});
     this.ground = new Ground(this, this.options); this.u.haze = this.ground.u.hor; this.ground.load(); return this;
@@ -120,7 +120,7 @@ export class Globe extends EventTarget {
     this.ships.forEach((h, n) => {
       const go = days * speed * (h.on.km < 2500 ? 0.7 : 1);
       if (h.state === 2) return; // gone: arrived, and none follow
-      if (blocked && h.stop >= 0 && h.state === 0) { h.state = h.x > h.stop ? 3 : h.w2 ? (h.x <= h.fork ? 4 : 5) : 1; if (h.state === 4) { h.on = h.w2; h.i = 0; } }
+      if (blocked && h.stop >= 0 && h.state === 0) { h.state = h.x > h.stop ? 3 : h.w2 ? (h.x <= h.fork ? 4 : 5) : 1; if (h.state === 4) { h.on = h.w2; h.i = 0; } if (h.state === 1) h.x = Math.max(h.x, Math.max(0, h.stop - 30 - h.hold) - Math.random() * 380); }
       if (h.state === 1) { const end = Math.max(0, h.stop - 30 - h.hold); if (h.x < end) h.x = Math.min(end, h.x + go); } // waits outside the closed strait
       else if (h.state === 5) { h.x -= go; if (h.x <= h.fork) { h.state = 4; h.on = h.w2; h.i = 0; } } // turns back to the fork, then takes the long way
       else { h.x += go; if (h.x >= h.on.km) { if (h.state === 3) { if (h.w2) { h.state = 4; h.on = h.w2; h.x = 0; h.i = 0; } else { h.state = 2; C[4 * n + 3] = 0; return; } } else { h.x %= h.on.km; h.i = 0; } } }
@@ -135,7 +135,7 @@ export class Globe extends EventTarget {
   lights(values) { this.keepTo.fill(1); if (values) for (const [i, v] of values) this.keepTo[i + 1] = v; }
   pick(country) { this.focusTo.fill(0); if (country >= 0 && country < 254) this.focusTo[country + 1] = 1; }
   resize() {
-    const w = this.canvas.clientWidth || innerWidth, h = this.canvas.clientHeight || innerHeight; this.w = w; this.h = h; this.dpr = Math.min(devicePixelRatio || 1, this.small ? 2 : 2); this.gl.setPixelRatio(this.dpr); this.gl.setSize(w, h, false); this.cam.aspect = w / h; this.web?.material.uniforms.size.value.set(w / 2, h / 2); for (const m of [this.sky, this.boats]) if (m) m.material.uniforms.dpr.value = this.dpr; this.moved = true;
+    const w = this.canvas.clientWidth || innerWidth, h = this.canvas.clientHeight || innerHeight; this.w = w; this.h = h; this.dpr = Math.max(0.6, Math.min(devicePixelRatio || 1, this.small ? 1.75 : 1.5) * (this.fineness ?? 1)); this.gl.setPixelRatio(this.dpr); this.gl.setSize(w, h, false); this.cam.aspect = w / h; this.web?.material.uniforms.size.value.set(w / 2, h / 2); for (const m of [this.sky, this.boats]) if (m) m.material.uniforms.dpr.value = this.dpr; this.moved = true;
     this.home = 3.05 * Math.max(1, (0.98 * h) / w); this.max = this.home * 1.6; if (!this.pose) this.#place(0);
   }
   // ---- the camera ----
@@ -262,7 +262,10 @@ export class Globe extends EventTarget {
   /** Four neighbours share one file; the last few files stay in memory. */
   async #tilePic(id) {
     const [d, k] = id.split("/"), [q, r] = k.split("_"), f = `img/${d}/p${q >> 1}_${r >> 1}.json`, P = (this.packs ||= new Map()); let p = P.get(f); P.delete(f); p ||= fetch(url(f)).then((x) => { if (!x.ok) throw new Error(f); return x.json(); }); P.set(f, p); while (P.size > (this.small ? 4 : 10)) P.delete(P.keys().next().value);
-    const t = await p.catch((e) => { P.delete(f); throw e; }); if (!t[k]) throw new Error(id); const u = URL.createObjectURL(new Blob([Uint8Array.from(atob(t[k]), (c) => c.charCodeAt(0))], { type: "image/webp" })); return new T.TextureLoader().loadAsync(u).finally(() => URL.revokeObjectURL(u));
+    const t = await p.catch((e) => { P.delete(f); throw e; }); if (!t[k]) throw new Error(id); const raw = atob(t[k]), b = new Uint8Array(raw.length); for (let i = 0; i < b.length; i++) b[i] = raw.charCodeAt(i); const file = new Blob([b], { type: "image/webp" });
+    // unpacked beside the drawing, and handed to the graphics card one picture at a time, so that the globe never stops while it sharpens
+    try { const x = new T.Texture(await createImageBitmap(file, { imageOrientation: "flipY", premultiplyAlpha: "none", colorSpaceConversion: "none" })); x.flipY = false; x.needsUpdate = true; await (this.turnOf = (this.turnOf || Promise.resolve()).then(() => new Promise((ok) => setTimeout(ok, 50)))); return x; } catch {}
+    const u = URL.createObjectURL(file); return new T.TextureLoader().loadAsync(u).finally(() => URL.revokeObjectURL(u));
   }
   /** Sharper pictures for what is on the screen: 22.5 degree squares first, then 11.25 degree ones where people live. */
   #tiles() {
@@ -305,7 +308,9 @@ export class Globe extends EventTarget {
       }
       this.#place(dt); if (this.blend) this.#set(this.#soft(this.pose, now));
     }
-    if (!this.earth) return; const t = this.time(); this.u.sun.value.set(...vec(...sunAt(t))); if (this.sky) this.sky.rotation.y = (-turn(t)) * RAD; const far = this.pose.E - 1;
+    if (!this.earth) return; const t = this.time(); { // from far away the side you look at lies in daylight; the moon button gives the night
+      const S = vec(...sunAt(t)), k = (this.fairNow = mix(this.fairNow ?? 1, this.fair === false ? 0 : 1, this.still ? 1 : 1 - Math.exp(-2.5 * dt))) * smooth(0.03, 0.12, a.alt); if (k > 0.002) { const [la, lo] = place(this.eye || vec(a.lat, a.lon)), F = vec(clamp(la * 0.5 + 14, -60, 60), wrap(lo - 34)); for (const i of [0, 1, 2]) S[i] = mix(S[i], F[i], k); const l = Math.hypot(...S) || 1; for (const i of [0, 1, 2]) S[i] /= l; } this.u.sun.value.set(...S); }
+    if (this.sky) this.sky.rotation.y = (-turn(t)) * RAD; const far = this.pose.E - 1;
     this.dark = this.still ? this.darkTo : Math.abs(this.darkTo - this.dark) < 0.002 ? this.darkTo : mix(this.dark, this.darkTo, 1 - Math.exp(-2.4 * dt)); this.u.dark.value = this.dark; const close = 1 - smooth(0.16, 0.95, a.alt); this.u.cloud.value = (1 - 0.94 * close) * (1 - this.dark) * smooth(0.01, 0.06, far); this.u.near.value = close;
     const s = dot(vec(a.lat, a.lon), [this.u.sun.value.x, this.u.sun.value.y, this.u.sun.value.z]); this.daylight = smooth(-0.14, 0.1, s) * (1 - this.dark); this.u.tint.value.setRGB(...tint(mix(s, Math.min(s, -0.35), this.dark)));
     let dirty = false; const f = this.still ? 1 : 1 - Math.exp(-3.2 * dt); for (let i = 0; i < 256; i++) { this.keep[i] = mix(this.keep[i], this.keepTo[i], f); this.focus[i] = mix(this.focus[i], this.focusTo[i], this.still ? 1 : 1 - Math.exp(-9 * dt)); const k = Math.round(this.keep[i] * 255), g = Math.round(this.focus[i] * 255); if (this.state[4 * i] !== k || this.state[4 * i + 1] !== g) { this.state[4 * i] = k; this.state[4 * i + 1] = g; dirty = true; } } if (dirty) this.stateT.needsUpdate = true;
@@ -313,6 +318,8 @@ export class Globe extends EventTarget {
     const glow = smooth(Math.log(60e3 / EARTH), Math.log(170e3 / EARTH), Math.log(far)); this.glow = glow;
     this.coast.material.uniforms.power.value = (mix(0.05, 0.34, close) + this.dark * 0.12) * (this.ground?.live ? smooth(Math.log(0.05), Math.log(0.13), Math.log(far)) : glow); this.border.material.uniforms.power.value = (mix(0.09, 0.30, close) + this.dark * 0.06) * glow; this.coast.visible = this.border.visible = glow > 0.004;
     if (close > 0.55 && !this.small && !this.fine) { this.fine = true; for (const [k, file] of [["coast", "coast_fine.json"], ["border", "border_fine.json"]]) this.#lines(file).then((g) => { this[k].geometry.dispose(); this[k].geometry = g; }).catch(() => {}); }
+    if (close > 0.12 && !this.inner) { this.inner = true; for (const [k, file, ink] of [["inside", "state_lines.json", [0.80, 0.84, 0.90]], ["rivers", "rivers.json", [0.30, 0.62, 0.95]]]) this.#lines(file).then((g) => { this[k] = this.thin(g, ink); }).catch(() => {}); }
+    if (this.inside) { const p = (this.then ? 0 : 0.24) * smooth(0.3, 0.75, close) * glow; this.inside.material.uniforms.power.value = p; this.inside.visible = p > 0.004; } if (this.rivers) { const p = (this.then === "deep" ? 0 : 0.42) * smooth(0.12, 0.6, close) * glow; this.rivers.material.uniforms.power.value = p; this.rivers.visible = p > 0.004; }
     if (this.web) { const u = this.web.material.uniforms, w = this.webTo ?? 0; this.webNow = mix(this.webNow ?? 0, w * mix(1, 0.75, this.dark ? 0 : 1), this.still ? 1 : e); u.power.value = this.webNow * glow; if (this.blocked) u.turnTo.value = this.still ? 1 : mix(u.turnTo.value, 1, 1 - Math.exp(-1.3 * dt)); else u.turnTo.value = mix(u.turnTo.value, 0, e); this.web.visible = u.power.value > 0.004; }
     if (this.boats) { this.boats.material.uniforms.scale.value = mix(1.5, 2.3, close) * (this.small ? 0.85 : 1) * Math.min(1, glow * 1.4); this.boats.visible = glow > 0.02; this.#sail(this.still ? 0 : dt * (this.pace ?? 0.35)); }
     if (this.ground) { this.ground.frame(now, dt); this.u.thin.value = 1 - this.ground.u.low.value; const y = this.high / 8000; this.u.hazeK.value = 119 * (y < 0.01 ? 1 : (1 - Math.exp(-y)) / y) * this.ground.u.low.value; }
