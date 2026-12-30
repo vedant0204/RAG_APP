@@ -10,9 +10,9 @@ Battle of the Hydaspes | w=alexander porus jhelum
 Kalinga War | w=ashoka odisha
 Sanchi | t=The Great Stupa of Sanchi ; d=~-250 ; k=building ; w=ashoka
 Ajanta Caves | k=building
-Ellora Caves | k=building
-Nalanda mahavihara | k=founding
-Muhammad ibn al-Qasim | t=Arab conquest of Sindh ; d=711 ; p=Debal ; k=war ; w=sindh
+Ellora Caves | d=~600 ; k=building
+Nalanda mahavihara | t=Nalanda is founded ; d=~427 ; k=founding ; w=university monastery
+Muhammad ibn al-Qasim | t=Arab conquest of Sindh ; d=711 ; p=Banbhore ; k=war ; w=sindh
 Sack of Somnath
 First Battle of Tarain
 Second Battle of Tarain
@@ -26,7 +26,7 @@ Third Battle of Panipat
 Battle of Khanwa
 Battle of Chausa
 Battle of Ghaghra
-Battle of Kannauj
+Battle of Kannauj | d=1540-05-17 ; p=Kannauj ; k=battle ; w=humayun sher shah
 Battle of Haldighati
 Battle of Talikota
 Battle of Saraighat
@@ -42,8 +42,8 @@ Battle of Wandiwash
 Battle of Colachel
 Black Hole of Calcutta
 Great Bengal famine of 1770
-Chalisa famine
-Doji bara famine
+Chalisa famine | d=1783/1784 ; p=Delhi ; k=famine
+Doji bara famine | d=1791/1792 ; p=Hyderabad ; k=famine
 Siege of Seringapatam (1799)
 First Anglo-Mysore War
 Second Anglo-Mysore War
@@ -68,17 +68,17 @@ Great Famine of 1876–1878
 1897 Assam earthquake
 1950 Assam–Tibet earthquake
 1934 Nepal–India earthquake
-Partition of Bengal (1905) | p=Kolkata ; k=politics
+Partition of Bengal (1905) | t=Partition of Bengal ; d=1905-10-16 ; p=Kolkata ; k=politics ; w=curzon
 Delhi Durbar | t=Delhi Durbar of 1911 ; d=1911-12-12 ; p=Coronation Park, Delhi ; k=politics
 Champaran Satyagraha
 Kheda Satyagraha of 1918
 Jallianwala Bagh massacre | w=amritsar
-Non-cooperation movement (1919–1922)
+Non-cooperation movement (1919–1922) | t=Non-cooperation movement ; d=1920/1922 ; p=New Delhi ; k=protest ; w=gandhi freedom
 Chauri Chaura incident
-Kakori conspiracy
+Kakori conspiracy | d=1925-08-09 ; p=Kakori ; k=event ; w=train robbery freedom bismil ashfaqulla azad
 Chittagong armoury raid
 Salt March | w=dandi gandhi
-Bardoli Satyagraha
+Bardoli Satyagraha | d=1928 ; p=Bardoli ; k=protest ; w=patel
 Quit India Movement | p=Gowalia Tank
 Bengal famine of 1943
 Royal Indian Navy mutiny
@@ -86,11 +86,11 @@ Direct Action Day | w=great calcutta killings
 Noakhali riots
 Partition of India | p=New Delhi
 Indian independence movement | p=New Delhi ; w=freedom struggle gandhi
-Indian Independence Act 1947
+Indian Independence Act 1947 | d=1947-07-18 ; p=London ; k=politics
 Tryst with Destiny | t=India becomes independent ; d=1947-08-15 ; p=New Delhi ; k=independence ; w=independence day freedom nehru tryst with destiny
 Assassination of Mahatma Gandhi | p=Gandhi Smriti
 Annexation of Hyderabad | w=operation polo
-Annexation of Junagadh
+Annexation of Junagadh | d=1947-11-09 ; p=Junagadh ; k=politics
 Annexation of Goa | w=operation vijay
 Constitution of India | t=India becomes a republic ; d=1950-01-26 ; p=New Delhi ; k=politics ; w=republic day constitution
 1951–52 Indian general election | p=New Delhi
@@ -122,7 +122,7 @@ Siachen conflict
 Operation Meghdoot
 2001–2002 India–Pakistan standoff
 Naxalbari uprising
-Chipko movement
+Chipko movement | d=1973 ; p=Chamoli district ; k=protest
 Green Revolution in India
 Smiling Buddha | w=pokhran nuclear
 Pokhran-II | w=nuclear 1998
@@ -164,7 +164,7 @@ Maharashtra floods of 2005 | w=mumbai floods 26 july ; t=Mumbai floods of 2005 ;
 Cyclone Fani
 Cyclone Amphan
 Cyclone Tauktae
-Revocation of the special status of Jammu and Kashmir | w=article 370
+Revocation of the special status of Jammu and Kashmir | t=Article 370 is revoked ; d=2019-08-05 ; p=Srinagar ; k=politics ; w=article 370 kashmir special status
 Citizenship Amendment Act protests
 2020 Delhi riots
 2020–2021 Indian farmers' protest
@@ -177,8 +177,7 @@ Uttarakhand tunnel rescue
 2023 G20 New Delhi summit
 Ram Mandir | t=Ram Mandir opens in Ayodhya ; d=2024-01-22 ; k=building ; w=ram temple pran pratishtha
 2024 Wayanad landslides
-Kumbh Mela
-2013 Prayag Kumbh Mela
+2013 Prayag Kumbh Mela | t=Kumbh Mela of 2013 ; d=2013-01-14 ; p=Triveni Sangam ; k=festival ; w=prayagraj allahabad
 2019 Prayag Ardh Kumbh Mela
 2025 Prayag Maha Kumbh Mela | w=mahakumbh prayagraj allahabad
 2025 Prayag Maha Kumbh Mela crowd crush
@@ -211,9 +210,8 @@ Chandrayaan-2
 Chandrayaan-3 | w=vikram moon
 Mars Orbiter Mission | w=mangalyaan
 Aryabhata (satellite)
-Rohini Satellite 1
+Rohini Satellite 1 | d=1980-07-18 ; p=Satish Dhawan Space Centre ; k=spaceflight ; w=isro slv first indian satellite
 Aditya-L1
-Gaganyaan
 PSLV-C37
 Raja Harishchandra | t=Raja Harishchandra, India's first feature film ; d=1913 ; p=Mumbai ; k=culture ; w=bollywood cinema phalke
 Vasco da Gama | t=Vasco da Gama reaches Calicut ; d=1498-05-20 ; p=Kozhikode ; k=expedition ; w=india sea route
@@ -224,21 +222,21 @@ Siege of Diu (1538)
 Raman scattering | t=Discovery of the Raman effect ; d=1928-02-28 ; p=Kolkata ; k=science ; w=cv raman
 Great Trigonometrical Survey
 Taj Mahal
-Qutb Minar
+Qutb Minar | d=~1199 ; k=building ; w=qutub minar
 Red Fort
 Gateway of India
-Chhatrapati Shivaji Terminus | w=victoria terminus cst vt
+Chhatrapati Shivaji Terminus | d=1888 ; k=building ; w=victoria terminus cst vt csmt mumbai
 Brihadisvara Temple, Thanjavur
 Konark Sun Temple
 Fatehpur Sikri
 Harmandir Sahib | w=golden temple
 Lotus Temple
 Statue of Unity
-Mumbai Trans Harbour Link | w=atal setu
+Mumbai Trans Harbour Link | d=2024-01-12 ; k=building ; w=atal setu
 Bandra–Worli Sea Link
-Bhakra Dam
-Sardar Sarovar Dam
-Navi Mumbai International Airport
+Bhakra Dam | d=1963-10-22 ; k=building
+Sardar Sarovar Dam | d=2017-09-17 ; k=building
+Navi Mumbai International Airport | t=Navi Mumbai International Airport opens ; d=2025-10-08 ; k=building
 Sri Lankan Civil War
 Black July
 Battle of Mullaitivu (1996)
@@ -265,7 +263,7 @@ Assassination of Sheikh Mujibur Rahman
 1991 Bangladesh cyclone
 Rana Plaza collapse
 July Revolution (Bangladesh) | w=sheikh hasina
-Lahore Resolution
+Lahore Resolution | d=1940-03 ; p=Lahore ; k=politics ; w=pakistan muslim league
 Assassination of Liaquat Ali Khan
 Assassination of Benazir Bhutto
 2005 Kashmir earthquake
@@ -288,7 +286,7 @@ Rohingya conflict
 First Anglo-Afghan War
 Second Anglo-Afghan War
 Third Anglo-Afghan War
-1842 retreat from Kabul
+1842 retreat from Kabul | d=1842-01 ; p=Gandamak ; k=battle ; w=elphinstone british afghan
 Soviet–Afghan War
 2001 fall of Kabul
 Fall of Kabul (2021)
@@ -306,13 +304,13 @@ Battle of Zhuolu
 Battle of Muye
 Battle of Changping
 Qin's wars of unification
-Terracotta Army
-Great Wall of China
+Terracotta Army | t=The Terracotta Army is buried ; d=~-210 ; k=building ; w=xi'an qin emperor warriors
+Great Wall of China | d=~-220 ; k=building
 Battle of Gaixia
 Battle of Red Cliffs
 Yellow Turban Rebellion
 Battle of Fei River
-Grand Canal (China)
+Grand Canal (China) | d=~609 ; k=building ; p=Hangzhou
 Battle of Talas
 An Lushan rebellion
 Battle of Yamen
@@ -326,7 +324,7 @@ Mongol conquest of the Khwarazmian Empire
 Siege of Samarkand (1220)
 Battle of Lake Poyang
 Ming treasure voyages | w=zheng he ; p=Nanjing
-Forbidden City
+Forbidden City | d=1406/1420 ; k=building
 1556 Shaanxi earthquake
 Battle of Shanhai Pass
 Yangzhou massacre
@@ -364,7 +362,7 @@ Handover of Hong Kong
 2019–2020 Hong Kong protests
 February 28 incident
 1999 Jiji earthquake
-Taipei 101
+Taipei 101 | d=2004-12-31 ; k=building
 Shenzhou 5
 Chang'e 4
 Chang'e 5
@@ -408,7 +406,7 @@ Fukushima nuclear accident
 2024 Noto earthquake
 Assassination of Shinzo Abe
 Japan Air Lines Flight 123
-Shinkansen
+Shinkansen | t=The first Shinkansen line opens ; d=1964-10-01 ; p=Tokyo Station ; k=science ; w=bullet train japan
 Tokyo Skytree
 Imjin War
 Battle of Myeongnyang
@@ -442,9 +440,9 @@ Gulf of Tonkin incident
 Battle of Khe Sanh
 Battle of Huế
 Operation Rolling Thunder
-Trưng sisters' rebellion
-Proclamation of Independence of the Democratic Republic of Vietnam
-Angkor Wat
+Trưng sisters' rebellion | d=40/43 ; p=Hanoi ; k=rebellion
+Proclamation of Independence of the Democratic Republic of Vietnam | t=Vietnam declares independence ; d=1945-09-02 ; p=Hanoi ; k=independence ; w=ho chi minh
+Angkor Wat | d=~1150 ; k=building
 Cambodian genocide
 Fall of Phnom Penh
 Cambodian Civil War
@@ -453,7 +451,7 @@ Burmese–Siamese War (1765–1767)
 1997 Asian financial crisis | p=Bangkok
 1973 Thai popular uprising
 2025 Cambodia–Thailand conflict
-Death Railway | w=burma railway kwai
+Death Railway | t=The Burma Railway is built ; d=1942/1943 ; p=Kanchanaburi ; k=event ; w=burma railway kwai world war 2
 1815 eruption of Mount Tambora
 1883 eruption of Krakatoa
 Borobudur
@@ -470,11 +468,11 @@ Indonesian invasion of East Timor
 Fall of Singapore
 Malayan Emergency
 Malayan campaign
-Proclamation of Singapore
+Proclamation of Singapore | t=Singapore leaves Malaysia ; d=1965-08-09 ; p=Singapore ; k=independence
 Capture of Malacca (1511)
 Petronas Towers
 Malaysia Airlines Flight 370
-Malayan Declaration of Independence | p=Kuala Lumpur ; k=independence
+Malayan Declaration of Independence | t=Malaya becomes independent ; d=1957-08-31 ; p=Kuala Lumpur ; k=independence ; w=malaysia merdeka
 Battle of Mactan
 Philippine–American War
 Philippine Revolution
@@ -493,7 +491,7 @@ MIDDLE = """
 Uruk | t=Uruk grows into a city ; d=~-4000 ; k=founding
 Battle of Megiddo (15th century BC)
 Battle of Kadesh
-Great Pyramid of Giza
+Great Pyramid of Giza | d=~-2600 ; k=building ; w=khufu cheops pyramids egypt
 Fall of Babylon
 Fall of Nineveh
 Siege of Lachish
@@ -613,9 +611,9 @@ Suez Canal
 526 Antioch earthquake
 1138 Aleppo earthquake
 Persepolis | k=building
-Göbekli Tepe
+Göbekli Tepe | d=~-9500 ; k=building
 Hagia Sophia
-Blue Mosque, Istanbul
+Blue Mosque, Istanbul | d=1609/1617 ; k=building
 Dome of the Rock
 Battle of the Kondurcha River
 Siege of Isfahan
@@ -633,15 +631,15 @@ Narmer | t=Egypt becomes one kingdom ; d=~-3100 ; p=Memphis, Egypt ; k=founding 
 Battle of Actium
 Battle of the Nile
 Library of Alexandria
-Lighthouse of Alexandria
+Lighthouse of Alexandria | d=~-280 ; k=building ; w=pharos
 Alexandria | t=Alexandria is founded ; d=-331 ; k=founding
 Battle of Zama
 Third Punic War
 Siege of Carthage (Third Punic War)
 Carthage | t=Carthage is founded ; d=~-814 ; k=founding
-Obelisk of Axum
-Church of Saint George, Lalibela
-Great Zimbabwe | k=building
+Obelisk of Axum | d=~350 ; k=building ; p=Axum
+Church of Saint George, Lalibela | d=~1200 ; k=building
+Great Zimbabwe | d=~1100 ; k=building
 Great Mosque of Djenné
 Battle of Kirina
 Mansa Musa | t=Pilgrimage of Mansa Musa ; d=1324 ; p=Mecca ; k=expedition ; w=mali hajj timbuktu
@@ -654,9 +652,8 @@ Battle of Isandlwana
 Battle of Rorke's Drift
 Battle of Ulundi
 Battle of Blood River
-Great Trek
+Great Trek | d=1836 ; p=Bloemfontein ; k=expedition
 Anglo-Zulu War
-Mfecane
 First Boer War
 Second Boer War
 Siege of Mafeking
@@ -690,7 +687,7 @@ Operation Torch
 Mau Mau rebellion
 Sharpeville massacre
 Soweto uprising
-Rivonia Trial
+Rivonia Trial | d=1963-10/1964-06 ; p=Pretoria ; k=trial ; w=mandela
 Nelson Mandela | t=Nelson Mandela walks free ; d=1990-02-11 ; p=Drakenstein Correctional Centre ; k=politics ; w=apartheid prison release
 1994 South African general election
 1995 Rugby World Cup final
@@ -766,30 +763,29 @@ Cyclone Freddy
 Rhodesian Bush War
 2017 Zimbabwean coup d'état
 Lake Nyos disaster
-MV Le Joola
+MV Le Joola | t=Sinking of MV Le Joola ; d=2002-09-26 ; k=shipwreck
 Malagasy Uprising
 Chilembwe uprising
 Casablanca Conference
 Aswan High Dam
 Aswan Dam
-Abu Simbel
-Discovery of the tomb of Tutankhamun | w=king tut howard carter
+Abu Simbel | d=~-1264 ; k=building ; w=ramesses temple
 Tutankhamun | t=Tutankhamun's tomb is opened ; d=1922-11 ; p=Valley of the Kings ; k=science ; w=king tut howard carter tomb
 Rosetta Stone | t=The Rosetta Stone is found ; d=1799-07 ; p=Rosetta ; k=science
 Lucy (Australopithecus) | t=Lucy is found ; d=1974-11-24 ; p=Hadar, Ethiopia ; k=science ; w=fossil human ancestor
 2019 Africa Cup of Nations final
-Kariba Dam
+Kariba Dam | d=1959 ; k=building
 Christiaan Barnard | t=First human heart transplant ; d=1967-12-03 ; p=Groote Schuur Hospital ; k=science ; w=heart transplant barnard cape town
 """
 AMERICAS = """
-Teotihuacan
-Chichen Itza
+Teotihuacan | d=~100 ; k=founding ; t=Teotihuacan grows into a city
+Chichen Itza | d=~600 ; k=founding ; t=Chichen Itza grows into a city ; w=maya
 Machu Picchu
 Tikal
-Cahokia
+Cahokia | d=~1050 ; k=founding ; t=Cahokia grows into a city
 Voyages of Christopher Columbus
 Christopher Columbus | t=Columbus reaches the Americas ; d=1492-10-12 ; p=San Salvador Island ; k=expedition ; w=columbus america 1492 discovery bahamas
-L'Anse aux Meadows
+L'Anse aux Meadows | t=Norse people live at L'Anse aux Meadows ; d=1021 ; k=expedition ; w=vikings america leif erikson vinland
 Treaty of Tordesillas
 Fall of Tenochtitlan
 La Noche Triste
@@ -803,7 +799,7 @@ Magellan expedition | w=around the world first circumnavigation elcano
 Tenochtitlan | t=Tenochtitlan is founded ; d=1325 ; k=founding ; w=aztec mexico city
 Roanoke Colony
 Jamestown, Virginia | t=Jamestown is founded ; d=1607 ; k=founding
-Mayflower
+Mayflower | t=The Mayflower reaches America ; d=1620-11 ; p=Provincetown, Massachusetts ; k=expedition ; w=pilgrims plymouth
 Pequot War
 King Philip's War
 Salem witch trials
@@ -840,7 +836,7 @@ Argentine Declaration of Independence
 Independence of Brazil
 Battle of the Alamo
 Battle of San Jacinto
-Trail of Tears
+Trail of Tears | d=1830/1850 ; p=Tahlequah, Oklahoma ; k=event ; w=cherokee
 Mexican–American War
 Battle of Chapultepec
 California gold rush
@@ -890,10 +886,10 @@ Statue of Liberty
 Golden Gate Bridge
 Brooklyn Bridge
 Hoover Dam
-Mount Rushmore
+Mount Rushmore | d=1927/1941 ; k=building
 Trinity (nuclear test)
 Manhattan Project
-Chicago Pile-1
+Chicago Pile-1 | t=Chicago Pile-1, the first nuclear reactor ; d=1942-12-02 ; k=science
 Cuban Revolution
 Attack on the Moncada Barracks
 Bay of Pigs Invasion
@@ -955,7 +951,7 @@ La Violencia
 Bogotazo
 Killing of Pablo Escobar
 Tenerife airport disaster
-Jonestown
+Jonestown | t=Jonestown deaths ; d=1978-11-18 ; k=massacre
 Falklands War
 Sinking of ARA General Belgrano
 1976 Argentine coup d'état
@@ -975,8 +971,8 @@ Brumadinho dam disaster
 Mariana dam disaster
 Christ the Redeemer (statue)
 Brasília
-Itaipu Dam
-Rock in Rio
+Itaipu Dam | d=1984 ; k=building
+Rock in Rio | t=The first Rock in Rio ; d=1985-01-11 ; p=Rio de Janeiro ; k=concert
 Candelária massacre
 Kiss nightclub fire
 2023 Brazilian Congress attack
@@ -1026,11 +1022,11 @@ Assassination of Julius Caesar
 Battle of the Teutoburg Forest
 Great Fire of Rome
 Eruption of Mount Vesuvius in 79 AD | w=pompeii
-Colosseum
+Colosseum | d=80 ; k=building ; w=coliseum
 Pantheon, Rome
 Battle of the Milvian Bridge
 First Council of Nicaea
-Edict of Milan
+Edict of Milan | d=313 ; p=Milan ; k=politics
 Battle of Adrianople
 Sack of Rome (410)
 Battle of the Catalaunian Plains
@@ -1043,7 +1039,7 @@ First Crusade
 Third Crusade
 Sack of Constantinople
 Fourth Crusade
-Magna Carta
+Magna Carta | d=1215-06-15 ; p=Runnymede ; k=treaty
 Battle of Legnica
 Battle on the Ice
 Battle of Bouvines
@@ -1060,7 +1056,7 @@ Battle of Kosovo
 Battle of Bosworth Field
 Printing press | t=Gutenberg's printing press ; d=~1450 ; p=Mainz ; k=science ; w=gutenberg printing book
 Granada War
-Ninety-five Theses | w=luther reformation wittenberg
+Ninety-five Theses | t=Martin Luther's Ninety-five Theses ; d=1517-10-31 ; p=All Saints' Church, Wittenberg ; k=event ; w=luther reformation wittenberg
 Diet of Worms (1521)
 Siege of Vienna (1529)
 Battle of Vienna
@@ -1171,7 +1167,7 @@ Potsdam Conference
 Battle of Berlin
 Death of Adolf Hitler
 Death of Benito Mussolini
-Victory in Europe Day
+Victory in Europe Day | d=1945-05-08 ; p=Berlin ; k=event ; w=ve day world war 2 ends
 Nuremberg trials
 Katyn massacre
 Berlin Blockade
@@ -1200,7 +1196,7 @@ Siege of Sarajevo
 Srebrenica massacre
 Kosovo War
 NATO bombing of Yugoslavia
-MS Estonia
+MS Estonia | t=Sinking of MS Estonia ; d=1994-09-28 ; k=shipwreck
 Kursk submarine disaster
 Death of Diana, Princess of Wales
 Good Friday Agreement
@@ -1242,14 +1238,14 @@ Costa Concordia disaster
 2021 European floods
 October 2024 Spain floods
 2025 Iberian Peninsula blackout
-Big Ben
-Leaning Tower of Pisa
+Big Ben | d=1859-05-31 ; k=building
+Leaning Tower of Pisa | d=1173/1372 ; k=building
 Sagrada Família
 Sistine Chapel ceiling
 St. Peter's Basilica
 Palace of Versailles
 Channel Tunnel
-Alhambra
+Alhambra | d=1238 ; k=building
 Neuschwanstein Castle
 Sydney Opera House
 """
@@ -1266,7 +1262,7 @@ Eureka Rebellion
 Burke and Wills expedition
 Black War
 Myall Creek massacre
-Federation of Australia
+Federation of Australia | d=1901-01-01 ; p=Centennial Park, New South Wales ; k=politics
 Sydney Harbour Bridge
 Bombing of Darwin
 Kokoda Track campaign
@@ -1287,7 +1283,7 @@ Sinking of the Rainbow Warrior
 Port Arthur massacre (Australia)
 Cyclone Tracy
 Black Saturday bushfires
-2019–20 Australian bushfire season
+2019–20 Australian bushfire season | t=Australian bushfires of 2019 to 2020 ; d=2019/2020 ; p=Batemans Bay ; k=fire ; w=black summer
 2022 Hunga Tonga–Hunga Ha'apai eruption and tsunami
 2019 Whakaari / White Island eruption
 Bougainville conflict
@@ -1301,50 +1297,50 @@ Imperial Trans-Antarctic Expedition | w=shackleton endurance
 Antarctic Treaty System
 """
 SCIENCE = """
-Apollo 11 | t=Apollo 11, first people on the Moon ; k=space ; w=moon landing neil armstrong buzz aldrin
-Apollo 8 | k=space
-Apollo 13 | k=space
-Apollo 17 | k=space
-Apollo 1 | k=space
+Apollo 11 | t=Apollo 11, first people on the Moon ; k=spaceflight ; w=moon landing neil armstrong buzz aldrin
+Apollo 8 | k=spaceflight
+Apollo 13 | k=spaceflight
+Apollo 17 | k=spaceflight
+Apollo 1 | k=spaceflight
 Apollo–Soyuz
-Sputnik 1 | k=space ; w=first satellite
-Sputnik 2 | k=space ; w=laika dog
-Vostok 1 | k=space ; w=yuri gagarin first human in space
-Vostok 6 | k=space ; w=valentina tereshkova first woman in space
-Voskhod 2 | k=space ; w=leonov first spacewalk
-Luna 2 | k=space
-Luna 9 | k=space
-Voyager 1 | k=space
-Voyager 2 | k=space
-Viking 1 | k=space ; w=mars
-Pioneer 10 | k=space
-Hubble Space Telescope | k=space
-James Webb Space Telescope | k=space
-International Space Station | k=space
-STS-1 | k=space ; w=first space shuttle columbia
-Curiosity (rover) | k=space ; w=mars
-Perseverance (rover) | k=space ; w=mars
-Falcon 9 flight 20 | k=space ; w=spacex first landing booster
-SpaceX Starship integrated flight test 1 | k=space
-Artemis I | k=space
-Artemis II | k=space
-Shenzhou 5 | k=space ; w=yang liwei
-Explorer 1 | k=space
-Freedom 7 | k=space
-Friendship 7 | k=space ; w=mercury-atlas 6 john glenn
-Mercury-Redstone 3 | k=space
-Mercury-Atlas 6 | k=space
-Soyuz 1 | k=space
-Soyuz 11 | k=space
-Soyuz T-11 | k=space ; w=rakesh sharma india first indian in space
-Salyut 1 | k=space
-Mir | k=space
-Rosetta (spacecraft) | k=space
-New Horizons | k=space ; w=pluto
-Cassini–Huygens | k=space ; w=saturn
-Beresheet | k=space
-Hayabusa | k=space
-Axiom Mission 4 | k=space ; w=shubhanshu shukla india
+Sputnik 1 | k=spaceflight ; w=first satellite
+Sputnik 2 | k=spaceflight ; w=laika dog
+Vostok 1 | k=spaceflight ; w=yuri gagarin first human in space
+Vostok 6 | k=spaceflight ; w=valentina tereshkova first woman in space
+Voskhod 2 | k=spaceflight ; w=leonov first spacewalk
+Luna 2 | k=spaceflight
+Luna 9 | k=spaceflight
+Voyager 1 | k=spaceflight
+Voyager 2 | k=spaceflight
+Viking 1 | k=spaceflight ; w=mars
+Pioneer 10 | k=spaceflight
+Hubble Space Telescope | k=spaceflight
+James Webb Space Telescope | k=spaceflight
+International Space Station | k=spaceflight
+STS-1 | k=spaceflight ; w=first space shuttle columbia
+Curiosity (rover) | k=spaceflight ; w=mars
+Perseverance (rover) | k=spaceflight ; w=mars
+Falcon 9 flight 20 | k=spaceflight ; w=spacex first landing booster
+SpaceX Starship integrated flight test 1 | k=spaceflight
+Artemis I | k=spaceflight
+Artemis II | k=spaceflight
+Shenzhou 5 | k=spaceflight ; w=yang liwei
+Explorer 1 | k=spaceflight
+Freedom 7 | k=spaceflight
+Friendship 7 | k=spaceflight ; w=mercury-atlas 6 john glenn
+Mercury-Redstone 3 | k=spaceflight
+Mercury-Atlas 6 | k=spaceflight
+Soyuz 1 | k=spaceflight
+Soyuz 11 | k=spaceflight
+Soyuz T-11 | k=spaceflight ; w=rakesh sharma india first indian in space
+Salyut 1 | k=spaceflight
+Mir | k=spaceflight
+Rosetta (spacecraft) | k=spaceflight
+New Horizons | k=spaceflight ; w=pluto
+Cassini–Huygens | k=spaceflight ; w=saturn
+Beresheet | k=spaceflight
+Hayabusa | k=spaceflight
+Axiom Mission 4 | k=spaceflight ; w=shubhanshu shukla india
 Wright Flyer | t=The first powered flight ; d=1903-12-17 ; p=Wright Brothers National Memorial ; k=science ; w=wright brothers plane kitty hawk airplane aeroplane
 Montgolfier brothers | t=First people fly in a balloon ; d=1783-11-21 ; p=Château de la Muette ; k=science ; w=montgolfier balloon hot air
 Spirit of St. Louis | t=Lindbergh flies alone across the Atlantic ; d=1927-05-20 ; p=Roosevelt Field (airport) ; k=expedition ; w=lindbergh atlantic flight
@@ -1391,11 +1387,10 @@ Louis Pasteur | t=The first rabies vaccine ; d=1885-07-06 ; p=Paris ; k=science 
 Human Genome Project | t=The Human Genome Project is declared complete ; d=2003-04-14 ; p=Bethesda, Maryland ; k=science ; w=dna gene
 Smallpox | t=Smallpox is declared gone ; d=1980 ; p=Geneva ; k=science ; w=eradicated who
 Polio vaccine | t=Polio vaccine is declared safe and effective ; d=1955-04-12 ; p=Ann Arbor, Michigan ; k=science ; w=salk polio
-Deep Blue versus Garry Kasparov | k=science ; p=New York City ; w=chess computer ibm
+Deep Blue versus Garry Kasparov | t=Deep Blue beats Garry Kasparov at chess ; d=1997-05-11 ; p=New York City ; k=science ; w=chess computer ibm
 AlphaGo versus Lee Sedol | k=science ; w=go ai deepmind
 iPhone (1st generation) | t=The first iPhone is shown ; d=2007-01-09 ; p=Moscone Center ; k=science ; w=apple steve jobs smartphone
 Google | t=Google is founded ; d=1998-09-04 ; p=Menlo Park, California ; k=science ; w=search larry page sergey brin
-Bitcoin | t=The first Bitcoin block ; d=2009-01-03 ; p=World ; k=science
 Wreck of the Titanic | k=science
 Trieste (bathyscaphe) | t=First dive to the deepest point of the sea ; d=1960-01-23 ; p=Challenger Deep ; k=expedition ; w=mariana trench piccard
 Hiram Bingham III | t=Hiram Bingham shows Machu Picchu to the world ; d=1911-07-24 ; p=Machu Picchu ; k=expedition
@@ -1411,7 +1406,7 @@ Franklin's lost expedition | k=expedition
 Robert Peary | t=Peary says he has reached the North Pole ; d=1909-04-06 ; p=North Pole ; k=expedition
 David Livingstone | t=Stanley finds Livingstone ; d=1871 ; p=Ujiji ; k=expedition ; w=dr livingstone i presume
 Victoria Falls | t=Livingstone sees Victoria Falls ; d=1855-11 ; k=expedition
-The Beatles on The Ed Sullivan Show | t=The Beatles on The Ed Sullivan Show ; k=culture ; p=New York City
+The Beatles on The Ed Sullivan Show | d=1964-02-09 ; p=New York City ; k=culture
 The Rite of Spring | t=First night of The Rite of Spring ; d=1913-05-29 ; p=Théâtre des Champs-Élysées ; k=culture ; w=stravinsky riot ballet
 Auguste and Louis Lumière | t=The first public film show with paid seats ; d=1895-12-28 ; p=Paris ; k=culture ; w=lumiere cinema movie
 Symphony No. 9 (Beethoven) | t=First night of Beethoven's Ninth Symphony ; d=1824-05-07 ; p=Vienna ; k=culture ; w=beethoven ninth
@@ -1423,7 +1418,78 @@ Glastonbury Festival | t=The first Glastonbury Festival ; d=1970-09-19 ; k=cultu
 Mona Lisa | t=The Mona Lisa is stolen ; d=1911-08-21 ; p=Louvre ; k=culture ; w=theft louvre
 2025 Louvre heist
 """
-PARTS = [SOUTH_ASIA, ASIA, MIDDLE, AFRICA, AMERICAS, EUROPE, OCEANIA, SCIENCE]
+OTHERS = """
+2009 swine flu pandemic
+Second Vatican Council
+First Vatican Council
+George Floyd protests
+Hurricane Irma
+Reconquista
+First Council of the Lateran
+Second Council of the Lateran
+Third Council of the Lateran
+Fourth Council of the Lateran
+Fifth Council of the Lateran
+First Council of Lyon
+Fourth Council of Constantinople (Catholic Church)
+1972 visit by Richard Nixon to China
+Dersim massacre
+Kazakh famine of 1930–1933
+1990s North Korean famine
+Hong Kong flu
+Persian Constitutional Revolution
+Myanmar civil war (2021–present)
+White Ship disaster
+Vel' d'Hiv roundup
+Road to Canossa
+Alma-Ata Protocol
+Minsk Protocol
+2002–2004 SARS outbreak
+Nanchang Uprising
+Geneva Conventions
+Boxer Protocol
+Hurricane Andrew
+Hurricane Ike
+Hurricane Wilma
+Hurricane Michael
+Hurricane Dorian
+Hurricane Milton
+Treaty of Gulistan
+Operation Ichi-Go
+Battle of Vasylkiv
+Finnish Declaration of Independence
+Austrian Civil War
+2011 East Africa drought
+Second Taiwan Strait Crisis
+Treaty of Campo Formio
+Division of Korea
+Nazi seizure of power
+Japan–Korea Treaty of 1910
+Soviet famine of 1930–1933
+Madrid Conference of 1991
+Battle of the Caucasus
+Endurance (1912 ship)
+Hague Conventions of 1899 and 1907
+Venera 7
+Luna 16
+Lunokhod 1
+Venera 9
+Mars 3
+Spirit (rover)
+Opportunity (rover)
+Peaceful Revolution
+Cripps Mission
+Simla Conference
+1946 Cabinet Mission to India
+Gandhi–Irwin Pact
+Swadeshi movement
+Khilafat Movement
+Ghadar Movement
+Santhal rebellion
+Bihar famine of 1966–1967
+1974 railway strike in India
+"""
+PARTS = [SOUTH_ASIA, ASIA, MIDDLE, AFRICA, AMERICAS, EUROPE, OCEANIA, SCIENCE, OTHERS]
 INDEPENDENCE = """
 Ghana:Accra:1957-03-06; Nigeria:Abuja>Lagos:1960-10-01; Kenya:Nairobi:1963-12-12; Tanzania>Tanganyika (1961–1964):Dar es Salaam:1961-12-09; Uganda:Kampala:1962-10-09; Zambia:Lusaka:1964-10-24; Zimbabwe:Harare:1980-04-18; Malawi:Lilongwe>Zomba, Malawi:1964-07-06; Botswana:Gaborone:1966-09-30; Lesotho:Maseru:1966-10-04; Eswatini:Mbabane:1968-09-06; Namibia:Windhoek:1990-03-21; Angola:Luanda:1975-11-11; Mozambique:Maputo:1975-06-25; Madagascar:Antananarivo:1960-06-26; Mauritius:Port Louis:1968-03-12; Seychelles:Victoria, Seychelles:1976-06-29; Comoros:Moroni, Comoros:1975-07-06; Djibouti:Djibouti (city):1977-06-27; Somalia:Mogadishu:1960-07-01; Eritrea:Asmara:1993-05-24; South Sudan:Juba:2011-07-09; Sudan:Khartoum:1956-01-01; Libya:Tripoli, Libya:1951-12-24; Tunisia:Tunis:1956-03-20; Algeria:Algiers:1962-07-05; Morocco:Rabat:1956; Mauritania:Nouakchott:1960-11-28; Mali:Bamako:1960-09-22; Niger:Niamey:1960-08-03; Chad:N'Djamena:1960-08-11; Senegal:Dakar:1960; The Gambia:Banjul:1965-02-18; Guinea:Conakry:1958-10-02; Guinea-Bissau:Bissau:1973-09-24; Sierra Leone:Freetown:1961-04-27; Liberia:Monrovia:1847-07-26; Ivory Coast:Abidjan:1960-08-07; Burkina Faso:Ouagadougou:1960-08-05; Togo:Lomé:1960-04-27; Benin:Porto-Novo:1960-08-01; Cameroon:Yaoundé:1960-01-01; Gabon:Libreville:1960-08; Republic of the Congo:Brazzaville:1960-08-15; Democratic Republic of the Congo:Kinshasa:1960-06-30; Central African Republic:Bangui:1960-08-13; Equatorial Guinea:Malabo:1968-10-12; Rwanda:Kigali:1962-07-01; Burundi:Bujumbura:1962-07-01; Cape Verde:Praia:1975-07-05; São Tomé and Príncipe:São Tomé:1975-07-12;
 Pakistan:Karachi:1947-08-14; Sri Lanka:Colombo:1948-02-04; Myanmar:Yangon:1948-01-04; Maldives:Malé:1965-07-26; Singapore:Singapore:1965-08-09; Brunei:Bandar Seri Begawan:1984; Timor-Leste:Dili:2002-05-20; Philippines:Manila:1946-07-04; Cambodia:Phnom Penh:1953-11-09; Laos:Vientiane:1953-10-22; Mongolia:Ulaanbaatar:1921; Jordan:Amman:1946-05-25; Syria:Damascus:1946-04-17; Lebanon:Beirut:1943-11-22; Iraq:Baghdad:1932-10-03; Kuwait:Kuwait City:1961-06-19; Bahrain:Manama:1971; Qatar:Doha:1971-09-03; United Arab Emirates:Abu Dhabi:1971-12-02; Cyprus:Nicosia:1960; Kazakhstan:Almaty:1991-12-16; Uzbekistan:Tashkent:1991; Turkmenistan:Ashgabat:1991-10-27; Kyrgyzstan:Bishkek:1991-08-31; Tajikistan:Dushanbe:1991-09-09; Armenia:Yerevan:1991-09-21; Azerbaijan:Baku:1991; Georgia (country):Tbilisi:1991-04-09;
@@ -1431,6 +1497,11 @@ Fiji:Suva:1970-10-10; Papua New Guinea:Port Moresby:1975-09-16; Solomon Islands:
 Haiti:Gonaïves:1804-01-01; Jamaica:Kingston, Jamaica:1962-08-06; Trinidad and Tobago:Port of Spain:1962-08-31; Barbados:Bridgetown:1966-11-30; Guyana:Georgetown, Guyana:1966-05-26; Suriname:Paramaribo:1975-11-25; The Bahamas:Nassau, Bahamas:1973-07-10; Belize:Belmopan:1981-09-21; Paraguay:Asunción:1811; Uruguay:Montevideo:1825-08-25; Venezuela:Caracas:1811-07-05; Colombia:Bogotá:1810-07-20; Chile:Santiago:1818-02-12; Peru:Lima:1821-07-28; Ecuador:Quito:1822-05-24; Bolivia:Sucre:1825-08-06; Panama:Panama City:1903-11-03; Costa Rica:San José, Costa Rica:1821-09-15; Dominican Republic:Santo Domingo:1844-02-27;
 Finland:Helsinki:1917-12-06; Estonia:Tallinn:1918-02-24; Latvia:Riga:1918-11-18; Lithuania:Vilnius:1918-02-16; Ukraine:Kyiv:1991-08-24; Belarus:Minsk:1991; Moldova:Chișinău:1991-08-27; Croatia:Zagreb:1991-06-25; Slovenia:Ljubljana:1991-06-25; North Macedonia:Skopje:1991; Montenegro:Podgorica:2006-06-03; Kosovo:Pristina:2008-02-17; Slovakia:Bratislava:1993-01-01; Czech Republic:Prague:1993-01-01; Malta:Valletta:1964-09-21; Iceland:Reykjavík:1944-06-17; Norway:Oslo:1905; Belgium:Brussels:1830; Bulgaria:Sofia>Veliko Tarnovo:1908-09-22; Albania:Vlorë:1912-11-28
 """
+# where the list above needs a place that Wikidata does not give: article : article of the place
+PLACE = """
+Atrocities in the Congo Free State:Boma, Democratic Republic of the Congo;Hurricane Sandy:Brigantine, New Jersey;Good Friday Agreement:Belfast;Black July:Colombo;Louisiana Purchase:New Orleans;SpaceX Starship integrated flight test 1:SpaceX Starbase;Hijrah:Medina;Kuwaiti oil fires:Burgan field;Hurricane Mitch:Tegucigalpa;Reign of Terror:Paris;Battle of Rezang La:Rezang La;Noakhali riots:Noakhali District;Prague Spring:Prague;2021 South African unrest:Durban;Green Revolution in India:Ludhiana;Dust Bowl:Boise City, Oklahoma;2022 Pakistan floods:Sindh;2024 South Korean martial law crisis:Seoul;Sputnik 2:Baikonur Cosmodrome;Sputnik 1:Baikonur Cosmodrome;May 68:Paris;First Fleet:Botany Bay;Vellore Mutiny:Vellore Fort;Perry Expedition:Uraga, Kanagawa;Antarctic Treaty System:Washington, D.C.;2011 Cricket World Cup:Wankhede Stadium;Magellan expedition:Seville;Partitions of Poland:Warsaw;Franklin's lost expedition:King William Island;Cyclone Nargis:Labutta;1991 Bangladesh cyclone:Chittagong;2023–2025 Manipur violence:Imphal;STS-1:Kennedy Space Center;Revolutions of 1848:Paris;Third Anglo-Afghan War:Khyber Pass;1999 Odisha cyclone:Paradeep;January 2025 Southern California wildfires:Pacific Palisades, Los Angeles;Fall of the Western Roman Empire:Ravenna;Malaysia Airlines Flight 370:Kuala Lumpur International Airport;Great Chinese Famine:Xinyang;Operation Crossroads:Bikini Atoll;Castle Bravo:Bikini Atoll;Battle of Ridaniya:Cairo;Independence of Brazil:São Paulo;Indonesian mass killings of 1965–66:Jakarta;Great Famine of 1876–1878:Chennai;2025 India–Pakistan conflict:Line of Control;Benin Expedition of 1897:Benin City;Cyclone Freddy:Blantyre;2002 Gujarat violence:Ahmedabad;Transatlantic flight of Alcock and Brown:Clifden;Bataan Death March:Mariveles;Emancipation Proclamation:Washington, D.C.;Sykes–Picot Agreement:London;2010 Pakistan floods:Khyber Pakhtunkhwa;Explorer 1:Cape Canaveral Space Force Station;Night of the Long Knives:Berlin;Balfour Declaration:London;Boko Haram insurgency:Maiduguri;1973 Thai popular uprising:Bangkok;Warsaw Pact invasion of Czechoslovakia:Prague;Cyclone Fani:Puri district;2024 Men's T20 World Cup final:Kensington Oval;Wall Street crash of 1929:New York Stock Exchange;Hurricane Maria:San Juan, Puerto Rico;Watergate scandal:Watergate complex;Burke and Wills expedition:Melbourne;Hurricane Harvey:Houston;2020–2021 China–India skirmishes:Galwan River;2012 India blackouts:New Delhi;Kristallnacht:Berlin;Voskhod 2:Baikonur Cosmodrome;Invasion of Kuwait:Kuwait City;Great Trigonometrical Survey:Chennai;2022 Sri Lankan protests:Colombo;Battle of Tondibi:Gao;2015 South Indian floods:Chennai;2012 Delhi gang rape and murder:New Delhi;Battle of Mbwila:Uíge;Proclamation of the Republic of Turkey:Ankara;First voyage of James Cook:Plymouth;2025 Iberian Peninsula blackout:Madrid;Tunisian revolution:Sidi Bouzid;Champaran Satyagraha:Motihari;Cyclone Idai:Beira, Mozambique;Operation Rolling Thunder:Hanoi;Cyclone Amphan:Bakkhali;Royal Indian Navy mutiny:Mumbai;Meiji Restoration:Kyoto;Soyuz T-11:Baikonur Cosmodrome;Battle of Basantar:Shakargarh;1983–1985 famine in Ethiopia:Korem;Typhoon Haiyan:Tacloban;Java War:Yogyakarta;Apollo 11:Kennedy Space Center;Apollo 1:Cape Canaveral Space Force Station;Apollo–Soyuz:Kennedy Space Center;Battle of Zhuolu:Zhuolu County;Spanish flu:Fort Riley;World War II:Westerplatte;World War I:Belgrade;Vietnam War:Saigon;Korean War:Seoul;Cold War:Berlin;Indian independence movement:New Delhi;Partition of India:New Delhi;1987–1989 JVP insurrection:Colombo;Vostok 1:Baikonur Cosmodrome;Vostok 6:Baikonur Cosmodrome;Apollo 8:Kennedy Space Center;Apollo 13:Kennedy Space Center;Apollo 17:Kennedy Space Center;Chandrayaan-1:Satish Dhawan Space Centre;Chandrayaan-2:Satish Dhawan Space Centre;Chandrayaan-3:Satish Dhawan Space Centre;Mars Orbiter Mission:Satish Dhawan Space Centre;Aditya-L1:Satish Dhawan Space Centre;Rohini Satellite 1:Satish Dhawan Space Centre;Aryabhata (satellite):Kapustin Yar;2009 swine flu pandemic:Mexico City;Second Vatican Council:St. Peter's Basilica;First Vatican Council:St. Peter's Basilica;George Floyd protests:Minneapolis;Hurricane Irma:Barbuda;Reconquista:Covadonga;First Council of the Lateran:Lateran Palace;Second Council of the Lateran:Lateran Palace;Third Council of the Lateran:Lateran Palace;Fourth Council of the Lateran:Lateran Palace;Fifth Council of the Lateran:Lateran Palace;First Council of Lyon:Lyon;Fourth Council of Constantinople (Catholic Church):Istanbul;1972 visit by Richard Nixon to China:Beijing;Dersim massacre:Tunceli;Kazakh famine of 1930–1933:Kazakhstan;1990s North Korean famine:Hamhung;Hong Kong flu:Hong Kong;Persian Constitutional Revolution:Tehran;Myanmar civil war (2021–present):Naypyidaw;White Ship disaster:Barfleur;Vel' d'Hiv roundup:Paris;Road to Canossa:Canossa Castle;Alma-Ata Protocol:Almaty;Minsk Protocol:Minsk;2002–2004 SARS outbreak:Foshan;Nanchang Uprising:Nanchang;Geneva Conventions:Geneva;Boxer Protocol:Beijing;Hurricane Andrew:Homestead, Florida;Hurricane Ike:Galveston, Texas;Hurricane Wilma:Cozumel;Hurricane Michael:Mexico Beach, Florida;Hurricane Dorian:Marsh Harbour;Hurricane Milton:Siesta Key, Florida;Treaty of Gulistan:Gülüstan, Goranboy;Operation Ichi-Go:Zhengzhou;Battle of Vasylkiv:Vasylkiv;Finnish Declaration of Independence:Helsinki;Austrian Civil War:Vienna;2011 East Africa drought:Mogadishu;Second Taiwan Strait Crisis:Kinmen;Treaty of Campo Formio:Campoformido;Division of Korea:Seoul;Nazi seizure of power:Berlin;Japan–Korea Treaty of 1910:Seoul;Soviet famine of 1930–1933:Kharkiv;Madrid Conference of 1991:Madrid;Battle of the Caucasus:Mozdok;Endurance (1912 ship):Weddell Sea;Hague Conventions of 1899 and 1907:The Hague;Venera 7:Baikonur Cosmodrome;Luna 16:Baikonur Cosmodrome;Lunokhod 1:Baikonur Cosmodrome;Venera 9:Baikonur Cosmodrome;Mars 3:Baikonur Cosmodrome;Spirit (rover):Cape Canaveral Space Force Station;Opportunity (rover):Cape Canaveral Space Force Station;Peaceful Revolution:Leipzig;Cripps Mission:New Delhi;Simla Conference:Shimla;1946 Cabinet Mission to India:New Delhi;Gandhi–Irwin Pact:New Delhi;Swadeshi movement:Kolkata;Khilafat Movement:New Delhi;Ghadar Movement:Punjab, India;Santhal rebellion:Bhognadih;Bihar famine of 1966–1967:Patna;1974 railway strike in India:New Delhi
+"""
+AT = dict(x.strip().rsplit(":", 1) for x in PLACE.replace("\n", ";").split(";") if x.strip())
 FREE = []
 for x in INDEPENDENCE.replace("\n", " ").strip().split(";"):  # country (or its older article) : the city : day of independence
     a, b, c = x.strip().split(":"); name, _, page = a.partition(">"); FREE.append(f"{page or name} | t={re.sub(r' .country.$', '', name)} becomes independent ; d={c} ; p={b.split('>')[-1]} ; k=independence ; w=independence day freedom {name.lower()}")

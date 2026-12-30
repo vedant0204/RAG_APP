@@ -52,7 +52,7 @@ def pages(titles, file, text=True):
 def names2():
     """Where links in the destination lists lead that are not the title of an article we have (written by air-build.py links)."""
     ts = json.loads((RAW / "unknown.json").read_text()); out = RAW / "redirects"; out.mkdir(exist_ok=True)
-    for i in range(0, len(ts), 50): pages(ts[i:i + 50], out / f"{i // 50:03d}.json", text=False); print(i, flush=True); time.sleep(4)
+    for i in range(0, len(ts), 50): pages(ts[i:i + 50], out / f"r{int(time.time())}.json", text=False); print(i, flush=True); time.sleep(4)
 
 TYPES = """A20N A21N A19N A318 A319 A320 A321 A306 A30B A310 A332 A333 A337 A338 A339 A342 A343 A345 A346 A359 A35K A388 A3ST B732 B733 B734 B735 B736 B737 B738 B739 B37M B38M B39M B3XM B712 B742 B744 B748 B752 B753
 B762 B763 B764 B772 B773 B77L B77W B778 B779 B788 B789 B78X BCS1 BCS3 E135 E145 E45X E170 E75L E75S E190 E195 E290 E295 CRJ1 CRJ2 CRJ7 CRJ9 CRJX AT43 AT45 AT46 AT72 AT73 AT75 AT76 DH8A DH8B DH8C DH8D MD11 MD82 MD83 MD88 DC10

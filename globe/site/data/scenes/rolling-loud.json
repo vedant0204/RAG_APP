@@ -1,56 +1,862 @@
 {
-  "id": "rolling-loud",
-  "title": "Rolling Loud India at Loud Park",
-  "kind": "culture",
-  "from": "2025-11-08",
-  "to": "2026-12-14",
-  "year": 2025.89,
-  "words": ["rolling loud", "rolling loud india", "loud park", "kharghar", "khargar", "navi mumbai", "karan aujla", "central cee", "wiz khalifa", "don toliver", "burna boy", "metro boomin", "gunna", "divine", "hanumankind", "hip hop festival", "rap festival", "concert", "budx", "pethpada"],
-  "at": [19.062, 73.0747],
-  "sum": "India's edition of the hip-hop festival Rolling Loud takes place on an open field in Kharghar, Navi Mumbai. The first was on 22 and 23 November 2025, the second on 12 and 13 December 2026. Stages and crowd in this view are drawn by us, not photographed.",
-  "note": "Stages and crowd are drawn. The outline of the floor is measured on Sentinel-2 pictures. Where the stages stood is our reading of those pictures; no official plan is public.",
-  "sources": [
-    {"t": "Copernicus Sentinel-2, picture of 22 November 2025", "u": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/Q/BB/2025/11/S2B_43QBB_20251122_0_L2A/TCI.tif"},
-    {"t": "Copernicus Sentinel-2, picture of 12 December 2026", "u": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/Q/BB/2026/12/S2C_43QBB_20261212_0_L2A/TCI.tif"},
-    {"t": "Rolling Loud India 2025, JamBase", "u": "https://www.jambase.com/festival/rolling-loud-india-2025"},
-    {"t": "Rolling Loud India makes debut with 65,000 fans, EVENTFAQS", "u": "https://in.eventfaqs.com/2025/11/25/rolling-loud-india-makes-historic-debut-with-65000-fans-confirms-2026-return-following-landmark-success/"},
-    {"t": "Rolling Loud Nails Its Festival Debut in India, The Hollywood Reporter India", "u": "https://www.hollywoodreporterindia.com/features/insight/rolling-loud-mumbai-karan-aujla-divine-wiz-khalifa-hanumankind-among-others-ignite-indias-first-edition"},
-    {"t": "Burna Boy, Metro Boomin, Gunna, Karan Aujla draw 55,000 fans, Bandwagon Asia", "u": "https://www.bandwagon.asia/articles/burna-boy-metro-boomin-gunna-karan-aujla-more-draw-55-000-fans-to-rolling-loud-india-2026-festival-report"},
-    {"t": "Travel guide: how to reach Loud Park, The Free Press Journal", "u": "https://www.freepressjournal.in/lifestyle/rolling-loud-india-2026-travel-guide-how-to-reach-loud-park-kharghar-in-navi-mumbai-by-train-metro-and-more"},
-    {"t": "Rolling Loud, Wikipedia", "u": "https://en.wikipedia.org/wiki/Rolling_Loud"},
-    {"t": "Line 1 (Navi Mumbai Metro), Wikipedia", "u": "https://en.wikipedia.org/wiki/Line_1_(Navi_Mumbai_Metro)"}
-  ],
-  "steps": [
-    {"date": "November 2025", "iso": "2025-11-08T17:30+05:30", "title": "A festival comes to Navi Mumbai", "say": "Rolling Loud, a hip-hop festival that began in Miami, holds its first edition in India. The place is Kharghar in Navi Mumbai, across the creek from the island city of Mumbai.", "view": {"lat": 19.02, "lon": 72.98, "km": 95, "pitch": 45, "head": 20}, "ms": 10000, "sun": true},
-    {"date": "9 November 2025", "iso": "2025-11-09T11:23+05:30", "title": "Most days it is an open field", "say": "The ground is open land in Sector 31, between a tree-lined road and the metro. The festival calls it Loud Park. Two weeks before the show a satellite saw bare earth here.", "view": {"lat": 19.0632, "lon": 73.0747, "km": 2.6, "pitch": 45, "head": 0}, "ms": 10000, "sun": true},
-    {"date": "22 November 2025, 11:23", "iso": "2025-11-22T11:23+05:30", "title": "Seen from space on day one", "say": "On the morning of the first day a Sentinel-2 satellite passed in clear weather. It saw a blue and pink floor of about 13 hectares, laid out for the crowd.", "view": {"lat": 19.0621, "lon": 73.0747, "km": 1.9, "pitch": 40, "head": 0}, "ms": 9500, "sun": true},
-    {"date": "22 November 2025, midday", "iso": "2025-11-22T12:30+05:30", "title": "By train from Mumbai", "say": "Harbour Line trains run from the old city, over Vashi creek, to Kharghar station. From there it is about 4 km more by road.", "view": {"lat": 19.01, "lon": 72.95, "km": 62, "pitch": 48, "head": 15}, "ms": 10000, "sun": true},
-    {"date": "22 November 2025, afternoon", "iso": "2025-11-22T14:00+05:30", "title": "By metro to the ground", "say": "Metro Line 1 starts at Belapur and stops at Pethpada. That station stands on the edge of the ground.", "view": {"lat": 19.043, "lon": 73.058, "km": 14, "pitch": 52, "head": 20}, "ms": 9000, "sun": true},
-    {"date": "22 and 23 November 2025", "iso": "2025-11-22T19:30+05:30", "title": "The first edition", "say": "Two stages stand at the far ends of the ground. Central Cee and Wiz Khalifa lead the first day, Karan Aujla and Don Toliver the second. The organisers count 65,000 people over two days.", "view": {"lat": 19.0616, "lon": 73.0745, "km": 1.5, "pitch": 62, "head": 10}, "ms": 10500, "sun": true},
-    {"date": "12 December 2026, 11:23", "iso": "2026-12-12T11:23+05:30", "title": "A year later, the same field", "say": "Early listings for 2026 said the place was still to be announced. It was Loud Park again. The satellite passed on the first morning once more and saw the new floor, about 9 hectares.", "view": {"lat": 19.0619, "lon": 73.0746, "km": 1.9, "pitch": 40, "head": 0}, "ms": 10500, "sun": true},
-    {"date": "12 and 13 December 2026", "iso": "2026-12-12T20:00+05:30", "title": "The second edition", "say": "Burna Boy, Metro Boomin and Big Sean play on Saturday, Gunna and Karan Aujla on Sunday. The organisers count 55,000 people, 30 artists and two stages.", "view": {"lat": 19.0619, "lon": 73.0746, "km": 1.4, "pitch": 64, "head": 200}, "ms": 10000, "sun": true},
-    {"date": "14 December 2026", "iso": "2026-12-14T11:23+05:30", "title": "The floor is lifted", "say": "On Monday the satellite saw parts of the floor already gone. The organisers say the festival comes back in 2027.", "view": {"lat": 19.063, "lon": 73.0747, "km": 3, "pitch": 45, "head": 0}, "ms": 8500, "sun": true}
-  ],
-  "things": [
-    {"type": "mark", "at": [18.9398, 72.8354], "s": [0, 0], "label": "Mumbai"},
-    {"type": "mark", "at": [19.062, 73.0747], "s": [0, 0], "label": "Loud Park, Kharghar"},
-    {"type": "mark", "at": [19.0639, 73.0774], "s": [1, 2], "label": "Pethpada metro station"},
-    {"type": "area", "poly": [[19.0688, 73.0728], [19.0686, 73.0779], [19.0645, 73.0774], [19.058, 73.0765], [19.0584, 73.0714], [19.064, 73.0721]], "s": [1, 1], "label": "Open land, Sector 31"},
-    {"type": "area", "poly": [[19.06126, 73.07274], [19.06252, 73.07272], [19.06298, 73.07291], [19.06298, 73.07329], [19.06261, 73.07354], [19.063, 73.07449], [19.06453, 73.0747], [19.06436, 73.07537], [19.06437, 73.0765], [19.06374, 73.07661], [19.06256, 73.07643], [19.06149, 73.07554], [19.06102, 73.07597], [19.06075, 73.07597], [19.0605, 73.0757], [19.06003, 73.0757], [19.05966, 73.07532], [19.05993, 73.07484], [19.06022, 73.07475], [19.05983, 73.07428], [19.05983, 73.0738], [19.06021, 73.07379], [19.06046, 73.07351], [19.06077, 73.07358]], "s": [2, 2], "label": "Festival floor, 2025", "side": "c", "note": "Outline measured on the Sentinel-2 picture of 22 November 2025, correct to about 10 m."},
-    {"type": "mark", "at": [18.9398, 72.8354], "s": [3, 3], "label": "Mumbai CSMT"},
-    {"type": "route", "by": "train", "path": [[18.9398, 72.8354], [18.9664, 72.8441], [18.9987, 72.8545], [19.016, 72.8588], [19.0656, 72.8791], [19.0631, 72.9006], [19.0481, 72.9317], [19.0632, 72.9988], [19.056, 73.0178], [19.0336, 73.0181], [19.022, 73.019], [19.0186, 73.0389], [19.0258, 73.0592]], "s": [3, 4], "side": "a", "label": "Harbour Line", "real": true, "note": "Drawn through the main stations of the line."},
-    {"type": "mark", "at": [19.0632, 72.9988], "s": [3, 3], "label": "Vashi"},
-    {"type": "mark", "at": [19.0258, 73.0592], "s": [3, 4], "label": "Kharghar station"},
-    {"type": "mark", "at": [19.062, 73.0747], "s": [3, 4], "label": "Loud Park"},
-    {"type": "route", "by": "train", "path": [[19.019, 73.0395], [19.0225, 73.0485], [19.0295, 73.0585], [19.0375, 73.0637], [19.0405, 73.0705], [19.0435, 73.0745], [19.053, 73.0762], [19.0576, 73.0765], [19.0639, 73.0774]], "s": [4, 4], "side": "b", "label": "Metro Line 1", "real": true, "note": "The line of the viaduct, read off a satellite picture."},
-    {"type": "mark", "at": [19.0639, 73.0774], "s": [4, null], "label": "Pethpada metro station"},
-    {"type": "area", "poly": [[19.06126, 73.07274], [19.06252, 73.07272], [19.06298, 73.07291], [19.06298, 73.07329], [19.06261, 73.07354], [19.063, 73.07449], [19.06453, 73.0747], [19.06436, 73.07537], [19.06437, 73.0765], [19.06374, 73.07661], [19.06256, 73.07643], [19.06149, 73.07554], [19.06102, 73.07597], [19.06075, 73.07597], [19.0605, 73.0757], [19.06003, 73.0757], [19.05966, 73.07532], [19.05993, 73.07484], [19.06022, 73.07475], [19.05983, 73.07428], [19.05983, 73.0738], [19.06021, 73.07379], [19.06046, 73.07351], [19.06077, 73.07358]], "s": [5, 5], "label": "Festival floor, 2025", "side": "c", "note": "Outline measured on the Sentinel-2 picture of 22 November 2025, correct to about 10 m."},
-    {"type": "mark", "at": [19.0607, 73.0736], "s": [5, 5], "label": "South-west stage (our reading)", "note": "Read from the satellite picture. No official plan is public."},
-    {"type": "mark", "at": [19.0643, 73.0754], "s": [5, 5], "label": "North stage (our reading)", "note": "Read from the satellite picture. No official plan is public."},
-    {"type": "area", "poly": [[19.0627, 73.07253], [19.06288, 73.07253], [19.0628, 73.07348], [19.06242, 73.07349], [19.06236, 73.07369], [19.06323, 73.0746], [19.06399, 73.0747], [19.06397, 73.07556], [19.06418, 73.07565], [19.06401, 73.07613], [19.06256, 73.07614], [19.06224, 73.07569], [19.06183, 73.07558], [19.06163, 73.07518], [19.06111, 73.07578], [19.06021, 73.0756], [19.06012, 73.07589], [19.05985, 73.07589], [19.05975, 73.07542], [19.05984, 73.07504], [19.06004, 73.07495], [19.06001, 73.07418], [19.06089, 73.07345], [19.06108, 73.07311], [19.06099, 73.07265], [19.06253, 73.07296], [19.0627, 73.07284]], "s": [6, 7], "label": "Festival floor, 2026", "side": "c", "note": "Outline measured on the Sentinel-2 picture of 12 December 2026, correct to about 10 m."},
-    {"type": "mark", "at": [19.0608, 73.0733], "s": [7, 7], "label": "South-west stage (our reading)", "note": "Read from the satellite picture. No official plan is public."},
-    {"type": "mark", "at": [19.0641, 73.0755], "s": [7, 7], "label": "North stage (our reading)", "note": "Read from the satellite picture. No official plan is public."}
-  ],
-  "sides": {"a": {"name": "Suburban train", "ink": "#9cc7ff"}, "b": {"name": "Metro", "ink": "#c9b8ff"}, "c": {"name": "Festival floor", "ink": "#ff9ec4"}},
-  "close": "loud-park"
+ "id": "rolling-loud",
+ "title": "Rolling Loud India at Loud Park",
+ "kind": "culture",
+ "from": "2025-11-08",
+ "to": "2026-12-14",
+ "year": 2025.89,
+ "words": [
+  "rolling loud",
+  "rolling loud india",
+  "loud park",
+  "kharghar",
+  "khargar",
+  "navi mumbai",
+  "karan aujla",
+  "central cee",
+  "wiz khalifa",
+  "don toliver",
+  "burna boy",
+  "metro boomin",
+  "gunna",
+  "divine",
+  "hanumankind",
+  "hip hop festival",
+  "rap festival",
+  "concert",
+  "budx",
+  "pethpada"
+ ],
+ "at": [
+  19.062,
+  73.0747
+ ],
+ "sum": "India's edition of the hip-hop festival Rolling Loud takes place on an open field in Kharghar, Navi Mumbai. The first was on 22 and 23 November 2025, the second on 12 and 13 December 2026. Stages and crowd in this view are drawn by us, not photographed.",
+ "note": "Stages and crowd are drawn. The outline of the floor is measured on Sentinel-2 pictures. Where the stages stood is our reading of those pictures; no official plan is public.",
+ "sources": [
+  {
+   "t": "Copernicus Sentinel-2, picture of 22 November 2025",
+   "u": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/Q/BB/2025/11/S2B_43QBB_20251122_0_L2A/TCI.tif"
+  },
+  {
+   "t": "Copernicus Sentinel-2, picture of 12 December 2026",
+   "u": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/Q/BB/2026/12/S2C_43QBB_20261212_0_L2A/TCI.tif"
+  },
+  {
+   "t": "Rolling Loud India 2025, JamBase",
+   "u": "https://www.jambase.com/festival/rolling-loud-india-2025"
+  },
+  {
+   "t": "Rolling Loud India makes debut with 65,000 fans, EVENTFAQS",
+   "u": "https://in.eventfaqs.com/2025/11/25/rolling-loud-india-makes-historic-debut-with-65000-fans-confirms-2026-return-following-landmark-success/"
+  },
+  {
+   "t": "Rolling Loud Nails Its Festival Debut in India, The Hollywood Reporter India",
+   "u": "https://www.hollywoodreporterindia.com/features/insight/rolling-loud-mumbai-karan-aujla-divine-wiz-khalifa-hanumankind-among-others-ignite-indias-first-edition"
+  },
+  {
+   "t": "Burna Boy, Metro Boomin, Gunna, Karan Aujla draw 55,000 fans, Bandwagon Asia",
+   "u": "https://www.bandwagon.asia/articles/burna-boy-metro-boomin-gunna-karan-aujla-more-draw-55-000-fans-to-rolling-loud-india-2026-festival-report"
+  },
+  {
+   "t": "Travel guide: how to reach Loud Park, The Free Press Journal",
+   "u": "https://www.freepressjournal.in/lifestyle/rolling-loud-india-2026-travel-guide-how-to-reach-loud-park-kharghar-in-navi-mumbai-by-train-metro-and-more"
+  },
+  {
+   "t": "Rolling Loud, Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Rolling_Loud"
+  },
+  {
+   "t": "Line 1 (Navi Mumbai Metro), Wikipedia",
+   "u": "https://en.wikipedia.org/wiki/Line_1_(Navi_Mumbai_Metro)"
+  }
+ ],
+ "steps": [
+  {
+   "date": "November 2025",
+   "iso": "2025-11-08T17:30+05:30",
+   "title": "A festival comes to Navi Mumbai",
+   "say": "Rolling Loud, a hip-hop festival that began in Miami, holds its first edition in India. The place is Kharghar in Navi Mumbai, across the creek from the island city of Mumbai.",
+   "view": {
+    "lat": 19.02,
+    "lon": 72.98,
+    "km": 95,
+    "pitch": 45,
+    "head": 20
+   },
+   "ms": 10000,
+   "sun": true
+  },
+  {
+   "date": "9 November 2025",
+   "iso": "2025-11-09T11:23+05:30",
+   "title": "Most days it is an open field",
+   "say": "The ground is open land in Sector 31, between a tree-lined road and the metro. The festival calls it Loud Park. Two weeks before the show a satellite saw bare earth here.",
+   "view": {
+    "lat": 19.0632,
+    "lon": 73.0747,
+    "km": 2.6,
+    "pitch": 45,
+    "head": 0
+   },
+   "ms": 10000,
+   "sun": true
+  },
+  {
+   "date": "22 November 2025, 11:23",
+   "iso": "2025-11-22T11:23+05:30",
+   "title": "Seen from space on day one",
+   "say": "On the morning of the first day a Sentinel-2 satellite passed in clear weather. It saw a blue and pink floor of about 13 hectares, laid out for the crowd.",
+   "view": {
+    "lat": 19.0621,
+    "lon": 73.0747,
+    "km": 1.9,
+    "pitch": 40,
+    "head": 0
+   },
+   "ms": 9500,
+   "sun": true
+  },
+  {
+   "date": "22 November 2025, midday",
+   "iso": "2025-11-22T12:30+05:30",
+   "title": "By train from Mumbai",
+   "say": "Harbour Line trains run from the old city, over Vashi creek, to Kharghar station. From there it is about 4 km more by road.",
+   "view": {
+    "lat": 19.01,
+    "lon": 72.95,
+    "km": 62,
+    "pitch": 48,
+    "head": 15
+   },
+   "ms": 10000,
+   "sun": true
+  },
+  {
+   "date": "22 November 2025, afternoon",
+   "iso": "2025-11-22T14:00+05:30",
+   "title": "By metro to the ground",
+   "say": "Metro Line 1 starts at Belapur and stops at Pethpada. That station stands on the edge of the ground.",
+   "view": {
+    "lat": 19.043,
+    "lon": 73.058,
+    "km": 14,
+    "pitch": 52,
+    "head": 20
+   },
+   "ms": 9000,
+   "sun": true
+  },
+  {
+   "date": "22 and 23 November 2025",
+   "iso": "2025-11-22T19:30+05:30",
+   "title": "The first edition",
+   "say": "Two stages stand at the far ends of the ground. Central Cee and Wiz Khalifa lead the first day, Karan Aujla and Don Toliver the second. The organisers count 65,000 people over two days.",
+   "view": {
+    "lat": 19.0616,
+    "lon": 73.0745,
+    "km": 1.3,
+    "pitch": 62,
+    "head": 10
+   },
+   "ms": 10500,
+   "sun": true
+  },
+  {
+   "date": "12 December 2026, 11:23",
+   "iso": "2026-12-12T11:23+05:30",
+   "title": "A year later, the same field",
+   "say": "Early listings for 2026 said the place was still to be announced. It was Loud Park again. The satellite passed on the first morning once more and saw the new floor, about 9 hectares.",
+   "view": {
+    "lat": 19.0619,
+    "lon": 73.0746,
+    "km": 1.9,
+    "pitch": 40,
+    "head": 0
+   },
+   "ms": 10500,
+   "sun": true
+  },
+  {
+   "date": "12 and 13 December 2026",
+   "iso": "2026-12-12T20:00+05:30",
+   "title": "The second edition",
+   "say": "Burna Boy, Metro Boomin and Big Sean play on Saturday, Gunna and Karan Aujla on Sunday. The organisers count 55,000 people, 30 artists and two stages.",
+   "view": {
+    "lat": 19.0619,
+    "lon": 73.0746,
+    "km": 0.78,
+    "pitch": 66,
+    "head": 200
+   },
+   "ms": 16000,
+   "sun": true
+  },
+  {
+   "date": "14 December 2026",
+   "iso": "2026-12-14T11:23+05:30",
+   "title": "The floor is lifted",
+   "say": "On Monday the satellite saw parts of the floor already gone. The organisers say the festival comes back in 2027.",
+   "view": {
+    "lat": 19.063,
+    "lon": 73.0747,
+    "km": 3,
+    "pitch": 45,
+    "head": 0
+   },
+   "ms": 8500,
+   "sun": true
+  }
+ ],
+ "things": [
+  {
+   "type": "mark",
+   "at": [
+    18.9398,
+    72.8354
+   ],
+   "s": [
+    0,
+    0
+   ],
+   "label": "Mumbai"
+  },
+  {
+   "type": "mark",
+   "at": [
+    19.062,
+    73.0747
+   ],
+   "s": [
+    0,
+    0
+   ],
+   "label": "Loud Park, Kharghar"
+  },
+  {
+   "type": "mark",
+   "at": [
+    19.0639,
+    73.0774
+   ],
+   "s": [
+    1,
+    2
+   ],
+   "label": "Pethpada metro station"
+  },
+  {
+   "type": "area",
+   "poly": [
+    [
+     19.0688,
+     73.0728
+    ],
+    [
+     19.0686,
+     73.0779
+    ],
+    [
+     19.0645,
+     73.0774
+    ],
+    [
+     19.058,
+     73.0765
+    ],
+    [
+     19.0584,
+     73.0714
+    ],
+    [
+     19.064,
+     73.0721
+    ]
+   ],
+   "s": [
+    1,
+    1
+   ],
+   "label": "Open land, Sector 31"
+  },
+  {
+   "type": "area",
+   "poly": [
+    [
+     19.06126,
+     73.07274
+    ],
+    [
+     19.06252,
+     73.07272
+    ],
+    [
+     19.06298,
+     73.07291
+    ],
+    [
+     19.06298,
+     73.07329
+    ],
+    [
+     19.06261,
+     73.07354
+    ],
+    [
+     19.063,
+     73.07449
+    ],
+    [
+     19.06453,
+     73.0747
+    ],
+    [
+     19.06436,
+     73.07537
+    ],
+    [
+     19.06437,
+     73.0765
+    ],
+    [
+     19.06374,
+     73.07661
+    ],
+    [
+     19.06256,
+     73.07643
+    ],
+    [
+     19.06149,
+     73.07554
+    ],
+    [
+     19.06102,
+     73.07597
+    ],
+    [
+     19.06075,
+     73.07597
+    ],
+    [
+     19.0605,
+     73.0757
+    ],
+    [
+     19.06003,
+     73.0757
+    ],
+    [
+     19.05966,
+     73.07532
+    ],
+    [
+     19.05993,
+     73.07484
+    ],
+    [
+     19.06022,
+     73.07475
+    ],
+    [
+     19.05983,
+     73.07428
+    ],
+    [
+     19.05983,
+     73.0738
+    ],
+    [
+     19.06021,
+     73.07379
+    ],
+    [
+     19.06046,
+     73.07351
+    ],
+    [
+     19.06077,
+     73.07358
+    ]
+   ],
+   "s": [
+    2,
+    2
+   ],
+   "label": "Festival floor, 2025",
+   "side": "c",
+   "note": "Outline measured on the Sentinel-2 picture of 22 November 2025, correct to about 10 m."
+  },
+  {
+   "type": "mark",
+   "at": [
+    18.9398,
+    72.8354
+   ],
+   "s": [
+    3,
+    3
+   ],
+   "label": "Mumbai CSMT"
+  },
+  {
+   "type": "route",
+   "by": "train",
+   "path": [
+    [
+     18.9398,
+     72.8354
+    ],
+    [
+     18.9664,
+     72.8441
+    ],
+    [
+     18.9987,
+     72.8545
+    ],
+    [
+     19.016,
+     72.8588
+    ],
+    [
+     19.0656,
+     72.8791
+    ],
+    [
+     19.0631,
+     72.9006
+    ],
+    [
+     19.0481,
+     72.9317
+    ],
+    [
+     19.0632,
+     72.9988
+    ],
+    [
+     19.056,
+     73.0178
+    ],
+    [
+     19.0336,
+     73.0181
+    ],
+    [
+     19.022,
+     73.019
+    ],
+    [
+     19.0186,
+     73.0389
+    ],
+    [
+     19.0258,
+     73.0592
+    ]
+   ],
+   "s": [
+    3,
+    4
+   ],
+   "side": "a",
+   "label": "Harbour Line",
+   "real": true,
+   "note": "Drawn through the main stations of the line."
+  },
+  {
+   "type": "mark",
+   "at": [
+    19.0632,
+    72.9988
+   ],
+   "s": [
+    3,
+    3
+   ],
+   "label": "Vashi"
+  },
+  {
+   "type": "mark",
+   "at": [
+    19.0258,
+    73.0592
+   ],
+   "s": [
+    3,
+    4
+   ],
+   "label": "Kharghar station"
+  },
+  {
+   "type": "mark",
+   "at": [
+    19.062,
+    73.0747
+   ],
+   "s": [
+    3,
+    4
+   ],
+   "label": "Loud Park"
+  },
+  {
+   "type": "route",
+   "by": "train",
+   "path": [
+    [
+     19.019,
+     73.0395
+    ],
+    [
+     19.0225,
+     73.0485
+    ],
+    [
+     19.0295,
+     73.0585
+    ],
+    [
+     19.0375,
+     73.0637
+    ],
+    [
+     19.0405,
+     73.0705
+    ],
+    [
+     19.0435,
+     73.0745
+    ],
+    [
+     19.053,
+     73.0762
+    ],
+    [
+     19.0576,
+     73.0765
+    ],
+    [
+     19.0639,
+     73.0774
+    ]
+   ],
+   "s": [
+    4,
+    4
+   ],
+   "side": "b",
+   "label": "Metro Line 1",
+   "real": true,
+   "note": "The line of the viaduct, read off a satellite picture."
+  },
+  {
+   "type": "mark",
+   "at": [
+    19.0639,
+    73.0774
+   ],
+   "s": [
+    4,
+    null
+   ],
+   "label": "Pethpada metro station"
+  },
+  {
+   "type": "area",
+   "poly": [
+    [
+     19.06126,
+     73.07274
+    ],
+    [
+     19.06252,
+     73.07272
+    ],
+    [
+     19.06298,
+     73.07291
+    ],
+    [
+     19.06298,
+     73.07329
+    ],
+    [
+     19.06261,
+     73.07354
+    ],
+    [
+     19.063,
+     73.07449
+    ],
+    [
+     19.06453,
+     73.0747
+    ],
+    [
+     19.06436,
+     73.07537
+    ],
+    [
+     19.06437,
+     73.0765
+    ],
+    [
+     19.06374,
+     73.07661
+    ],
+    [
+     19.06256,
+     73.07643
+    ],
+    [
+     19.06149,
+     73.07554
+    ],
+    [
+     19.06102,
+     73.07597
+    ],
+    [
+     19.06075,
+     73.07597
+    ],
+    [
+     19.0605,
+     73.0757
+    ],
+    [
+     19.06003,
+     73.0757
+    ],
+    [
+     19.05966,
+     73.07532
+    ],
+    [
+     19.05993,
+     73.07484
+    ],
+    [
+     19.06022,
+     73.07475
+    ],
+    [
+     19.05983,
+     73.07428
+    ],
+    [
+     19.05983,
+     73.0738
+    ],
+    [
+     19.06021,
+     73.07379
+    ],
+    [
+     19.06046,
+     73.07351
+    ],
+    [
+     19.06077,
+     73.07358
+    ]
+   ],
+   "s": [
+    5,
+    5
+   ],
+   "label": "Festival floor, 2025",
+   "side": "c",
+   "note": "Outline measured on the Sentinel-2 picture of 22 November 2025, correct to about 10 m."
+  },
+  {
+   "type": "mark",
+   "at": [
+    19.0607,
+    73.0736
+   ],
+   "s": [
+    5,
+    5
+   ],
+   "label": "South-west stage (our reading)",
+   "note": "Read from the satellite picture. No official plan is public."
+  },
+  {
+   "type": "mark",
+   "at": [
+    19.0643,
+    73.0754
+   ],
+   "s": [
+    5,
+    5
+   ],
+   "label": "North stage (our reading)",
+   "note": "Read from the satellite picture. No official plan is public."
+  },
+  {
+   "type": "area",
+   "poly": [
+    [
+     19.0627,
+     73.07253
+    ],
+    [
+     19.06288,
+     73.07253
+    ],
+    [
+     19.0628,
+     73.07348
+    ],
+    [
+     19.06242,
+     73.07349
+    ],
+    [
+     19.06236,
+     73.07369
+    ],
+    [
+     19.06323,
+     73.0746
+    ],
+    [
+     19.06399,
+     73.0747
+    ],
+    [
+     19.06397,
+     73.07556
+    ],
+    [
+     19.06418,
+     73.07565
+    ],
+    [
+     19.06401,
+     73.07613
+    ],
+    [
+     19.06256,
+     73.07614
+    ],
+    [
+     19.06224,
+     73.07569
+    ],
+    [
+     19.06183,
+     73.07558
+    ],
+    [
+     19.06163,
+     73.07518
+    ],
+    [
+     19.06111,
+     73.07578
+    ],
+    [
+     19.06021,
+     73.0756
+    ],
+    [
+     19.06012,
+     73.07589
+    ],
+    [
+     19.05985,
+     73.07589
+    ],
+    [
+     19.05975,
+     73.07542
+    ],
+    [
+     19.05984,
+     73.07504
+    ],
+    [
+     19.06004,
+     73.07495
+    ],
+    [
+     19.06001,
+     73.07418
+    ],
+    [
+     19.06089,
+     73.07345
+    ],
+    [
+     19.06108,
+     73.07311
+    ],
+    [
+     19.06099,
+     73.07265
+    ],
+    [
+     19.06253,
+     73.07296
+    ],
+    [
+     19.0627,
+     73.07284
+    ]
+   ],
+   "s": [
+    6,
+    6
+   ],
+   "label": "Festival floor, 2026",
+   "side": "c",
+   "note": "Outline measured on the Sentinel-2 picture of 12 December 2026, correct to about 10 m."
+  },
+  {
+   "type": "mark",
+   "at": [
+    19.0608,
+    73.0733
+   ],
+   "s": [
+    7,
+    7
+   ],
+   "label": "South-west stage (our reading)",
+   "note": "Read from the satellite picture. No official plan is public."
+  },
+  {
+   "type": "mark",
+   "at": [
+    19.0641,
+    73.0755
+   ],
+   "s": [
+    7,
+    7
+   ],
+   "label": "North stage (our reading)",
+   "note": "Read from the satellite picture. No official plan is public."
+  }
+ ],
+ "sides": {
+  "a": {
+   "name": "Suburban train",
+   "ink": "#9cc7ff"
+  },
+  "b": {
+   "name": "Metro",
+   "ink": "#c9b8ff"
+  },
+  "c": {
+   "name": "Festival floor",
+   "ink": "#ff9ec4"
+  }
+ },
+ "close": "loud-park"
 }

@@ -25,6 +25,10 @@ def match(a, m, ref, k=.7, local=.35, chroma=None):
     if local:
         r = max(a.shape[:2]) / 14; f = lambda z: np.stack([ndimage.gaussian_filter(z[..., i], r) for i in range(3)], -1); o = o + local * np.clip(f(ref) - f(o), -.15, .15)
     return np.where(o > .85, .85 + .15 * (1 - np.exp(-(o - .85) / .15)), np.clip(o, 0, None)).astype(np.float32)
+def levels(a, m, k=.75):
+    """a clear darkest and lightest tone, so that the picture is not milky"""
+    g = (a @ LUM)[m][::7]; lo, hi = np.percentile(g, [.6, 99.6]); b = (a - lo) / (hi - lo) * .9 + .045; o = a * (1 - k) + b * k; g = (o @ LUM)[..., None]; o = g + (o - g) * 1.08
+    return np.where(o > .88, .88 + .12 * (1 - np.exp(-(o - .88) / .12)), np.clip(o, 0, None)).astype(np.float32)
 def save(a, f, cap, q=80):
     im = Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)); f.parent.mkdir(parents=True, exist_ok=True)
     while True:
@@ -62,7 +66,8 @@ def draw(L, p, under):
         if m.mean() < .99999: print("   share with picture", round(float(m.mean()), 4)); L["_gap"] = round(float(1 - m.mean()), 4); gap = m if m.mean() < .9995 else None; a = fill(a, m)
         if L.get("grey"): g = a @ LUM; v = g[m]; lo, hi = np.percentile(v, [.5, 99.5]); g = np.clip((g - lo) / (hi - lo), 0, 1) ** L.get("ggamma", 1); a = np.repeat((g * .94 + .02)[..., None], 3, -1).astype(np.float32)
         r = under and next((x for x in (at(u, b, W, H) for u in reversed(under)) if x is not None), None)
-        if r is not None and not L.get("grey") and L.get("k", .7): a = match(a, m, r, L.get("k", .7), L.get("local", .35), L.get("chroma"))
+        if r is not None and not L.get("grey") and L.get("k", .7): a = match(a, m, r, *(L.get(q, v) for q, v in zip(("k", "local", "chroma"), (.35, .12, .3) if s in ("ign", "pnoa", "pdok", "gsi", "naip") else (.6, .2, .7))))
+        if not L.get("grey"): a = levels(a, m)
         if L.get("sharp"): a = sharpen(a, 1, L["sharp"])
         if gap is not None and r is not None: t = ndimage.distance_transform_edt(ndimage.binary_opening(np.pad(gap, 1, mode="edge"), iterations=2))[1:-1, 1:-1]; t = np.clip(t / (W / 40), 0, 1)[..., None]; a = (a * t + r * (1 - t)).astype(np.float32)   # where the sharp photo ends, the wider one goes on
     if L.get("sat"): g = (a @ LUM)[..., None]; a = np.clip(g + (a - g) * L["sat"], 0, 1)

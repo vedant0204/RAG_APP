@@ -32,11 +32,15 @@ def runways(refs):
         if x["closed"] == "1": continue
         a, b = (num(x["le_latitude_deg"]), num(x["le_longitude_deg"])), (num(x["he_latitude_deg"]), num(x["he_longitude_deg"])); ft = num(x["length_ft"]) or 0; w = round((num(x["width_ft"]) or 148) * 0.3048)
         if None in a or None in b: continue
+        off = [(num(x[k]) or 0) * 0.3048 for k in ("le_displaced_threshold_ft", "he_displaced_threshold_ft")]; L0, d0 = ft * 0.3048, km(a, b) * 1000
+        if sum(off) > 0 and L0 and d0 > 500 and abs(d0 + sum(off) - L0) < abs(d0 - L0): # the points are where planes touch down, the runway goes on behind them
+            a, b = tuple(a[i] + (a[i] - b[i]) * off[0] / d0 for i in (0, 1)), tuple(b[i] + (b[i] - a[i]) * off[1] / d0 for i in (0, 1))
         d = km(a, b) * 1000; hard = not re.search(r"(?i)grass|turf|dirt|gravel|grvl|sand|water|ice|snow|soil|clay|laterite|^GR|^TU|^WAT", x["surface"] or "")
-        if d < 500 or d > 6200 or (ft and abs(d - ft * 0.3048) > max(250, 0.14 * d)): continue # ends that do not fit the stated length
+        way = bearing(a, b); fits = not ft or abs(d - ft * 0.3048) <= max(250, 0.14 * d); right = [abs((way + 180 * i - h + 540) % 360 - 180) < 4 for i, h in enumerate((num(x["le_heading_degT"]), num(x["he_heading_degT"]))) if h is not None]
+        if d < 500 or d > 5600 or not (fits or (right and all(right) and abs(d - ft * 0.3048) < 0.35 * d)): continue # ends that fit neither the stated length nor the stated direction
         if any(km(a, s[0]) < 0.03 and km(b, s[1]) < 0.03 for s in seen): continue
         seen.append((a, b)); el = [num(x["le_elevation_ft"]), num(x["he_elevation_ft"])]; el = [None if e is None else round(e * 0.3048) for e in el]
-        out.append([round(a[0], 5), round(a[1], 5), round(b[0], 5), round(b[1], 5), round(ft * 0.3048 or d), min(80, max(18, w)), x["le_ident"], x["he_ident"], el[0], el[1], int(hard)])
+        out.append([round(a[0], 5), round(a[1], 5), round(b[0], 5), round(b[1], 5), round(ft * 0.3048 if fits and ft else d), min(80, max(18, w)), x["le_ident"], x["he_ident"], el[0], el[1], int(hard), *([round(off[0]), round(off[1])] if sum(off) > 30 else [])]) # the last two: metres before the place where planes may touch down
     return sorted(out, key=lambda q: (-q[10], -q[4]))[:6]
 def ports():
     by = collections.defaultdict(list)
@@ -50,7 +54,7 @@ def ports():
 def airlines():
     d = json.load(open(RAW / "wd/airlines.json"))["results"]["bindings"]; by = collections.defaultdict(dict); val = lambda b, k: b.get(k, {}).get("value", "")
     for b in d: q = val(b, "a"); by[val(b, "icao")].setdefault(q, dict(name=val(b, "aLabel"), end=val(b, "end")[:10], page=urllib.parse.unquote(val(b, "page")[30:]).replace("_", " "), iata=val(b, "iata")))
-    fix = {"AIC": "Air India", "UAE": "Emirates", "IGO": "IndiGo", "SEJ": "SpiceJet", "AXB": "Air India Express", "SKW": "SkyWest Airlines", "SWR": "Swiss", "KLM": "KLM", "SAS": "SAS", "TOM": "TUI Airways", "ENT": "Enter Air", "EJU": "easyJet Europe", "EZS": "easyJet Switzerland", "EZY": "easyJet", "RYR": "Ryanair", "RUK": "Ryanair UK", "WMT": "Wizz Air Malta", "WUK": "Wizz Air UK", "WZZ": "Wizz Air", "WAZ": "Wizz Air Abu Dhabi", "FDX": "FedEx Express", "UPS": "UPS Airlines"}; gone = {"VTI", "GWI", "JAI", "COA", "AWE", "NWA", "TCX", "BER", "MON", "FLI", "GOW", "SBI" if False else "", "LLX"}
+    fix = {"AIC": "Air India", "UAE": "Emirates", "IGO": "IndiGo", "SEJ": "SpiceJet", "AXB": "Air India Express", "SKW": "SkyWest Airlines", "SWR": "Swiss", "KLM": "KLM", "SAS": "SAS", "TOM": "TUI Airways", "ENT": "Enter Air", "EJU": "easyJet Europe", "EZS": "easyJet Switzerland", "EZY": "easyJet", "RYR": "Ryanair", "RUK": "Ryanair UK", "WMT": "Wizz Air Malta", "WUK": "Wizz Air UK", "WZZ": "Wizz Air", "WAZ": "Wizz Air Abu Dhabi", "FDX": "FedEx Express", "UPS": "UPS Airlines", "UAL": "United Airlines", "DAL": "Delta Air Lines", "ADY": "Air Arabia Abu Dhabi", "AZU": "Azul Brazilian Airlines", "BBC": "Biman Bangladesh Airlines", "DKH": "Juneyao Air", "KNE": "Flynas", "LZB": "Bulgaria Air", "SBI": "S7 Airlines", "SEH": "Sky Express"}; gone = {"VTI", "GWI", "JAI", "COA", "AWE", "NWA", "TCX", "BER", "MON", "FLI", "GOW", "LLX"}
     out = {}
     for c, m in by.items():
         live = [x for x in m.values() if not x["end"] and not re.match(r"^Q\d+$", x["name"])]; dead = not live
@@ -82,7 +86,22 @@ def links():
         m = re.match(r"https?://en\.(?:m\.)?wikipedia\.org/wiki/([^#?]+)", r["wikipedia_link"]); code = r["iata_code"]
         for c in {r["ident"], r["icao_code"], r["gps_code"]} - {""}: icao[c] = code
         if m: page.setdefault(end(urllib.parse.unquote(m[1])), code)
-    line = airlines(); listed, wrote = collections.defaultdict(set), set(); unknown = collections.Counter()
+    line = airlines()
+    seen = collections.defaultdict(set); gone = {c for c, a in line.items() if a["gone"]}
+    for cs, al, legs in routes():
+        for x, y in zip(legs, legs[1:]):
+            a, b = icao.get(x), icao.get(y)
+            if a and b and a != b: seen[tuple(sorted((a, b)))].add(al)
+    # a link in a list may use another name than the title of the article: then the words of it must all fit one airport that flight numbers connect with this one
+    few = set("airport international intl regional the of de del da do la le el al and municipal domestic air base".split()); words = {}
+    for r in SERVED: words[r["iata_code"]] = set(flat(" ".join((r["name"], r["municipality"], r["keywords"]))).split())
+    mates = collections.defaultdict(set)
+    for a, b in seen: mates[a].add(b); mates[b].add(a)
+    def guess(a, t):
+        w = set(flat(re.sub(r"\(.*?\)", "", t)).split()) - few
+        if not w: return None
+        c = [b for b in mates[a] if w <= words[b]]; return c[0] if len(c) == 1 else None
+    listed, wrote = collections.defaultdict(set), set(); unknown = collections.Counter()
     LINK = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]*))?\]\]"); HEAD = re.compile(r"\n(=+[^=\n]+=+|;[^\n]+|'{3}[^'\n]+'{3}\s*\n)")
     for t, x in text.items():
         a = page.get(end(t))
@@ -114,14 +133,9 @@ def links():
                 for l in LINK.finditer(to):
                     q = re.match(r"\s*\(([^)]*)\)", to[l.end():l.end() + 60])
                     if q and re.search(r"(?i)begin|resum|start|from ", q[1]): continue # announced, not flying yet
-                    b = page.get(end(l[1]))
+                    b = page.get(end(l[1])) or guess(a, end(l[1]))
                     if b and b != a: listed[(a, b)].add(name)
                     elif not b: unknown[end(l[1])] += 1
-    seen = collections.defaultdict(set); gone = {c for c, a in line.items() if a["gone"]}
-    for cs, al, legs in routes():
-        for x, y in zip(legs, legs[1:]):
-            a, b = icao.get(x), icao.get(y)
-            if a and b and a != b: seen[tuple(sorted((a, b)))].add(al)
     out = {}; why = collections.Counter(); pairs = {tuple(sorted(p)) for p in listed}
     for p in pairs | set(seen):
         a, b = p; A, B, V = listed.get((a, b), set()), listed.get((b, a), set()), seen.get(p, set())
@@ -131,7 +145,7 @@ def links():
             else: why["dropped: only one of two lists"] += 1
         elif a in wrote or b in wrote: why["dropped: VRS only, not on Wikipedia"] += 1
         else:
-            live = {line[c]["name"] for c in V if c in line and c not in gone and not re.search(r"(?i)cargo|freight|fedex|ups |dhl|military|air force|navy|ambulance|netjets|charter|jet ?aviation", line[c]["name"])}
+            live = {line[c]["name"] for c in V if c in line and c not in gone and not re.match(r"^Q\d+$", line[c]["name"]) and not re.search(r"(?i)cargo|freight|fedex|ups |dhl|military|air force|navy|ambulance|netjets|charter|jet ?aviation", line[c]["name"])}
             if live: out[p] = live; why["VRS only"] += 1
             else: why["dropped: airline gone"] += 1
     print(len(text), "articles,", len(wrote), "with a list;", len(out), "links", dict(why)); (RAW / "unknown.json").write_text(json.dumps([t for t, n in unknown.most_common() if t not in known and len(t) < 90][:1500])); print(len(unknown), "unknown", unknown.most_common(12))
@@ -206,7 +220,7 @@ def sky():
     def prow(c): r = where[c]; return [r["iata_code"] or c, re.sub(r"\s*/.*$", "", r["name"]), city(r), r["iso_country"], round(float(r["latitude_deg"]), 4), round(float(r["longitude_deg"]), 4)]
     cols = collections.defaultdict(list)
     for r, g in zip(P, gap):
-        cols["sign"].append(r["sign"]); cols["line"].append(idx(lc, al, r["sign"][:3], lambda: [r["sign"][:3], line[r["sign"][:3]]["name"]])); cols["type"].append(idx(tc, ty, r["type"], lambda: [r["type"], TYPE.get(r["type"], r["type"]), size(r["type"])]))
+        cols["sign"].append(r["sign"]); cols["line"].append(idx(lc, al, r["sign"][:3], lambda: [r["sign"][:3], re.sub(r"^Q\d+$", r["sign"][:3], line[r["sign"][:3]]["name"])])); cols["type"].append(idx(tc, ty, r["type"], lambda: [r["type"], TYPE.get(r["type"], r["type"]), size(r["type"])]))
         cols["lat"].append(round(r["lat"], 3)); cols["lon"].append(round(r["lon"], 3)); cols["m"].append(r["m"]); cols["kmh"].append(r["kmh"]); cols["a"].append(idx(pc, port, r["a"], lambda: prow(r["a"]))); cols["b"].append(idx(pc, port, r["b"], lambda: prow(r["b"]))); cols["gap"].append(g)
     save("sky.json", dict(time=T, note="Aircraft positions: adsb.lol volunteers, ODbL 1.0. Routes: VRS standing data, CC0. Only airline flights whose public route fits their position. Few receivers over oceans, Africa, India and China, so many flights are missing there. Nothing was added.", dropped={k: v for k, v in n.items()}, ports=port, airlines=al, types=ty, planes=cols))
 

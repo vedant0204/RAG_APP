@@ -50,6 +50,7 @@ const TOWN_F = `precision mediump float; uniform float power; varying float vA; 
 
 /** Position of the last entry that is not above x, or -1. */
 const before = (list, x) => { let a = 0, b = list.length; while (a < b) { const m = (a + b) >> 1; if (list[m] <= x) a = m + 1; else b = m; } return a - 1; };
+const CALL = { "Union of Soviet Socialist Republics": "Soviet Union", "United States of America": "United States", "Republic of India": "India", "People's Republic of China": "China" }; // long names said short
 const num = (n) => Math.round(n).toLocaleString("en-GB");
 
 export class Past {
@@ -83,7 +84,7 @@ export class Past {
   }
   /** The rows of the state table that are on the map of a year, in the order of their numbers in the picture. */
   #rows(y) { if (this.rowsOf !== y) { this.rowsOf = y; this.rows = this.map.rows.filter((r) => r[1] <= y && y <= r[2]); } return this.rows; }
-  #say(name, y) { return (y >= 1947 && this.map.short[name]) || name; }
+  #say(name, y) { return (y >= 1947 && this.map.short[name]) || CALL[name] || name; }
   #dates(i) { const s = this.map.states[i], d = this.map.dates[`${s[0]}|${s[1] || s[0]}`], a = this.map.span[i]; return d || a; }
   /** The states of the current year with a place for the name, largest first. */
   names() {

@@ -40,8 +40,11 @@ def best(e, k):
     if not w: return None
     top = [x for x in w if x[4]] or w; top.sort(key=lambda x: (-x[2], x[1])); return day(*top[0][1:4])
 RE_D = re.compile(rf"(?:(\d{{1,2}})(?:st|nd|rd|th)?\s+(?:of\s+)?({MN})\.?,?\s+(\d{{1,4}})\s*(BC|BCE)?\b)|(?:\b({MN})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+(\d{{3,4}})\s*(BC|BCE)?\b)|(?:\b({MN})\.?,?\s+(\d{{3,4}})\s*(BC|BCE)?\b)", re.I)
+M_ = f"({MN})"; SPAN = [(re.compile(rf"\b(\d{{1,2}})\s*(?:[–—-]|to|and|/)\s*(\d{{1,2}})\s+{M_}\.?,?\s+(\d{{3,4}})", re.I), r"\1 \3 \4 ; \2 \3 \4"), (re.compile(rf"\b{M_}\.?\s+(\d{{1,2}})\s*(?:[–—-]|to|and|/)\s*(\d{{1,2}}),?\s+(\d{{3,4}})", re.I), r"\2 \1 \4 ; \3 \1 \4"),
+    (re.compile(rf"\b(\d{{1,2}})\s+{M_}\.?\s*(?:[–—-]|to|and|/)\s*(\d{{1,2}})\s+{M_}\.?,?\s+(\d{{3,4}})", re.I), r"\1 \2 \5 ; \3 \4 \5"), (re.compile(rf"\b{M_}\.?\s+(\d{{1,2}})\s*(?:[–—-]|to|and|/)\s*{M_}\.?\s+(\d{{1,2}}),?\s+(\d{{3,4}})", re.I), r"\2 \1 \5 ; \4 \3 \5"), (re.compile(rf"\b{M_}\.?\s*(?:[–—-]|to|and)\s*{M_}\.?,?\s+(\d{{3,4}})", re.I), r"\1 \3 ; \2 \3")]
 def dates(t):
     out = []
+    for a, b in SPAN: t = a.sub(b, t)
     for m in RE_D.finditer(t):
         if m[1]: x = (int(m[3]) * (-1 if m[4] else 1), MONTH[m[2].lower()], int(m[1]), "day")
         elif m[5]: x = (int(m[7]) * (-1 if m[8] else 1), MONTH[m[5].lower()], int(m[6]), "day")
@@ -52,10 +55,10 @@ def years(t):
     """Every year a text speaks of, also '1914–18' and '490 BC'."""
     s = set(); t = t.replace(",", "")
     for m in re.finditer(r"(?<![\d.])(\d{1,4})(?:\s*[–—-]\s*(\d{1,4}))?\s*(BCE?|B\.C\.)", t): s.add(-int(m[1])); m[2] and s.add(-int(m[2]))
-    for m in re.finditer(r"(?<![\d.])(\d{3,4})(?:\s*[–—/-]\s*(\d{1,4}))?(?![\d]|\s*(?:BC|km|m\b|ft|people|dead|men\b|ships))", t):
+    for m in re.finditer(r"(?<![\d.])(\d{3,4})(?:\s*[–—/-]\s*(\d{1,4}))?(?![\d]|\s*(?:BC|km|m\b|ft|people|dead|men\b|ships|years|days|weeks|months))", t):
         a = int(m[1]); s.add(a)
         if m[2]: b = m[2]; s.add(int(str(a)[:-len(b)] + b) if len(b) < len(str(a)) else int(b))
-    for m in re.finditer(r"\bAD (\d{1,4})|(\d{1,3}) (?:AD|CE)\b", t): s.add(int(m[1] or m[2]))
+    for m in re.finditer(r"\bAD (\d{1,4})(?:\s*[–—-]\s*(\d{1,4}))?|(\d{1,4})(?:\s*[–—-]\s*(\d{1,4}))?\s*(?:AD|CE)\b", t): s |= {int(x) for x in m.groups() if x}
     return {y for y in s if -5000 < y < 2028 and y}
 def centuries(t): return {(int(m[1]) * (-1 if m[2] else 1)) for m in re.finditer(r"\b(\d{1,2})(?:st|nd|rd|th)[- ]century( BC)?", t, re.I)} | {w * 1 for w in ()}
 cent = lambda y: math.ceil(y / 100) if y > 0 else -math.ceil(-y / 100)
@@ -84,7 +87,7 @@ def when(e, sort):
         return a, b, "unsure"
     if a[3] == "day" and box:
         same = [x for x in box if x[0] == a[0] and x[3] == "day"]
-        if same and a[:3] not in [x[:3] for x in box] and not re.search(r"\d\s*[–-]\s*\d{1,2}\s+(?:%s)|(?:%s)\s+\d{1,2}\s*[–-]" % (MN, MN), boxed(r, "date", "dates", "local date"), re.I): note["day taken from the article"] += 1; a = same[0]
+        if same and a[:3] not in [x[:3] for x in box]: note["day taken from the article"] += 1; a = same[0]
     if b and (b[0], b[1], b[2]) < (a[0], a[1], a[2]) and not (b[0] == a[0] and 0 in (b[1], a[1], b[2], a[2])): note["end before start, end dropped"] += 1; b = None
     if b and b[0] - a[0] > 3 and not near_year(b[0], ys) and sort != "founding": b = None if b[0] - a[0] > 60 else b
     return a, b, "checked"
@@ -119,6 +122,38 @@ def article_at(e):
         m = COORD.search(b)
         if m: return [round(float(m[1]) * (1 if m[2] == "N" else -1), 4), round(float(m[3]) * (1 if m[4] == "E" else -1), 4)]
 WIDE_KIND = {"war", "campaign", "conflict", "rebellion", "revolution", "genocide", "famine", "epidemic", "storm", "flood", "heat wave", "protest", "election", "treaty", "independence", "coup", "referendum", "sport", "strike", "drought", "expedition"}
+PADS = {}
+for q, w in W.items():
+    for k in ("Kennedy", "Cape Canaveral", "Baikonur", "Vandenberg", "Jiuquan", "Xichang", "Taiyuan", "Wenchang", "Plesetsk", "Guiana", "Tanegashima", "Uchinoura", "Satish Dhawan", "Mahia", "Wallops", "Starbase", "Vostochny", "Kapustin Yar", "Edwards"):
+        if w.get("at") and re.search(rf"\b{k}\b", w.get("name") or "") and re.search(r"Space|Cosmodrome|Launch|LC-|Pad|Site|Base|Range|Starbase|Mahia", w["name"]) and k not in PADS: PADS[k] = w["at"]
+PADS["Sriharikota"] = PADS.get("Satish Dhawan"); PADS["Kourou"] = PADS.get("Guiana"); PADS = {k: v for k, v in PADS.items() if v}
+CI = json.load(open(HERE.parent / "site/data/cities.json")); CO = json.load(open(HERE.parent / "site/data/countries.json")); ST = json.load(open(HERE.parent / "site/data/states.json")); GAZ = collections.defaultdict(list); A2 = {}
+for i, c in enumerate(CO): A2.setdefault(c["a2"], i)
+for i, n in enumerate(CI["name"]): GAZ[flat(n)].append((CI["pop"][i], CI["lat"][i] / 1e3, CI["lon"][i] / 1e3, A2.get(CI["a2"][2 * i:2 * i + 2]), 0))
+for n, c, a, b, _ in ST: GAZ[flat(n)].append((1, a, b, c, 1))
+COUNTRY = {flat(c["name"]): i for i, c in enumerate(CO)} | {flat(c["short"]): i for i, c in enumerate(CO)} | {flat(k): next(i for i, c in enumerate(CO) if c["id"] == v) for k, v in {"england": "GBR", "scotland": "GBR", "wales": "GBR", "northern ireland": "GBR", "u.s.": "USA", "us": "USA", "united states": "USA", "uk": "GBR", "south korea": "KOR", "north korea": "PRK", "russia": "RUS", "burma": "MMR", "czech republic": "CZE", "iran": "IRN", "syria": "SYR", "vietnam": "VNM", "turkey": "TUR", "british india": "IND", "soviet union": "RUS", "palestine": "PSE", "drc": "COD"}.items()}
+def geocode(e):
+    """Reads 'Location: Kampot, Cambodia' in an infobox: a town or state counts only if its country (or state) stands there too."""
+    t = boxed(TEXT.get(e), "location", "areas affected", "epicenter", "epicentre", "site", "place"); t = re.sub(r"\((?:now|present-day|modern|today)[^)]*?(?:in |-day )?([^()]*)\)", r", \1", t); w = [flat(x).strip() for x in re.split(r"[,;()/]| and | near | in | of |\bnear\b", t) if x.strip()]; w = [re.sub(r"^(the|northern|southern|eastern|western|central|modern|present-day|present day|now) ", "", x) for x in w]
+    lands = [COUNTRY[x] for x in w if x in COUNTRY]
+    for x in w:
+        if x in COUNTRY or x not in GAZ: continue
+        hit = [g for g in GAZ[x] if g[3] in lands] if lands else []
+        if hit: g = max(hit, key=lambda g: (g[4] == 0 and g[0] > 0, g[0])); g = next((h for h in hit if h[4] == 1), g) if g[4] == 0 and g[0] < 20000 and any(h[4] for h in hit) else g; note["place read from the article's box"] += 1; show["box"].append((D[e].get("wiki"), t[:90], x, g[1:3], g[4])); return [g[1], g[2]], g[4] == 1, "box"
+TOLD = re.compile(r"\b(?:in|at|near|on|outside|struck|hit|off) (?:the (?:city|town|port|village|capital|province|state) of |the capital,? |central |downtown |northern |southern |eastern |western )?((?:[A-ZÀ-Þ][\w'’-]+)(?:[ -][A-ZÀ-Þ][\w'’-]+){0,3})")
+def told(e):
+    """Last way out: 'signed in Tilsit', 'broke out in Lyon'. Counts only for a town of some size in a country the text or the database names; always marked as rough."""
+    r = TEXT.get(e)
+    if not r: return None
+    t = " ".join(sentences(strip(r["text"]))[:4]); f = " " + re.sub(r"[^a-z0-9]+", " ", flat(t + " " + (r.get("about") or ""))) + " "; own = set(filter(lambda i: i is not None, (COUNTRY.get(flat(W.get(q, {}).get("name") or "~")) for q in P.get(e, {}).get("P17", [])))); lands = own or {i for n, i in COUNTRY.items() if len(n) > 3 and f" {n} " in f}
+    for m in TOLD.finditer(t):
+        w = m[1].split(" ")
+        for n in range(len(w), 0, -1):
+            x = flat(" ".join(w[:n]))
+            if x in MONTH or x in COUNTRY or len(x) < 4: continue
+            hit = [g for g in GAZ.get(x, []) if g[3] in lands and (g[0] >= 40000 or g[4])]
+            if hit: g = max(hit, key=lambda g: g[0]); note["place read from the first lines"] += 1; show["told"].append((D[e].get("wiki"), t[max(0, m.start() - 30):m.end() + 12], g[1:])); return [g[1], g[2]], True, "told"
+    if len(own) == 1 and D[e].get("s", 0) >= 12: c = CO[own.pop()]; note["only the country is known"] += 1; return c["at"], True, "country"
 def nations(e): return [i for i in (BYNAME.get(flat(W.get(q, {}).get("name") or "~")) for q in P.get(e, {}).get("P17", [])) if i is not None]
 def where(e, sort):
     """([lat, lon], rough, how) or None"""
@@ -127,7 +162,8 @@ def where(e, sort):
     if sort == "spaceflight":
         for q in p.get("P1427", []):
             if W.get(q, {}).get("at"): return W[q]["at"], False, "launch site"
-        return None
+        b = boxed(TEXT.get(e), "launch site") + " ".join(W.get(q, {}).get("name") or "" for q in p.get("P1427", []))
+        return next(((at, False, "launch site") for k, at in PADS.items() if k in b), None)
     if sort == "shipwreck":
         for s in SHIPS.get(e, {}).get("did", []):
             m = re.match(r"Point\((-?[\d.]+) (-?[\d.]+)\)", s[4] or "")
@@ -135,15 +171,22 @@ def where(e, sort):
     if wd and art and km(wd, art) > 60:
         bad = [min((far(x, i) for i in nat), default=0) > 0.6 for x in (wd, art)]; show["coord"].append((D[e].get("wiki"), wd, art, round(km(wd, art)), bad))
         if bad[1] and not bad[0]: note["two places, database kept (article outside its country)"] += 1
-        elif km(wd, art) > 150 or bad[0]: wd = art; note["two places, article kept"] += 1
+        else: wd = art; note["two places, article kept"] += 1
     at = wd or art; loc = [q for q in p.get("P276", []) if W.get(q, {}).get("at") and q != "Q2"]
     if at:
         if nat and sort not in ("spaceflight", "shipwreck", "air crash", "expedition", "war", "campaign", "battle") and min(far(at, i) for i in nat) > 3:
+            i = country(at); known = flat((TEXT.get(e) or {}).get("text", "") + " " + boxed(TEXT.get(e), "location", "areas affected", "epicenter", "epicentre"))
+            if art and km(at, art) < 60 or loc and any(km(at, W[q]["at"]) < 300 for q in loc) or i >= 0 and flat(NAME[i]) in known or "gibraltar" in known or sort in ("nuclear test", "earthquake"): return at, size(loc[0]) > 0 if loc else False, "own"
             fix = next((W[q]["at"] for q in loc if min(far(W[q]["at"], i) for i in nat) < 1), None); note["place outside its country" + (", moved to its town" if fix else ", dropped")] += 1; show["outside"].append((D[e].get("wiki"), at, [NAME[i] for i in nat], fix)); return (fix, True, "town") if fix else None
         rough = sort in ("war", "campaign", "conflict", "genocide", "famine", "heat wave") or any(km(at, W[c]["at"]) < 25 for q in p.get("P17", []) for c in [q] if W.get(c, {}).get("at")); return at, rough, "own"
     if loc: loc.sort(key=lambda q: (size(q), -W[q].get("s", 0))); q = loc[0]; z = size(q); return (W[q]["at"], z > 0 or sort in ("war", "campaign", "battle", "siege") and z > 0 or sort in ("war", "campaign", "conflict", "genocide", "famine", "epidemic", "storm", "flood"), "town") if z < 2 or sort in WIDE_KIND or sort in ("earthquake", "disaster", "event", "conference", "attack", "massacre") and z < 2 else None
     town = [q for q in p.get("P131", []) if W.get(q, {}).get("at") and size(q) < 2]
     if town and sort not in ("war", "campaign"): return W[town[0]]["at"], size(town[0]) > 0, "town"
+    g = geocode(e)
+    if g: return g
+    if sort in ("battle", "siege", "building", "founding", "earthquake", "sport"): return None
+    g = told(e)
+    if g: return g
     if sort in ("election", "referendum", "coup", "revolution", "protest", "epidemic", "independence"):
         for q in p.get("P17", []):
             for c in W.get(q, {}).get("P36", []):
@@ -204,7 +247,7 @@ def lead(t, room=330):
     if len(s) > 480: s = s[:460].rsplit(" ", 1)[0].rstrip(",;:") + "…"
     return s if re.search(r"[.!?…][\"”’')]*$", s) else (s + "." if len(s) < 470 else s)
 FACTOR = {"founding": .2, "building": .4, "sport": .55, "election": .4, "referendum": .45, "spaceflight": .62, "conference": .6, "concert": .5, "festival": .45, "treaty": .8, "world fair": .7, "storm": .8, "heat wave": .7, "air crash": .85, "shipwreck": .7, "epidemic": .75, "event": .8, "murder": .7, "funeral": .7, "kidnapping": .8, "attack": .9, "discovery": .8, "expedition": .9}
-FLOOR = {"election": 14, "referendum": 12, "conference": 12, "concert": 12, "festival": 14, "sport": 20, "founding": 70, "building": 28, "spaceflight": 10, "storm": 8, "murder": 18, "event": 9, "wedding": 6, "funeral": 12, "epidemic": 9, "heat wave": 8, "treaty": 6, "strike": 5, "conflict": 6, "campaign": 6}
+FLOOR = {"election": 14, "referendum": 12, "conference": 12, "concert": 12, "festival": 14, "sport": 20, "founding": 70, "building": 28, "spaceflight": 10, "storm": 8, "murder": 18, "event": 9, "wedding": 6, "funeral": 12, "epidemic": 9, "heat wave": 8, "treaty": 6, "strike": 5, "conflict": 8, "campaign": 9, "shipwreck": 9, "sport": 20, "air crash": 7}
 SOUTH = {"India", "Pakistan", "Bangladesh", "Nepal", "Sri Lanka", "Bhutan", "Maldives", "Afghanistan", "Myanmar"}
 LESS = {"Asia": .62, "Africa": .5, "South America": .55, "Oceania": .55}
 def words(t): return [w for w in re.split(r"[^a-z0-9]+", flat(t).replace("’", "").replace("'", "")) if w]
@@ -214,7 +257,7 @@ def main():
     hand = byhand(); own = {x["id"]: x for x in hand if "t" not in x and "d" not in x}; plain = {TITLES[p]["id"] for p in TITLES}; recs = {}; lost = collections.Counter(); need = []
     for e, g in GROUP.items():
         x = own.get(e)
-        if not x and (not g and e in plain): continue
+        if not x and "extra" in g: continue
         if e not in D: continue
         d = D[e]; s = d.get("s", 0); k = (x or {}).get("k") or kind(e); wiki = d.get("wiki")
         if not wiki or re.match(r"(List|Lists|Timeline|Outline|Index|Bibliography|Category|Casualties|Order of battle|Aftermath|Media|Reactions) (of|in|to) |.* order of battle$|.*\b(squads|medal table|qualification)\b", wiki): lost["no article or a list"] += 1; continue
@@ -237,7 +280,7 @@ def main():
         long = lambda q: value(recs[q]["b"] or recs[q]["a"]) - value(recs[q]["a"]); up = [q for q in up if long(q) >= long(e) and not (long(q) == long(e) and recs[q]["s"] <= r["s"])]
         if up: up.sort(key=lambda q: (recs[q]["k"] != "war", long(q))); r["up"] = up[0]; kids[up[0]].append(e)
     for e in list(recs):
-        r = recs[e]; x = r["x"]; p = (x or {}).get("p"); w = None
+        r = recs[e]; x = r["x"]; p = (x or {}).get("p") or more.AT.get((x or {}).get("page")); w = None
         if p and (TITLES[p]["at"] and TITLES[p]["at"][1] is not None or W.get(TITLES[p]["id"], {}).get("at")): r["at"] = TITLES[p]["at"] or W[TITLES[p]["id"]]["at"]; r["rough"] = r["k"] in ("war",) or size(TITLES[p]["id"]) == 2; r["how2"] = "hand"; continue
         w = where(e, r["k"])
         if w: r["at"], r["rough"], r["how2"] = w
@@ -253,7 +296,7 @@ def main():
         lost["no place"] += 1; r["x"] and show["hand"].append((r["wiki"], "no place")); del recs[e]
     for x in hand:  # firsts and foundings that have no event of their own
         if "t" not in x and "d" not in x: continue
-        q = x["id"]; p = TITLES[x.get("p") or x["page"]]; at = p["at"] if p["at"] and p["at"][0] is not None else W.get(p["id"], {}).get("at") or (P.get(q, {}).get("at") or [[None]])[0][:2]
+        q = x["id"]; p = TITLES[x.get("p") or more.AT.get(x["page"]) or x["page"]]; at = p["at"] if p["at"] and p["at"][0] is not None else W.get(p["id"], {}).get("at") or (P.get(q, {}).get("at") or [[None]])[0][:2]
         if not at or at[0] is None:
             if "d" not in x and q in recs: recs[q]["t"] = x.get("t", recs[q]["t"]); recs[q]["more"] += " " + x.get("w", ""); recs[q]["hand"] = True; recs[q]["k"] = x.get("k", recs[q]["k"]); continue
             if q in GROUP and "d" not in x: at = (where(q, x.get("k", "event")) or [None])[0]

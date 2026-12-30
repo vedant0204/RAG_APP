@@ -15,7 +15,7 @@ DAYS = {
     "2011-04-02": ("The day India won the cricket World Cup in Mumbai.", [18.94, 72.83]),
     "2019-02-26": ("The day of the Indian air strike at Balakot.", [34.46, 73.32]),
     "2020-01-04": ("Smoke of the great bushfires in the south-east of Australia drifts over the Tasman Sea.", [-37.5, 149.5]),
-    "2020-04-01": ("One of the first days when a large part of the world stayed at home.", [28.6, 77.2]),
+    "2020-04-01": ("A day in the first weeks when India and many other countries were locked down against the coronavirus.", [28.6, 77.2]),
     "2022-01-15": ("The day the volcano Hunga Tonga exploded in the south Pacific.", [-20.55, -175.39]),
     "2023-08-23": ("The day Chandrayaan-3 landed on the Moon.", [13.72, 80.23]),
     "2025-05-07": ("The first day of Operation Sindoor.", [33.75, 74.08]),
@@ -29,7 +29,7 @@ def grab(layer, day):
         b = S.get(f"https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&BBOX={bb}&WIDTH=1024&HEIGHT=1024&FORMAT=image/png&TRANSPARENT=TRUE&LAYERS={layer}&TIME={day}", timeout=90); return q, Image.open(io.BytesIO(b)).convert("RGBA")
     with cf.ThreadPoolExecutor(4) as p:
         for (x, y), t in p.map(one, [(x, y) for x in range(4) for y in range(2)]): im.paste(t, (x * 1024, y * 1024))
-    p = np.asarray(im); hole = ndimage.binary_opening((p[..., :3].max(2) <= 10) | (p[..., 3] < 250), iterations=3)   # gaps come as black
+    p = np.asarray(im); hole = ndimage.binary_opening(np.pad((p[..., :3].max(2) <= 10) | (p[..., 3] < 250), 8, mode="edge"), iterations=3)[8:-8, 8:-8]   # gaps come as black
     a = np.asarray(im.convert("RGB").resize((2048, 1024), Image.LANCZOS), np.float32); return a, ~hole.reshape(1024, 2, 2048, 2).any((1, 3))
 def make(day):
     d = datetime.date.fromisoformat(day); near = lambda k: (d + datetime.timedelta(k)).isoformat(); have = [k for k in ("viirs", "noaa20", "terra", "aqua") if SAT[k][2] <= day]
@@ -38,7 +38,7 @@ def make(day):
     for k, t in plan:
         try: a, m = grab(SAT[k][0], t)
         except Exception as e: print("   no", k, t, str(e)[-80:]); continue
-        m = ndimage.binary_erosion(ndimage.binary_opening(m, iterations=1), iterations=2, border_value=1)
+        m = ndimage.binary_erosion(ndimage.binary_opening(np.pad(m, 6, mode="edge"), iterations=1), iterations=2)[6:-6, 6:-6]
         if m.mean() < .2: print("   empty", k, t); continue
         if out is None: out, full = a * m[..., None], m.copy(); base = k; used.append([k, t, float(m.mean())]); print("  ", k, t, round(float(m.mean()), 3)); continue
         new = m & ~full
@@ -47,7 +47,7 @@ def make(day):
         lit = full[int(1024 * .15):int(1024 * .85)].mean()
         if lit > .9995: break
     # what is left has no daylight: fade to the colour of a dark sea instead of a hard edge
-    t = np.clip(ndimage.distance_transform_edt(full) / 24, 0, 1)[..., None]; out = out * t + np.array([7, 10, 16], np.float32) * (1 - t); rows = np.where(full.mean(1) > .5)[0]; lat = [round(90 - rows[-1] / 1024 * 180), round(90 - rows[0] / 1024 * 180)]
+    t = np.clip(ndimage.distance_transform_edt(np.pad(full, 30, mode="edge"))[30:-30, 30:-30] / 24, 0, 1)[..., None]; out = out * t + np.array([7, 10, 16], np.float32) * (1 - t); rows = np.where(full.mean(1) > .5)[0]; lat = [round(90 - rows[-1] / 1024 * 180), round(90 - rows[0] / 1024 * 180)]
     im = Image.fromarray(np.clip(out + .5, 0, 255).astype(np.uint8)); f = OUT / f"{day}.webp"; q = 80
     while True:
         im.save(f, quality=q, method=6)

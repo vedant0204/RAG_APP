@@ -1,0 +1,8 @@
+[
+  { "key": "ourairports", "who": "OurAirports", "say": "Airports and runways: OurAirports", "licence": "Public domain", "url": "https://ourairports.com/data/" },
+  { "key": "vrs", "who": "Virtual Radar Server standing data", "say": "Routes behind flight numbers: Virtual Radar Server standing data, served by adsb.lol", "licence": "CC0 1.0", "url": "https://vrs-standing-data.adsb.lol/" },
+  { "key": "adsblol", "who": "adsb.lol and its volunteers", "say": "Aircraft positions: adsb.lol contributors", "licence": "ODbL 1.0", "url": "https://www.adsb.lol/docs/open-data/api/" },
+  { "key": "wikipedia-air", "who": "Wikipedia authors", "say": "Destination lists in the airport articles: Wikipedia, changed by us into a table of links", "licence": "CC BY-SA 4.0", "url": "https://en.wikipedia.org/" },
+  { "key": "wikidata-air", "who": "Wikidata", "say": "Names and codes of airlines: Wikidata", "licence": "CC0 1.0", "url": "https://www.wikidata.org/" },
+  { "key": "digitraffic", "who": "Fintraffic", "say": "Ships in the Baltic Sea: Fintraffic, digitraffic.fi", "licence": "CC BY 4.0", "url": "https://www.digitraffic.fi/en/marine-traffic/" }
+]

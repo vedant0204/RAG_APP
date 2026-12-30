@@ -62,7 +62,7 @@ def sentinel(b, W, H, date, only=None, col="sentinel-2-l2a"):
             t = np.clip(ndimage.distance_transform_edt(m) / 60, 0, 1); out = np.where(both, out * t + a * (1 - t), out)
         out = np.where(ok & ~m, a, out); m = m | ok
     return out.transpose(1, 2, 0), m, used
-def tone(a, m=None, expo=1.12, sat=1.14, haze=.62, gamma=1.8, bal=(1, 1, 1.06)):
+def tone(a, m=None, expo=1.12, sat=1.14, haze=.62, gamma=1.8, bal=(.98, 1.01, 1.035)):
     """reflectance -> screen: takes most of the haze away, lifts the middle, rolls bright roofs, sand and snow off softly instead of cutting them"""
     v = a[m] if m is not None and m.any() else a.reshape(-1, 3); dark = np.clip(np.percentile(v[::7], .4, axis=0) * haze, 0, .03).astype(np.float32)
     x = np.clip(a - dark, 0, None) * np.array(bal, np.float32) / .36 * expo; x = np.clip(x, 0, None) ** (1 / gamma); k = .62; x = np.where(x > k, k + (1 - k) * (1 - np.exp(-(x - k) / (1 - k) * .92)), x)

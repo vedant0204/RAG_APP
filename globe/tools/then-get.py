@@ -84,7 +84,7 @@ def more():
     names = set()
     for part in m.PARTS:
         for l in part.strip().split("\n"): b = l.split(" | "); names.add(b[0].strip()); names |= {x.split("=", 1)[1].strip() for x in (b[1].split(" ; ") if len(b) > 1 else []) if x.startswith("p=")}
-    got = load("titles.json", {}); todo = sorted(names - set(got)); print(len(todo), "titles to look up")
+    names |= set(m.AT.values()); got = load("titles.json", {}); todo = sorted(names - set(got)); print(len(todo), "titles to look up")
     for n in range(0, len(todo), 50):
         d = wiki({"titles": "|".join(todo[n:n + 50]), "redirects": "1", "prop": "pageprops|coordinates", "ppprop": "wikibase_item|disambiguation", "colimit": "max"})["query"]; to = {x["from"]: x["to"] for k in ("normalized", "redirects") for x in d.get(k, [])}; pages = {p["title"]: p for p in d["pages"]}
         for t in todo[n:n + 50]:
@@ -107,15 +107,14 @@ def chosen():
     for k, v in h.items():
         for e in v: of.setdefault(e, []).append(k)
     out = {}
+    def keep(e, g, x, kinds, s):
+        if not (x.get("when") or {"sunk", "shipwreck"} & set(g)) or "Q13406463" in kinds or not (x.get("name") or x.get("wiki")): return False
+        if any(k not in WIDE + BUILT for k in g) or any(s >= ALSO[k] for k in kinds if k in ALSO): return True
+        return any(k in BUILT for k in g) and bool(kinds & (C["structure"] | C["site"])) and not kinds & (C["settlement"] | C["stop"] | C["school"]) and s >= (55 if kinds & (C["stadium"] | C["port"]) else 40 if "opened" not in g else 28)
     for e in set(of) | extra:
-        x = d.get(e, {}); g = of.get(e, []); kinds = set(x.get("is", [])); s = x.get("s", 0)
-        if e in extra: out[e] = g; continue
-        if not (x.get("when") or {"sunk", "shipwreck"} & set(g)) or "Q13406463" in kinds or not (x.get("name") or x.get("wiki")): continue
-        wide = [k for k in g if k in WIDE]; own = [k for k in g if k not in WIDE + BUILT + PLACES]
-        if own: out[e] = g; continue
-        if any(k in PLACES for k in g): out[e] = g; continue
-        if any(s >= ALSO[k] for k in kinds if k in ALSO): out[e] = g; continue
-        if any(k in BUILT for k in g) and kinds & (C["structure"] | C["site"]) and not kinds & (C["settlement"] | C["stop"] | C["school"]) and s >= (55 if kinds & (C["stadium"] | C["port"]) else 40 if "opened" not in g else 28): out[e] = g
+        x = d.get(e, {}); g = of.get(e, [])
+        if keep(e, g, x, set(x.get("is", [])), x.get("s", 0)): out[e] = g
+        elif e in extra: out[e] = ["extra"]
     return out
 def places():
     c = chosen(); ids = sorted(c, key=lambda e: int(e[1:])); print(len(ids), "chosen")
@@ -202,4 +201,29 @@ def shard(n):
 def wikitext():
     import concurrent.futures as cf
     with cf.ProcessPoolExecutor(3) as p: list(p.map(shard, range(86)))
+def latest():
+    """What the snapshot does not have: the whole article behind every date in then-more.py, and the first lines of articles the snapshot lacks (need.json, written by then-build.py)."""
+    import importlib.util; sp = importlib.util.spec_from_file_location("more", pathlib.Path(__file__).with_name("then-more.py")); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); T = load("titles.json", {})
+    pages = sorted({T[l.split(" | ")[0].strip()]["wiki"] for part in m.PARTS for l in part.strip().split("\n") if re.search(r"\bd=", l)}); full = load("full.json", {}); todo = [p for p in pages if p not in full]; print(len(todo), "whole articles to read")
+    for n in range(0, len(todo), 25):
+        q = {"titles": "|".join(todo[n:n + 25]), "prop": "revisions", "rvprop": "content", "rvslots": "main"}; more = {}
+        while True:
+            d = wiki(q | more)
+            for p in d["query"]["pages"]:
+                if p.get("revisions"): full[p["title"]] = p["revisions"][0]["slots"]["main"]["content"]
+            more = d.get("continue") or {}
+            if not more: break
+            time.sleep(2)
+        save("full.json", full); time.sleep(2)
+    got = load("latest.json", {}); need = [n for n in load("need.json", []) if n[1] not in got][:int(sys.argv[2]) if len(sys.argv) > 2 else 400]; print(len(need), "first lines to read")
+    for n in range(0, len(need), 20):
+        part = need[n:n + 20]; q = {"titles": "|".join(x[2] for x in part), "redirects": "1", "prop": "extracts|description", "exintro": "1", "explaintext": "1", "exlimit": "max"}; more = {}; pages = {}; to = {}
+        while True:
+            d = wiki(q | more); to |= {x["from"]: x["to"] for k in ("normalized", "redirects") for x in d["query"].get(k, [])}
+            for p in d["query"]["pages"]: pages.setdefault(p["title"], {}).update({k: v for k, v in p.items() if v})
+            more = d.get("continue") or {}
+            if not more: break
+            time.sleep(1)
+        for s, e, t in part: u = to.get(t, t); u = to.get(u, u); p = pages.get(u, {}); got[e] = {"wiki": u, "about": p.get("description"), "text": (p.get("extract") or "")[:1500]}
+        save("latest.json", got); time.sleep(2)
 if __name__ == "__main__": globals()[sys.argv[1]](*sys.argv[2:])
