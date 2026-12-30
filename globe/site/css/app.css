@@ -82,6 +82,6 @@ body.carded #clock{left:calc((100vw - 392px - var(--pad))/2);width:min(620px,cal
   #tools{bottom:54px;transition:opacity .2s}body.carded #tools,body.carded #foot{opacity:0;pointer-events:none}
   body.closing h1{display:none}
 }
-@media (max-height:620px) and (min-width:861px){#starts{display:none}}
+@media (max-height:470px) and (min-width:861px){#starts{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (prefers-reduced-transparency:reduce){:root{--glass:rgba(9,13,17,.96)}}
