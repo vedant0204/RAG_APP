@@ -257,7 +257,12 @@ export class Globe extends EventTarget {
   /** One of the globe's own finer pictures (day above, night below in one file). state: 1 loading, 2 there, 3 failed. */
   pic(id) {
     let p = this.pics.get(id); const now = performance.now(); if (p) { p.seen = now; return p; } p = { state: 1, tex: null, seen: now }; this.pics.set(id, p);
-    new T.TextureLoader().loadAsync(url(`img/${id}.webp`)).then((x) => { x.colorSpace = T.NoColorSpace; x.anisotropy = 4; p.tex = x; p.state = 2; }).catch(() => { p.state = 3; }); return p;
+    this.#tilePic(id).then((x) => { x.colorSpace = T.NoColorSpace; x.anisotropy = 4; p.tex = x; p.state = 2; }).catch(() => { p.state = 3; }); return p;
+  }
+  /** Four neighbours share one file; the last few files stay in memory. */
+  async #tilePic(id) {
+    const [d, k] = id.split("/"), [q, r] = k.split("_"), f = `img/${d}/p${q >> 1}_${r >> 1}.json`, P = (this.packs ||= new Map()); let p = P.get(f); P.delete(f); p ||= fetch(url(f)).then((x) => { if (!x.ok) throw new Error(f); return x.json(); }); P.set(f, p); while (P.size > (this.small ? 4 : 10)) P.delete(P.keys().next().value);
+    const t = await p.catch((e) => { P.delete(f); throw e; }); if (!t[k]) throw new Error(id); const u = URL.createObjectURL(new Blob([Uint8Array.from(atob(t[k]), (c) => c.charCodeAt(0))], { type: "image/webp" })); return new T.TextureLoader().loadAsync(u).finally(() => URL.revokeObjectURL(u));
   }
   /** Sharper pictures for what is on the screen: 22.5 degree squares first, then 11.25 degree ones where people live. */
   #tiles() {
