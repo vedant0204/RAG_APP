@@ -1,3 +1,4 @@
+import * as T from "../vendor/three.module.js";
 // Travel in time and place: the time line, the films, the flights, planes and ships, and one search box for all of it.
 import { clamp, km, wrap } from "./geo.js";
 import { TimeLine, sayYear, NOW } from "./time.js";
@@ -21,7 +22,7 @@ export class When {
   constructor(app) { Object.assign(this, app); this.year = null; this.light = { h: null }; this.films = []; this.base = new URL("../", import.meta.url); }
   async load() {
     const { G, L, still } = this, get = (f) => fetch(new URL("data/" + f, this.base)).then((r) => (r.ok ? r.json() : null)).catch(() => null), part = (f) => import(f).catch((e) => { console.warn(f, e.message); return null; });
-    this.line = new TimeLine($("#time"), { still }); this.#clockwork(); this.films = (await get("scenes.json")) || [];
+    this.line = new TimeLine($("#time"), { still }); this.#clockwork(); [this.films, this.days] = (await Promise.all([get("scenes.json"), get("days.json")])).map((x) => x || []);
     const T = {}, start = (name, file, make) => (T[name] = part(file).then((m) => m && make(m)).catch((e) => console.warn(name, e.message))); this.parts = T;
     start("film", "./film.js", (m) => { this.film = new m.Film(G, $("#film"), $("#stage")); this.#films(); });
     start("past", "./past.js", async (m) => { const x = new m.Past(G); await x.load(); this.past = x; G.extras.push(x); if (this.year !== null) this.set(this.year, "late"); });
@@ -35,6 +36,7 @@ export class When {
   #marks() { this.line.fill(this.films.map((f) => ({ id: f.id, title: f.title, year: f.year })), this.then?.years?.() || []); }
   // ---- the hand on the clock ----
   set(year, why) {
+    this.#endDay();
     const { G, L } = this, was = this.year, deep = year !== null && year < DEEP; if (year !== null && year >= NOW) year = null; this.year = year; this.line.put(year); const then = year !== null; document.body.classList.toggle("then", then); document.body.classList.toggle("deep", deep);
     this.past?.set(year !== null && year < 2025 ? year : null); this.build && (this.build.on = !then || year > 2015); this.traffic?.fade(then ? 0 : 1); if (G.boats && !this.traffic) G.boats.visible = !then; G.webTo = then ? 0 : 0.42; G.lamps = year === null ? 1 : LAMPS(year); L.showPins = !then; G.ground?.setTime?.(year);
     if (was === null && then) { L.city = -1; if (why !== "film" && !this.card.hidden) this.hide(); }
@@ -50,7 +52,7 @@ export class When {
   /** Turns the light so that the side you look at has day, or follows the film or the flight. */
   #clockwork() {
     const G = this.G, day = Date.UTC(2026, 2, 21), self = this; let off = null;
-    G.extras.push({ frame(now, dt) { self.line.frame(now); self.film?.frame(); self.ride?.frame(now); if (now - (self.said || 0) > 5000) { self.said = now; self.#sub(); } const want = self.film?.on && self.film.player.scene?.steps[self.film.player.step]?.sun ? self.film.player.when : self.ride?.on ? self.journey.when ?? null : self.year !== null || self.film?.on ? self.#noon(day) : self.festival?.on ? self.#hour(20.2) : G.at.alt < 0.012 && !G.dark ? self.#hour(10.2, day) : null; if (want === null || want === undefined) { off = off === null ? null : Math.abs(off) < 3e4 ? null : off * Math.exp(-4 * dt); } else { const H = 864e5; let gap = (want - Date.now()) - (off ?? 0); if (off === null || G.still) off = want - Date.now(); else { const turnBy = ((gap % H) + 1.5 * H) % H - 0.5 * H; off += turnBy * (1 - Math.exp(-4 * dt)); if (Math.abs(turnBy) < 6e4) off = want - Date.now(); } } self.off = off; } });
+    G.extras.push({ frame(now, dt) { if (self.dayOn) { if (G.at.alt < 0.3) self.set(self.year); else { G.u.cloud.value = 0; for (const t of G.tiles.values()) if (t.mesh) t.mesh.visible = false; } } self.line.frame(now); self.film?.frame(); self.ride?.frame(now); if (now - (self.said || 0) > 5000) { self.said = now; self.#sub(); } const want = self.film?.on && self.film.player.scene?.steps[self.film.player.step]?.sun ? self.film.player.when : self.ride?.on ? self.journey.when ?? null : self.year !== null || self.film?.on ? self.#noon(day) : self.festival?.on ? self.#hour(20.2) : G.at.alt < 0.012 && !G.dark ? self.#hour(10.2, day) : null; if (want === null || want === undefined) { off = off === null ? null : Math.abs(off) < 3e4 ? null : off * Math.exp(-4 * dt); } else { const H = 864e5; let gap = (want - Date.now()) - (off ?? 0); if (off === null || G.still) off = want - Date.now(); else { const turnBy = ((gap % H) + 1.5 * H) % H - 0.5 * H; off += turnBy * (1 - Math.exp(-4 * dt)); if (Math.abs(turnBy) < 6e4) off = want - Date.now(); } } self.off = off; } });
     G.time = () => Date.now() + (this.off ?? 0);
   }
   /** This hour by the sun. Close to the ground it is always a spring morning, so the picture is well lit wherever it is night or winter now. */
@@ -65,9 +67,19 @@ export class When {
   async event(id, fly = true) {
     if (String(id).startsWith("f:")) return this.openFilm(id.slice(2)); const e = this.then.get(id); if (!e) return; const { esc, show } = this, film = this.filmOf(e.title, e.year); this.stop(); this.set(e.year + (e.year >= 1900 ? 0 : 0.01)); if (fly && e.at) this.G.fly(e.at[0], e.at[1], this.view(e.rough ? 0.9 : 0.34));
     const kids = this.then.children(id) || [], [a, b] = spread(e.year), also = (this.then.around(a, b, { limit: 9 }) || []).filter((x) => x.id !== id).slice(0, 6), row = (x) => `<li><button type="button" data-then="${x.id}"><b>${esc(x.title)}</b><span>${esc(x.when)}</span></button></li>`;
-    show(`<h2>${esc(e.title)}</h2><p>${esc(e.when)}${e.kind ? `, ${esc(e.kind)}` : ""}</p><p class="big" id="tale"></p>${film ? `<div class="act"><button type="button" data-film="${film.id}">Watch it on the globe</button></div>` : ""}${e.rough ? "<p>The mark shows roughly where it was, not an exact place.</p>" : ""}${kids.length ? `<h3>What happened in it</h3><ul class="rows">${kids.slice(0, 14).map(row).join("")}</ul>` : ""}${also.length ? `<h3>Around the same time</h3><ul class="rows">${also.map(row).join("")}</ul>` : ""}<p id="more"></p>`); this.hash("event-" + id);
+    show(`<h2>${esc(e.title)}</h2><p>${esc(e.when)}${e.kind ? `, ${esc(e.kind)}` : ""}</p><p class="big" id="tale"></p>${film || this.dayOf(e) ? `<div class="act">${film ? `<button type="button" data-film="${film.id}">Watch it on the globe</button>` : ""}${this.dayOf(e) ? `<button type="button" data-day="${this.dayOf(e).day}">See the Earth on that day</button>` : ""}</div>` : ""}${e.rough ? "<p>The mark shows roughly where it was, not an exact place.</p>" : ""}${kids.length ? `<h3>What happened in it</h3><ul class="rows">${kids.slice(0, 14).map(row).join("")}</ul>` : ""}${also.length ? `<h3>Around the same time</h3><ul class="rows">${also.map(row).join("")}</ul>` : ""}<p id="more"></p>`); this.hash("event-" + id);
     const t = await this.then.text(id).catch(() => null), el = $("#tale"); if (!el || !t) return; el.textContent = t.say || ""; if (t.url) $("#more").innerHTML = `Text from <a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">Wikipedia</a>, CC BY-SA 4.0. The date and place come from Wikidata and can be wrong.`;
   }
+  /** The day with a real picture of the whole Earth that belongs to this event, if there is one. */
+  dayOf(e) { const n = (d) => { const [y, m, x] = d.split("-").map(Number); return y + (m - 1 + (x - 1) / 31) / 12; }; return !e.at || e.to - e.year > 0.6 ? null : this.days.find((d) => n(d.day) > e.year - 0.0015 && n(d.day) < e.to + 0.0015 && km(d.at, e.at) < 3000) || null; }
+  /** Shows the Earth as satellites saw it on that day. Coming close or going to another year ends it. */
+  async showDay(day) {
+    const d = this.days.find((x) => x.day === day), { esc, G } = this; if (!d) return; this.stop(); const nice = (x) => new Date(x + "T12:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    this.set(+day.slice(0, 4)); this.past?.set(null); $("#year small").textContent = this.sub = nice(day); this.show(`<h2>The Earth on ${esc(nice(day))}</h2><p>Real satellite picture, one day</p><p class="big">${esc(d.say)}</p><p>${esc(d.made)}</p><h3>Other days</h3><ul class="rows">${this.days.filter((x) => x !== d).map((x) => `<li><button type="button" data-day="${x.day}"><b>${esc(x.say.split(/[:.]/)[0])}</b><span>${esc(nice(x.day))}</span></button></li>`).join("")}</ul><p>Pictures: NASA, MODIS and VIIRS, through GIBS.</p>`); this.hash("day-" + day);
+    G.fly(d.at[0] * 0.8, d.at[1], this.view(1.6)); const pic = (this.dayPics ||= new Map()), turn = (this.dayTurn = (this.dayTurn || 0) + 1); if (!pic.has(day)) { const t = await new T.TextureLoader().loadAsync(new URL("../" + d.f, import.meta.url).href).catch(() => null); if (!t) return; t.colorSpace = T.NoColorSpace; t.wrapS = T.RepeatWrapping; t.anisotropy = G.aniso; pic.set(day, t); }
+    if (turn !== this.dayTurn) return; this.dayOn = true; G.earth.material.uniforms.dayT.value = pic.get(day); G.moved = true;
+  }
+  #endDay() { this.dayTurn = (this.dayTurn || 0) + 1; if (!this.dayOn) return; this.dayOn = false; const { G } = this; G.earth.material.uniforms.dayT.value = G.dayT; G.u.cloud.value = 1; for (const t of this.dayPics.values()) t.dispose(); this.dayPics.clear(); G.moved = true; }
   polity(at) {
     const p = this.past?.at(...at); if (!p) return false; const { esc, show, num } = this, [a, b] = spread(this.year), here = (this.then?.around(Math.max(p.from, a - 40), Math.min(p.to, b + 40), { limit: 400 }) || []).filter((e) => { const q = this.past.at(...e.at); return q && q.id === p.id; }).slice(0, 7); this.picked = p.id; this.past.pick(p.id); this.#labels(); this.L.dirty = true;
     show(`<h2>${esc(p.name)}</h2><p>${esc(sayYear(p.from))} to ${p.to >= 2023 ? "today" : esc(sayYear(p.to))}</p>${p.km2 ? `<p class="big">${num(p.km2)} square km in ${esc(sayYear(this.year))}</p>` : ""}${here.length ? `<h3>What happened here</h3><ul class="rows">${here.map((x) => `<li><button type="button" data-then="${x.id}"><b>${esc(x.title)}</b><span>${esc(x.when)}</span></button></li>`).join("")}</ul>` : ""}${p.wiki ? `<p><a href="https://en.wikipedia.org/wiki/${encodeURIComponent(p.wiki.replace(/ /g, "_"))}" target="_blank" rel="noopener noreferrer">Read about it on Wikipedia</a></p>` : ""}<p>Borders of the past are drawn from research and are often disputed or fuzzy.</p>`); return true;
@@ -98,7 +110,7 @@ export class When {
   }
   open(go) { if (go.type === "film") this.openFilm(go.id); else if (go.type === "trip") this.openTrip(go.trip); else if (go.type === "year") { this.stop(); this.set(go.year); this.hash(go.year === null ? "" : "year-" + Math.round(go.year)); this.G.fly(go.at?.[0] ?? clamp(this.G.at.lat, -30, 34), go.at?.[1] ?? this.G.at.lon, go.alt || this.G.home); } else if (go.type === "then") this.event(go.id); else if (go.type === "spot") this.spot(go.id); else if (go.type === "polity") this.polity(go.at); else if (go.type === "oldcity") { this.G.fly(go.at[0], go.at[1], this.view(0.4)); } else return false; return true; }
   async fromHash(h) {
-    if (/^fly-/.test(h)) await this.parts.trip; if (/^event-/.test(h)) await this.parts.then; if (/^place-/.test(h)) await this.parts.build;
+    if (/^fly-/.test(h)) await this.parts.trip; if (/^event-/.test(h)) await this.parts.then; if (/^place-/.test(h)) await this.parts.build; if (/^day-/.test(h)) { await this.parts.past; return this.showDay(h.slice(4)); }
     let m; if ((m = h.match(/^story-(.+)/)) && this.films.some((f) => f.id === m[1])) this.openFilm(m[1]); else if ((m = h.match(/^fly-([a-z]{3})-([a-z]{3})$/)) && this.journey) { const t = this.journey.parse(`${m[1].toUpperCase()} to ${m[2].toUpperCase()}`); if (t) this.openTrip(t); } else if ((m = h.match(/^year-(-?\d+)$/))) { this.set(+m[1]); this.G.fly(this.G.at.lat, this.G.at.lon, this.G.home); } else if ((m = h.match(/^event-(.+)$/)) && this.then?.get(m[1])) this.event(m[1]); else if ((m = h.match(/^place-(.+)$/)) && this.spots?.some((x) => x.id === m[1])) this.spot(m[1]); else return false; return true;
   }
   #wire() {
