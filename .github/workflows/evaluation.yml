@@ -1,55 +1,67 @@
+# Measures the real app with real models, on GitHub's own machines, for free.
+# Start it by hand: Actions > Evaluation > Run workflow.
 name: Evaluation
 
-# Measures answer quality with real models. It reports scores and does not fail
-# when a model answers badly.
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - "eval/**"
-      - "rag_logic.py"
-      - "search.py"
-      - ".github/workflows/evaluation.yml"
+    inputs:
+      task:
+        description: "What to measure"
+        type: choice
+        options: [contracts-dev, contracts-test, council_it, university_catering, bank_security, energy_grant, supplier_code]
+        default: contracts-dev
+      models:
+        description: "Models, as a JSON list"
+        default: '["gemma4:e4b"]'
+      per_label:
+        description: "Contract questions for each of the three answers"
+        default: "20"
+      words_only:
+        description: "Sample cases: search by words only, like the browser version"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
-concurrency:
-  group: evaluation-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  evaluate:
-    name: ${{ matrix.name }}
+  measure:
+    name: ${{ matrix.model }}, part ${{ matrix.part }}
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 340
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {name: "Stage 1 version, gemma 2b", model: "gemma:2b", code: "stage1"}
-          - {name: "Current version, gemma 2b", model: "gemma:2b", code: "."}
-          - {name: "Current version, gemma3 1b", model: "gemma3:1b", code: "."}
-          - {name: "Current version, gemma3 4b", model: "gemma3:4b", code: "."}
+        model: ${{ fromJSON(inputs.models) }}
+        part: ${{ fromJSON(startsWith(inputs.task, 'contracts') && '[0, 1, 2, 3, 4, 5]' || '[0]') }}
     env:
       OLLAMA_MODEL: ${{ matrix.model }}
+      TASK: ${{ inputs.task }}
+      PER_LABEL: ${{ inputs.per_label }}
+      PART: ${{ matrix.part }}
+      SEARCH: ${{ inputs.words_only && '--words-only' || '' }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          ref: d54503c7f0736504a44c5d3dfb9c093bfc2a9d49 # the end of Stage 1
-          path: stage1
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.13"
           cache: pip
           cache-dependency-path: requirements*.txt
-      - run: pip install -r requirements-dev.txt
+      - run: pip install -r requirements.txt
       - run: sh .github/scripts/install_ollama.sh "$OLLAMA_MODEL"
-      - run: >
-          python eval/run.py --answers --code "${{ matrix.code }}"
-          --output results.json
+      - run: |
+          case "$TASK" in
+            contracts-*) python -m eval.contracts "${TASK#contracts-}" --per-label "$PER_LABEL" --part "$PART" --parts 6 --output out/result.json ;;
+            *) python -m eval.run "$TASK" $SEARCH --output out/result.json ;;
+          esac
+      - name: Show the full result
+        if: always()
+        run: cat out/result.json
+      - id: file
+        if: always()
+        run: echo "name=$TASK-$(echo "$OLLAMA_MODEL" | tr ':' '_')-$PART" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: ${{ matrix.name }}
-          path: results.json
+          name: ${{ steps.file.outputs.name }}
+          path: out/

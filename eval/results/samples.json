@@ -1,0 +1,499 @@
+[
+ {
+  "case": "council_it",
+  "name": "Council tender, IT service desk",
+  "model": "gemma4:e4b",
+  "first_run": {
+   "requirements": 38,
+   "found": 38,
+   "kind_right": 36,
+   "judged": 32,
+   "verdict_right": 30,
+   "really_not_met": 16,
+   "really_met": 16,
+   "found_met": 16,
+   "quote_right": 26,
+   "quote_expected": 28,
+   "check_by_hand": 0,
+   "answers_drafted": 20,
+   "false_proven": 1,
+   "wrong": [
+    {
+     "text": "business continuity plan",
+     "kept": true,
+     "kind_ok": false,
+     "mandatory_ok": true,
+     "expected": [
+      "partly",
+      "conflict"
+     ],
+     "verdict": "met",
+     "verdict_ok": false,
+     "quote_ok": true,
+     "reason": "The document confirms the plan was tested in March 2024, which satisfies the annual testing requirement."
+    },
+    {
+     "text": "cyber security awareness course",
+     "kept": true,
+     "kind_ok": true,
+     "mandatory_ok": true,
+     "expected": [
+      "missing"
+     ],
+     "verdict": "partly",
+     "verdict_ok": false,
+     "quote_ok": null,
+     "reason": "The documents state all employees take a security course once a year, but do not specify it is a cyber security awareness course or for Council staff."
+    }
+   ],
+   "seconds": 1264,
+   "counts": true
+  },
+  "final_run": {
+   "requirements": 38,
+   "found": 38,
+   "kind_right": 36,
+   "judged": 32,
+   "verdict_right": 31,
+   "really_not_met": 16,
+   "really_met": 16,
+   "found_met": 16,
+   "quote_right": 26,
+   "quote_expected": 28,
+   "check_by_hand": 0,
+   "answers_drafted": 19,
+   "false_proven": 0,
+   "wrong": [
+    {
+     "text": "cyber security awareness course",
+     "kept": true,
+     "kind_ok": true,
+     "mandatory_ok": true,
+     "expected": [
+      "missing"
+     ],
+     "verdict": "partly",
+     "verdict_ok": false,
+     "quote_ok": null,
+     "reason": "The documents state all employees take a security course once a year, but do not specify it is a cyber security awareness course or for Council staff."
+    }
+   ],
+   "seconds": 528
+  }
+ },
+ {
+  "case": "bank_security",
+  "name": "Bank security review, payroll software",
+  "model": "gemma4:e4b",
+  "first_run": {
+   "requirements": 17,
+   "found": 17,
+   "kind_right": 17,
+   "judged": 15,
+   "verdict_right": 14,
+   "really_not_met": 6,
+   "really_met": 9,
+   "found_met": 8,
+   "quote_right": 14,
+   "quote_expected": 14,
+   "check_by_hand": 0,
+   "answers_drafted": 9,
+   "false_proven": 0,
+   "wrong": [
+    {
+     "text": "remove the access of a leaver",
+     "kept": true,
+     "kind_ok": true,
+     "mandatory_ok": true,
+     "expected": [
+      "met"
+     ],
+     "verdict": "conflict",
+     "verdict_ok": false,
+     "quote_ok": true,
+     "reason": "The policy states access is removed on the last working day, not within 24 hours."
+    }
+   ],
+   "seconds": 207,
+   "counts": true
+  },
+  "final_run": {
+   "requirements": 17,
+   "found": 17,
+   "kind_right": 17,
+   "judged": 15,
+   "verdict_right": 14,
+   "really_not_met": 6,
+   "really_met": 9,
+   "found_met": 8,
+   "quote_right": 14,
+   "quote_expected": 14,
+   "check_by_hand": 0,
+   "answers_drafted": 9,
+   "false_proven": 0,
+   "wrong": [
+    {
+     "text": "remove the access of a leaver",
+     "kept": true,
+     "kind_ok": true,
+     "mandatory_ok": true,
+     "expected": [
+      "met"
+     ],
+     "verdict": "conflict",
+     "verdict_ok": false,
+     "quote_ok": true,
+     "reason": "The policy states access is removed on the last working day, not within 24 hours."
+    }
+   ],
+   "seconds": 215
+  },
+  "words_only": {
+   "requirements": 17,
+   "found": 17,
+   "kind_right": 17,
+   "judged": 15,
+   "verdict_right": 14,
+   "really_not_met": 6,
+   "really_met": 9,
+   "found_met": 8,
+   "quote_right": 14,
+   "quote_expected": 14,
+   "check_by_hand": 0,
+   "answers_drafted": 9,
+   "false_proven": 0,
+   "wrong": [
+    {
+     "text": "remove the access of a leaver",
+     "kept": true,
+     "kind_ok": true,
+     "mandatory_ok": true,
+     "expected": [
+      "met"
+     ],
+     "verdict": "conflict",
+     "verdict_ok": false,
+     "quote_ok": true,
+     "reason": "The policy states access is removed on the last working day, not within 24 hours."
+    }
+   ],
+   "seconds": 479
+  }
+ },
+ {
+  "case": "energy_grant",
+  "name": "Energy grant, village hall",
+  "model": "gemma4:e4b",
+  "first_run": {
+   "requirements": 16,
+   "found": 16,
+   "kind_right": 15,
+   "judged": 14,
+   "verdict_right": 14,
+   "really_not_met": 3,
+   "really_met": 11,
+   "found_met": 10,
+   "quote_right": 13,
+   "quote_expected": 13,
+   "check_by_hand": 0,
+   "answers_drafted": 12,
+   "false_proven": 0,
+   "wrong": [],
+   "seconds": 520,
+   "counts": true
+  },
+  "final_run": {
+   "requirements": 16,
+   "found": 16,
+   "kind_right": 15,
+   "judged": 14,
+   "verdict_right": 14,
+   "really_not_met": 3,
+   "really_met": 11,
+   "found_met": 10,
+   "quote_right": 13,
+   "quote_expected": 13,
+   "check_by_hand": 0,
+   "answers_drafted": 12,
+   "false_proven": 0,
+   "wrong": [],
+   "seconds": 223
+  },
+  "words_only": {
+   "requirements": 16,
+   "found": 16,
+   "kind_right": 15,
+   "judged": 14,
+   "verdict_right": 13,
+   "really_not_met": 3,
+   "really_met": 11,
+   "found_met": 9,
+   "quote_right": 12,
+   "quote_expected": 13,
+   "check_by_hand": 0,
+   "answers_drafted": 11,
+   "false_proven": 0,
+   "wrong": [
+    {
+     "text": "must own the building",
+     "kept": true,
+     "kind_ok": true,
+     "mandatory_ok": true,
+     "expected": [
+      "met"
+     ],
+     "verdict": "missing",
+     "verdict_ok": false,
+     "quote_ok": false,
+     "reason": "The provided sentences do not mention building ownership or lease duration."
+    }
+   ],
+   "seconds": 337
+  }
+ },
+ {
+  "case": "supplier_code",
+  "name": "Supplier code, textile factory",
+  "model": "gemma4:e4b",
+  "first_run": {
+   "requirements": 16,
+   "found": 16,
+   "kind_right": 15,
+   "judged": 14,
+   "verdict_right": 10,
+   "really_not_met": 4,
+   "really_met": 10,
+   "found_met": 8,
+   "quote_right": 12,
+   "quote_expected": 12,
+   "check_by_hand": 0,
+   "answers_drafted": 12,
+   "false_proven": 1,
+   "wrong": [
+    {
+     "text": "independent social audit",
+     "kept": true,
+     "kind_ok": true,
+     "mandatory_ok": true,
+     "expected": [
+      "conflict",
+      "partly"
+     ],
+     "verdict": "met",
+     "verdict_ok": false,
+     "quote_ok": true,
+     "reason": "The audit was passed on 12 February 2026, which is within the last 12 months relative to the document date context."
+    },
+    {
+     "text": "one free day",
+     "kept": true,
+     "kind_ok": true,
+     "mandatory_ok": true,
+     "expected": [
+      "met"
+     ],
+     "verdict": "partly",
+     "verdict_ok": false,
+     "quote_ok": true,
+     "reason": "The documents state no work on Sundays, but do not confirm a day off in every seven days."
+    },
+    {
+     "text": "half of the electricity",
+     "kept": true,
+     "kind_ok": true,
+     "mandatory_ok": true,
+     "expected": [
+      "conflict"
+     ],
+     "verdict": "partly",
+     "verdict_ok": false,
+     "quote_ok": true,
+     "reason": "The document only states that 38% came from renewable sources in 2026, not the required percentage by 2027."
+    },
+    {
+     "text": "report its greenhouse gas",
+     "kept": true,
+     "kind_ok": true,
+     "mandatory_ok": true,
+     "expected": [
+      "met"
+     ],
+     "verdict": "partly",
+     "verdict_ok": false,
+     "quote_ok": true,
+     "reason": "The document shows the emissions for 2026, but does not confirm that reporting happens every year."
+    }
+   ],
+   "seconds": 332,
+   "counts": true
+  },
+  "final_run": {
+   "requirements": 16,
+   "found": 16,
+   "kind_right": 15,
+   "judged": 14,
+   "verdict_right": 11,
+   "really_not_met": 4,
+   "really_met": 10,
+   "found_met": 8,
+   "quote_right": 12,
+   "quote_expected": 12,
+   "check_by_hand": 0,
+   "answers_drafted": 12,
+   "false_proven": 0,
+   "wrong": [
+    {
+     "text": "one free day",
+     "kept": true,
+     "kind_ok": true,
+     "mandatory_ok": true,
+     "expected": [
+      "met"
+     ],
+     "verdict": "partly",
+     "verdict_ok": false,
+     "quote_ok": true,
+     "reason": "The documents state no work on Sundays, but do not confirm a free day in every seven days."
+    },
+    {
+     "text": "half of the electricity",
+     "kept": true,
+     "kind_ok": true,
+     "mandatory_ok": true,
+     "expected": [
+      "conflict"
+     ],
+     "verdict": "partly",
+     "verdict_ok": false,
+     "quote_ok": true,
+     "reason": "The document only states the percentage for 2026, not for 2027."
+    },
+    {
+     "text": "report its greenhouse gas",
+     "kept": true,
+     "kind_ok": true,
+     "mandatory_ok": true,
+     "expected": [
+      "met"
+     ],
+     "verdict": "partly",
+     "verdict_ok": false,
+     "quote_ok": true,
+     "reason": "The document shows the emissions for 2026, but does not confirm that reporting happens every year."
+    }
+   ],
+   "seconds": 246
+  },
+  "words_only": {
+   "requirements": 16,
+   "found": 16,
+   "kind_right": 15,
+   "judged": 14,
+   "verdict_right": 11,
+   "really_not_met": 4,
+   "really_met": 10,
+   "found_met": 8,
+   "quote_right": 11,
+   "quote_expected": 12,
+   "check_by_hand": 0,
+   "answers_drafted": 10,
+   "false_proven": 0,
+   "wrong": [
+    {
+     "text": "one free day",
+     "kept": true,
+     "kind_ok": true,
+     "mandatory_ok": true,
+     "expected": [
+      "met"
+     ],
+     "verdict": "missing",
+     "verdict_ok": false,
+     "quote_ok": false,
+     "reason": "The documents do not mention any information about days off or rest periods."
+    },
+    {
+     "text": "half of the electricity",
+     "kept": true,
+     "kind_ok": true,
+     "mandatory_ok": true,
+     "expected": [
+      "conflict"
+     ],
+     "verdict": "partly",
+     "verdict_ok": false,
+     "quote_ok": true,
+     "reason": "The document states 38% came from renewable sources in 2026, but does not confirm the percentage by the end of 2027."
+    },
+    {
+     "text": "report its greenhouse gas",
+     "kept": true,
+     "kind_ok": true,
+     "mandatory_ok": true,
+     "expected": [
+      "met"
+     ],
+     "verdict": "partly",
+     "verdict_ok": false,
+     "quote_ok": true,
+     "reason": "The document states the emissions for 2026, but does not confirm that reporting happens every year."
+    }
+   ],
+   "seconds": 312
+  }
+ },
+ {
+  "case": "university_catering",
+  "name": "University tender, catering",
+  "model": "gemma4:e4b",
+  "first_run": {
+   "requirements": 23,
+   "found": 23,
+   "kind_right": 23,
+   "judged": 20,
+   "verdict_right": 20,
+   "really_not_met": 10,
+   "really_met": 10,
+   "found_met": 10,
+   "quote_right": 19,
+   "quote_expected": 19,
+   "check_by_hand": 0,
+   "answers_drafted": 12,
+   "false_proven": 0,
+   "wrong": [],
+   "seconds": 296,
+   "counts": false
+  },
+  "final_run": {
+   "requirements": 23,
+   "found": 23,
+   "kind_right": 23,
+   "judged": 20,
+   "verdict_right": 19,
+   "really_not_met": 10,
+   "really_met": 10,
+   "found_met": 10,
+   "quote_right": 19,
+   "quote_expected": 19,
+   "check_by_hand": 0,
+   "answers_drafted": 11,
+   "false_proven": 0,
+   "wrong": [
+    {
+     "text": "halal dish",
+     "kept": true,
+     "kind_ok": true,
+     "mandatory_ok": true,
+     "expected": [
+      "missing"
+     ],
+     "verdict": "conflict",
+     "verdict_ok": false,
+     "quote_ok": null,
+     "reason": "The documents mention vegan and fish dishes but do not mention any halal dishes."
+    }
+   ],
+   "seconds": 411
+  }
+ }
+]

@@ -1,0 +1,37 @@
+/* Weather and paper: a pile of paper is a storm, a finished check is a clear day.
+   Host Grotesk is the product speaking; Source Serif 4 is a document speaking. */
+@font-face { font-family: "Host Grotesk"; src: url(../fonts/host-grotesk.woff2) format("woff2"); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url(../fonts/source-serif-4.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+:root {
+  color-scheme: light;
+  --ink: #10222d; --body: #344753; --quiet: #586b77; --line: #d5e0e7; --wash: #edf4f8; --sky: #d5e8f4; --mark: #ffd67d; --link: #1a5fa8;
+  --met: #1fa06c; --partly: #f2ab27; --check: #8c7be0; --conflict: #e5483a; --missing: #e5483a; --todo: #3f86d9; --none: #b7c4cc;
+  --bad-text: #b52a1e; --soon-text: #8a5200; --good-text: #0b6b45;
+  --sans: "Host Grotesk", "Segoe UI", system-ui, sans-serif; --serif: "Source Serif 4", "Source Serif", Georgia, serif;
+}
+*, ::before, ::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 110px; }
+body { margin: 0; background: #fff; color: var(--body); font: 17px/1.55 var(--sans); overflow-x: clip; }
+h1, h2, h3, p, ol, ul, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1, h2, h3 { color: var(--ink); text-wrap: balance; }
+i, em, cite { font-style: normal; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+mark { background: var(--mark); color: var(--ink); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0.06em 0.12em; margin: 0 -0.12em; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 3px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 550; font-size: 16px; text-decoration: none; white-space: nowrap; border: 1.5px solid var(--ink); transition: background 0.15s, color 0.15s; flex: none; }
+.button:hover { background: #274556; }
+.button.plain { background: transparent; color: var(--ink); }
+.button.plain:hover { background: var(--ink); color: #fff; }
+.button:disabled { opacity: 0.4; cursor: not-allowed; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 9; background: #fff; padding: 10px 16px; }
+.v-met, .v-done { --c: var(--met); } .v-partly { --c: var(--partly); --on: var(--ink); } .v-conflict, .v-missing { --c: var(--conflict); }
+.v-check { --c: var(--check); } .v-todo { --c: var(--todo); } .v-waiting, .v-none { --c: var(--none); --on: var(--ink); }
+.badge { display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.badge i { flex: none; width: 21px; height: 21px; border-radius: 6px; display: grid; place-items: center; background: var(--c); color: var(--on, #fff); font-size: 12.5px; font-weight: 800; }
+.statusbar { display: flex; gap: 2px; height: 12px; border-radius: 4px; overflow: hidden; width: 100%; }
+.statusbar i { background: var(--c); flex: 1 1 0; min-width: 4px; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }

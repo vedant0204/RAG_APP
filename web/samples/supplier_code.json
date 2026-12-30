@@ -1,0 +1,520 @@
+{
+ "tender": "tender.pdf",
+ "evidence": [
+  {
+   "name": "employee_handbook.docx",
+   "sentences": 13
+  },
+  {
+   "name": "environment_report.pdf",
+   "sentences": 10
+  },
+  {
+   "name": "safety_and_audit_log.md",
+   "sentences": 6
+  }
+ ],
+ "model": "gemma4:e4b",
+ "created": "2026-12-25T07:16:15+00:00",
+ "facts": {
+  "title": "Supplier Code of Conduct 2027",
+  "buyer": "Marlowe & Finch plc",
+  "reference": "MF-SCC-27",
+  "deadline": "16 April 2027",
+  "start": "1 July 2027",
+  "value": ""
+ },
+ "requirements": [
+  {
+   "id": "R1",
+   "text": "The Supplier must not employ anyone younger than 16.",
+   "context": "",
+   "page": 1,
+   "section": "2 Conditions for every supplier",
+   "chapter": "2 Conditions for every supplier",
+   "ref": "2.1",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "Supplier must not employ anyone younger than 16",
+   "verdict": "met",
+   "reason": "The company states they only employ people who are 18 or older, which is stricter than the 16 minimum.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "We only employ people who are 18 or older.",
+     "file": "employee_handbook.docx",
+     "page": null,
+     "section": "Joining us",
+     "header": ""
+    }
+   ],
+   "answer": "We only employ people who are 18 or older."
+  },
+  {
+   "id": "R2",
+   "text": "Workers must be free to leave, and the Supplier must not keep their passports or identity papers.",
+   "context": "",
+   "page": 1,
+   "section": "2 Conditions for every supplier",
+   "chapter": "2 Conditions for every supplier",
+   "ref": "2.2",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "Workers must be free to leave and keep papers",
+   "verdict": "met",
+   "reason": "The documents state employees can end contracts with notice and their ID cards are returned immediately.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "We make a copy and give the card back at once.",
+     "file": "employee_handbook.docx",
+     "page": null,
+     "section": "Joining us",
+     "header": ""
+    },
+    {
+     "text": "Every employee can end the contract with 30 days' notice.",
+     "file": "employee_handbook.docx",
+     "page": null,
+     "section": "Joining us",
+     "header": ""
+    }
+   ],
+   "answer": "Every employee can end the contract with 30 days' notice, and we make a copy and give the card back at once."
+  },
+  {
+   "id": "R3",
+   "text": "The Supplier must have passed an independent social audit in the last 12 months.",
+   "context": "",
+   "page": 1,
+   "section": "2 Conditions for every supplier",
+   "chapter": "2 Conditions for every supplier",
+   "ref": "2.3",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "Supplier must have passed independent social audit",
+   "verdict": "conflict",
+   "reason": "The social audit was passed on 12 February 2026, which is within the last 12 months from the current date context.",
+   "warning": "12 February 2026 is more than 12 months before the deadline.",
+   "quotes": [
+    {
+     "text": "12 February 2026 | Social audit by Verity Audits | Passed, two small remarks",
+     "file": "safety_and_audit_log.md",
+     "page": null,
+     "section": "Safety and audit log",
+     "header": "Date | Event | Result"
+    }
+   ],
+   "answer": ""
+  },
+  {
+   "id": "R4",
+   "text": "The factory must have a valid fire safety certificate.",
+   "context": "",
+   "page": 1,
+   "section": "2 Conditions for every supplier",
+   "chapter": "2 Conditions for every supplier",
+   "ref": "2.4",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "Factory must have a valid fire safety certificate",
+   "verdict": "met",
+   "reason": "The document explicitly states the fire safety certificate is valid until a future date.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "The fire safety certificate of the factory is valid until 30 November 2028.",
+     "file": "safety_and_audit_log.md",
+     "page": null,
+     "section": "Safety and audit log",
+     "header": ""
+    }
+   ],
+   "answer": "We have a fire safety certificate for the factory that is valid until 30 November 2028."
+  },
+  {
+   "id": "R5",
+   "text": "Normal working time must not be longer than 48 hours a week, and overtime must not be longer than 12 hours a week.",
+   "context": "",
+   "page": 1,
+   "section": "3 Working conditions",
+   "chapter": "3 Working conditions",
+   "ref": "3.1",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Normal working time limit and overtime rules",
+   "verdict": "met",
+   "reason": "The normal working time is 40 hours, which is less than 48, but the overtime limit is 10 hours, which is less than 12.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "The normal working week has 40 hours, from Monday to Friday.",
+     "file": "employee_handbook.docx",
+     "page": null,
+     "section": "Working time",
+     "header": ""
+    },
+    {
+     "text": "Overtime is voluntary and limited to 10 hours a week.",
+     "file": "employee_handbook.docx",
+     "page": null,
+     "section": "Working time",
+     "header": ""
+    }
+   ],
+   "answer": "We maintain a normal working week of 40 hours, from Monday to Friday, and overtime is limited to 10 hours a week."
+  },
+  {
+   "id": "R6",
+   "text": "Workers must get at least one free day in every seven days.",
+   "context": "",
+   "page": 1,
+   "section": "3 Working conditions",
+   "chapter": "3 Working conditions",
+   "ref": "3.2",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Workers must get at least one free day weekly",
+   "verdict": "partly",
+   "reason": "The documents state no work on Sundays, but do not confirm a free day in every seven days.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "The normal working week has 40 hours, from Monday to Friday.",
+     "file": "employee_handbook.docx",
+     "page": null,
+     "section": "Working time",
+     "header": ""
+    },
+    {
+     "text": "Nobody works on Sundays.",
+     "file": "employee_handbook.docx",
+     "page": null,
+     "section": "Working time",
+     "header": ""
+    }
+   ],
+   "answer": "We do not have workers working on Sundays."
+  },
+  {
+   "id": "R7",
+   "text": "The Supplier must pay wages at least once a month and must give each worker a written payslip.",
+   "context": "",
+   "page": 1,
+   "section": "3 Working conditions",
+   "chapter": "3 Working conditions",
+   "ref": "3.3",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Supplier must pay wages monthly with payslip",
+   "verdict": "met",
+   "reason": "Wages are paid monthly and every worker receives a written payslip.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "Wages are paid on the last working day of each month.",
+     "file": "employee_handbook.docx",
+     "page": null,
+     "section": "Pay",
+     "header": ""
+    },
+    {
+     "text": "Everyone receives a written payslip.",
+     "file": "employee_handbook.docx",
+     "page": null,
+     "section": "Pay",
+     "header": ""
+    }
+   ],
+   "answer": "We pay wages on the last working day of each month, and everyone receives a written payslip."
+  },
+  {
+   "id": "R8",
+   "text": "The Supplier must have a way for workers to complain without giving their name.",
+   "context": "",
+   "page": 1,
+   "section": "3 Working conditions",
+   "chapter": "3 Working conditions",
+   "ref": "3.4",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Supplier must have anonymous complaint mechanism",
+   "verdict": "partly",
+   "reason": "The document only mentions speaking to a team leader or HR office, which does not guarantee anonymity.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "If you have a problem, speak to your team leader or to the HR office.",
+     "file": "employee_handbook.docx",
+     "page": null,
+     "section": "Problems at work",
+     "header": ""
+    }
+   ],
+   "answer": "We allow workers to speak to their team leader or to the HR office if they have a problem."
+  },
+  {
+   "id": "R9",
+   "text": "The Supplier must hold a fire drill at least twice a year.",
+   "context": "",
+   "page": 1,
+   "section": "3 Working conditions",
+   "chapter": "3 Working conditions",
+   "ref": "3.5",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Supplier must hold fire drill twice yearly",
+   "verdict": "met",
+   "reason": "The documents show two fire drills were held in 2026, which meets the requirement of at least twice a year.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "20 May 2026 | Fire drill | Building empty after 3 minutes",
+     "file": "safety_and_audit_log.md",
+     "page": null,
+     "section": "Safety and audit log",
+     "header": "Date | Event | Result"
+    },
+    {
+     "text": "18 November 2026 | Fire drill | Building empty after 2 minutes 40 seconds",
+     "file": "safety_and_audit_log.md",
+     "page": null,
+     "section": "Safety and audit log",
+     "header": "Date | Event | Result"
+    }
+   ],
+   "answer": "We held a fire drill on 20 May 2026 and another on 18 November 2026."
+  },
+  {
+   "id": "R10",
+   "text": "Waste water from dyeing must be tested at least every three months.",
+   "context": "",
+   "page": 1,
+   "section": "4 Environment",
+   "chapter": "4 Environment",
+   "ref": "4.1",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Waste water testing every three months",
+   "verdict": "met",
+   "reason": "The documents state that waste water is tested every month, which is more frequent than the required minimum of every three months.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "An outside laboratory tests the waste water from the dye house every month.",
+     "file": "environment_report.pdf",
+     "page": 1,
+     "section": "Energy and climate",
+     "header": ""
+    }
+   ],
+   "answer": "We have an outside laboratory test the waste water from the dye house every month."
+  },
+  {
+   "id": "R11",
+   "text": "At least half of the electricity must come from renewable sources by the end of 2027.",
+   "context": "",
+   "page": 1,
+   "section": "4 Environment",
+   "chapter": "4 Environment",
+   "ref": "4.2",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Half electricity from renewables by 2027",
+   "verdict": "partly",
+   "reason": "The document only states the percentage for 2026, not for 2027.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "38% came from the solar panels on our roof and from a green electricity contract.",
+     "file": "environment_report.pdf",
+     "page": 1,
+     "section": "Energy and climate",
+     "header": ""
+    }
+   ],
+   "answer": "We had 38% of electricity come from the solar panels on our roof and from a green electricity contract."
+  },
+  {
+   "id": "R12",
+   "text": "The Supplier must report its greenhouse gas emissions every year.",
+   "context": "",
+   "page": 1,
+   "section": "4 Environment",
+   "chapter": "4 Environment",
+   "ref": "4.3",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Supplier must report GHG emissions yearly",
+   "verdict": "partly",
+   "reason": "The document shows the emissions for 2026, but does not confirm that reporting happens every year.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "Our greenhouse gas emissions were 1,420 tonnes of CO2, 6% less than in 2025.",
+     "file": "environment_report.pdf",
+     "page": 1,
+     "section": "Energy and climate",
+     "header": ""
+    }
+   ],
+   "answer": "We reported our greenhouse gas emissions were 1,420 tonnes of CO2 in 2025."
+  },
+  {
+   "id": "R13",
+   "text": "The Supplier should recycle cotton waste.",
+   "context": "",
+   "page": 1,
+   "section": "4 Environment",
+   "chapter": "4 Environment",
+   "ref": "4.4",
+   "mandatory": false,
+   "kind": "deliver",
+   "title": "Supplier should recycle cotton waste",
+   "verdict": "met",
+   "reason": "The document states that a local company turns cotton waste into filling for mattresses.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "A local company turns our cotton waste into filling for mattresses.",
+     "file": "environment_report.pdf",
+     "page": 1,
+     "section": "Waste",
+     "header": ""
+    }
+   ],
+   "answer": "We have a local company that turns our cotton waste into filling for mattresses."
+  },
+  {
+   "id": "R14",
+   "text": "The Supplier must send the completed self-assessment by 16 April 2027.",
+   "context": "",
+   "page": 2,
+   "section": "5 Proof",
+   "chapter": "5 Proof",
+   "ref": "5.1",
+   "mandatory": true,
+   "kind": "submit",
+   "title": "Supplier must send self-assessment by April 2027",
+   "verdict": "todo",
+   "reason": "",
+   "warning": "",
+   "quotes": [],
+   "answer": ""
+  },
+  {
+   "id": "R15",
+   "text": "The Supplier must attach the latest social audit report.",
+   "context": "",
+   "page": 2,
+   "section": "5 Proof",
+   "chapter": "5 Proof",
+   "ref": "5.1",
+   "mandatory": true,
+   "kind": "submit",
+   "title": "Supplier must attach latest social audit report",
+   "verdict": "todo",
+   "reason": "",
+   "warning": "",
+   "quotes": [],
+   "answer": ""
+  },
+  {
+   "id": "R16",
+   "text": "Subcontractors may only be used after Marlowe & Finch has approved them in writing.",
+   "context": "",
+   "page": 2,
+   "section": "5 Proof",
+   "chapter": "5 Proof",
+   "ref": "5.2",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "Subcontractors require prior written approval",
+   "verdict": "missing",
+   "reason": "The documents do not mention any subcontractor approval process or Marlowe & Finch.",
+   "warning": "",
+   "quotes": [],
+   "answer": ""
+  }
+ ],
+ "rest": [
+  {
+   "id": "S1",
+   "text": "Issued by Marlowe & Finch plc",
+   "page": 1,
+   "section": "Supplier Code of Conduct 2027",
+   "chapter": "Supplier Code of Conduct 2027",
+   "ref": "",
+   "after": ""
+  },
+  {
+   "id": "S2",
+   "text": "Self-assessment due by 16 April 2027",
+   "page": 1,
+   "section": "Supplier Code of Conduct 2027",
+   "chapter": "Supplier Code of Conduct 2027",
+   "ref": "",
+   "after": ""
+  },
+  {
+   "id": "S3",
+   "text": "Valid from 1 July 2027",
+   "page": 1,
+   "section": "Supplier Code of Conduct 2027",
+   "chapter": "Supplier Code of Conduct 2027",
+   "ref": "",
+   "after": ""
+  },
+  {
+   "id": "S4",
+   "text": "factory that makes our products.",
+   "page": 1,
+   "section": "1.1 Marlowe & Finch sells clothes in 210 shops. This code explains what we expect from every",
+   "chapter": "1 Purpose",
+   "ref": "",
+   "after": ""
+  },
+  {
+   "id": "S5",
+   "text": "We will visit new suppliers in their first year.",
+   "page": 1,
+   "section": "1.1 Marlowe & Finch sells clothes in 210 shops. This code explains what we expect from every",
+   "chapter": "1 Purpose",
+   "ref": "",
+   "after": ""
+  },
+  {
+   "id": "S6",
+   "text": "We do not place orders with a factory that fails one of these conditions.",
+   "page": 1,
+   "section": "2 Conditions for every supplier",
+   "chapter": "2 Conditions for every supplier",
+   "ref": "",
+   "after": ""
+  },
+  {
+   "id": "S7",
+   "text": "Supplier Code of Conduct 2027",
+   "page": 2,
+   "section": "4 Environment",
+   "chapter": "4 Environment",
+   "ref": "",
+   "after": "R13"
+  }
+ ],
+ "expiries": [
+  {
+   "date": "2028-11-30",
+   "text": "The fire safety certificate of the factory is valid until 30 November 2028.",
+   "file": "safety_and_audit_log.md",
+   "page": null,
+   "section": "Safety and audit log",
+   "header": ""
+  }
+ ],
+ "dates": {
+  "deadline": "2027-04-16",
+  "start": "2027-07-01"
+ },
+ "finished": true
+}

@@ -1,0 +1,74 @@
+Case study: the problem MustMeet is trying to solve
+Companies lose contracts because of one paper, one date or one number. What the problem is, who has it, what we decided and what we still have to find out.
+<section class="pagehead dark"><div class="wide two"><div><h1>The line that loses the contract looks like all the others</h1><p>This is the problem we are trying to solve. A company gets a long list of demands and has to say yes or no. One missing paper, one old date or one wrong number is enough to be thrown out, and it can come out when it is too late to fix.</p></div>
+<dl class="brief"><div><dt>Who has it</dt><dd>People who answer tenders at small and mid-size companies</dd></div><div><dt>What we built</dt><dd>A check of every demand against the company's own documents</dd></div><div><dt>Where it stands</dt><dd>A working prototype. No customer has used it yet</dd></div></dl></div></section>
+
+<section class="wide gap">
+  <div class="intro"><h2>How it happens</h2><p>A city council asks for 39 things on four pages. The supplier has the certificate that the council wants, so everybody thinks this point is done. This is the sample in the app, with an invented company.</p></div>
+  <figure class="timeline">
+    <div class="ok">The certificate is valid</div><div class="late">26 days too short</div><div class="rest"></div>
+    <p><b>31 January</b>The certificate ends<small>certificate_register.pdf, page 1</small></p><p><b>26 February</b>The bid is due<small>tender.pdf, page 1</small></p>
+  </figure>
+  <div class="text"><p>Nothing here is hard to understand. But the two dates are in two files, and usually two different people know them. Nobody is wrong, and the bid still fails.</p></div>
+</section>
+
+<section class="soft"><div class="wide">
+  <div class="intro"><h2>It happened to these companies</h2><p>Three real bids, thrown out for a date, a paper and a number.</p></div>
+  <div class="courts">
+    <article><h3>A registration was not active on the closing day</h3><p>CGS-ASP Security offered guards to the US Department of State in France. The rules asked for an active entry in the government's supplier register on the day of the offer. The company had applied late and was still waiting for it.</p><p class="outcome">The offer was excluded. The company complained to the US audit office and then went to court. It lost both times in 2022.<span>Sources: <a href="https://www.gao.gov/products/b-420497">audit office</a>, <a href="https://law.justia.com/cases/federal/district-courts/federal-claims/cofce/1:2022cv00237/45104/41/">court</a></span></p></article>
+    <article><h3>The case studies were not in the upload</h3><p>J B Leadbitter was one of 25 firms that were invited to bid for four years of building work in south-west England. Its offer was in on time, but the case studies were missing. They followed by email, after the deadline.</p><p class="outcome">Devon County Council did not consider the bid. The High Court said in 2009 that the council was allowed to do that.<span>Source: <a href="https://www.pinsentmasons.com/out-law/news/council-rejection-of-bungled-electronic-tender-was-fair-says-high-court">Pinsent Masons</a></span></p></article>
+    <article><h3>3 of 133 prices were above the limit</h3><p>Optima Health bid for staff health services at the UK Department for Work and Pensions. Two of the three prices were for services with no planned use. The third made a difference of £600 a year.</p><p class="outcome">The bid was thrown out. Optima lost in court in 2024 and won on appeal in February 2025, because the rules had not been clear.<span>Source: <a href="https://www.bailii.org/ew/cases/EWCA/Civ/2025/127.html">Court of Appeal</a></span></p></article>
+  </div>
+  <p class="note">How often does this happen? We found no count that we trust, so there is no percentage here. It is the first thing to ask real bid teams.</p>
+</div></section>
+
+<section class="wide gap split">
+  <div><h2>Why good teams still miss it</h2><p>It is not about being careless. The work is built in a way that hides the mistake.</p></div>
+  <ul class="more">
+    <li><b>The demands hide in normal text</b><span>Some stand in a list. Others are half a sentence in the middle of a paragraph.</span></li>
+    <li><b>The proof is spread out</b><span>One person has the insurance papers, another the certificates, a third the CVs.</span></li>
+    <li><b>You only see it with both pages open</b><span>A date is not wrong alone. It is wrong next to another date.</span></li>
+    <li><b>There is no time</b><span>One answer takes 33 hours on average, and half of the teams say that too little capacity is a top problem. <a href="https://www.businesswire.com/news/home/20260311267176/en/New-Loopio-Research-Finds-AI-Adoption-and-Leadership-Expectations-Are-Climbing-as-RFP-Revenue-Influence-Reaches-a-Five-Year-High">Loopio asked 1,533 companies for this in 2026</a>. It sells software to such teams.</span></li>
+  </ul>
+</section>
+
+<section class="soft"><div class="wide">
+  <div class="intro"><h2>What people use today, and where it stops</h2><p>Each of these helps with a part of the work. The question “Can this bid be thrown out?” is still left to a person with too little time.</p></div>
+  <div class="tablewrap"><table class="grid rows"><thead><tr><th>Tool</th><th>Good at</th><th>Where it stops</th></tr></thead><tbody>
+    <tr><th>A spreadsheet</th><td data-head="Good at">Keeps all demands in one place</td><td data-head="Where it stops">Somebody still reads and compares every line by hand</td></tr>
+    <tr><th>Searching in files</th><td data-head="Good at">Finds a word that you know</td><td data-head="Where it stops">Does not notice that a date is too early</td></tr>
+    <tr><th>A chatbot with your files</th><td data-head="Good at">Answers a question</td><td data-head="Where it stops">You have to know the question, and a wrong answer can sound just as sure</td></tr>
+    <tr><th>Proposal software</th><td data-head="Good at">Stores old answers and helps to write new ones</td><td data-head="Where it stops">Writing is its main job. Some newer tools also read the demands, so that alone does not make us special</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="wide gap split">
+  <div><h2>What we decided, and what it costs</h2><p>Each choice makes something else worse. That is why both sides are here.</p></div>
+  <ul class="more">
+    <li><b>One job, not a chat</b><span>The first version of this project was a chat for any PDF. But a bid manager does not know which question to ask, so now the list of demands is the question. Who only wants to ask a file something needs another tool.</span></li>
+    <li><b>First the reasons to stop</b><span>The app says “ready” or “not ready” before anybody writes a page. It gives no chance of winning, because we have no data for that.</span></li>
+    <li><b>A wrong “Proven” is the worst mistake</b><span>A false alarm costs a few minutes. A false “Proven” can cost the contract. So the app is careful, and it misses some proof that is really there.</span></li>
+    <li><b>The AI reads, fixed rules compare</b><span>Dates and amounts are compared by normal code, because small AI models can get them wrong. The code only knows the common ways to write them.</span></li>
+    <li><b>The files can stay on your computer</b><span>Bids are secret, so the quick check and the free AI model run where the files are. They are slower and less clever than the biggest AI services.</span></li>
+    <li><b>A person decides</b><span>The app shows the sentence and the page, and the Excel file says who decided. There is no button that sends a bid by itself.</span></li>
+  </ul>
+</section>
+
+<section class="soft"><div class="wide">
+  <div class="intro"><h2>Does it work?</h2><p>It works on test documents. Nobody has tried it on a real bid at work. <a href="results.html">All tests, mistakes included</a></p></div>
+  <dl class="numbers">
+    <div><dt>wrong “Proven”</dt><dd>{{wrong_proven}}</dd><p>On real contracts that other people had marked. Lower is better.</p></div>
+    <div><dt>existing proof found</dt><dd>{{found_proof}}</dd><p>On the same contracts. This is the price of being careful.</p></div>
+    <div><dt>status right at first run</dt><dd>{{samples_right}}</dd><p>In four sample cases with invented companies.</p></div>
+  </dl>
+</div></section>
+
+<section class="wide gap">
+  <div class="intro"><h2>What we still have to find out</h2><p>The court cases show that the problem is real. They do not show that enough companies would use this. These are the next tests, and what would prove us wrong.</p></div>
+  <div class="tablewrap"><table class="grid rows"><thead><tr><th>We believe</th><th>The cheapest test</th><th>We are wrong if</th></tr></thead><tbody>
+    <tr><th>Small suppliers lose bids this way often enough to care</th><td data-head="The cheapest test">Ask five bid managers about their last three lost bids</td><td data-head="We are wrong if">Fewer than two of them name such a case</td></tr>
+    <tr><th>They accept a tool that makes mistakes if it shows its proof</th><td data-head="The cheapest test">Give three of them a finished check of their own tender and watch</td><td data-head="We are wrong if">They do the whole list again by hand</td></tr>
+    <tr><th>Reading and comparing is the slow part</th><td data-head="The cheapest test">Let them walk us through the last list they made</td><td data-head="We are wrong if">Most of the time went into waiting for colleagues</td></tr>
+  </tbody></table></div>
+</section>
+<section class="last"><div class="wide"><h2>Open the certificate that ends too early</h2><a class="button big" href="app.html#check-tender-requirements-R14">See it in the app</a></div></section>

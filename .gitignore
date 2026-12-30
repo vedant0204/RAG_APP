@@ -1,6 +1,5 @@
 # Secrets
 .env
-.streamlit/secrets.toml
 
 # Uploaded documents and vector databases
 data/
@@ -15,3 +14,7 @@ env/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# The built website and downloads for it
+/dist/
+/.cache/

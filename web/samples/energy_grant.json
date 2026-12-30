@@ -1,0 +1,527 @@
+{
+ "tender": "tender.pdf",
+ "evidence": [
+  {
+   "name": "energy_report.pdf",
+   "sentences": 5
+  },
+  {
+   "name": "project_plan.md",
+   "sentences": 11
+  },
+  {
+   "name": "trustees_report.docx",
+   "sentences": 11
+  }
+ ],
+ "model": "gemma4:e4b",
+ "created": "2026-12-25T07:16:16+00:00",
+ "facts": {
+  "title": "Community Energy Fund: call for applications",
+  "buyer": "Calder Reach Foundation",
+  "reference": "CEF-2027-02",
+  "deadline": "30 April 2027",
+  "start": "1 September 2027",
+  "value": "£20,000 to £80,000"
+ },
+ "requirements": [
+  {
+   "id": "R1",
+   "text": "The applicant must be a registered charity or a community interest company.",
+   "context": "",
+   "page": 1,
+   "section": "2 Who can apply",
+   "chapter": "2 Who can apply",
+   "ref": "",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "Applicant must be registered charity or CIC",
+   "verdict": "met",
+   "reason": "The document explicitly states that the entity is a registered charity.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "Fernside Village Hall Trust is a registered charity.",
+     "file": "trustees_report.docx",
+     "page": null,
+     "section": "Trustees' report 2025/26",
+     "header": ""
+    }
+   ],
+   "answer": "We are Fernside Village Hall Trust, which is a registered charity."
+  },
+  {
+   "id": "R2",
+   "text": "The applicant must have been registered for at least three years.",
+   "context": "",
+   "page": 1,
+   "section": "2 Who can apply",
+   "chapter": "2 Who can apply",
+   "ref": "",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "Applicant must be registered for three years",
+   "verdict": "met",
+   "reason": "The trust was registered on May 14, 2009, which is more than three years ago.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "It was registered on 14 May 2009.",
+     "file": "trustees_report.docx",
+     "page": null,
+     "section": "Trustees' report 2025/26",
+     "header": ""
+    }
+   ],
+   "answer": "We were registered on 14 May 2009."
+  },
+  {
+   "id": "R3",
+   "text": "The applicant's yearly income must be below £500,000.",
+   "context": "",
+   "page": 1,
+   "section": "2 Who can apply",
+   "chapter": "2 Who can apply",
+   "ref": "",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "Applicant's yearly income below £500k",
+   "verdict": "met",
+   "reason": "The reported yearly incomes for 2024/25 and 2025/26 are both below £500,000.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "2024/25 | £88,400 | £81,200",
+     "file": "trustees_report.docx",
+     "page": null,
+     "section": "Money",
+     "header": "Year | Income | Spending"
+    },
+    {
+     "text": "2025/26 | £93,700 | £90,100",
+     "file": "trustees_report.docx",
+     "page": null,
+     "section": "Money",
+     "header": "Year | Income | Spending"
+    }
+   ],
+   "answer": "Our income for 2024/25 was £88,400, and our income for 2025/26 was £93,700."
+  },
+  {
+   "id": "R4",
+   "text": "The applicant must own the building or have a lease that runs for at least ten more years.",
+   "context": "",
+   "page": 1,
+   "section": "2 Who can apply",
+   "chapter": "2 Who can apply",
+   "ref": "",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "Applicant must own or lease building for 10 years",
+   "verdict": "met",
+   "reason": "The document states the Trust owns the village hall, which satisfies the requirement.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "The Trust owns the village hall and the land around it.",
+     "file": "trustees_report.docx",
+     "page": null,
+     "section": "Trustees' report 2025/26",
+     "header": ""
+    }
+   ],
+   "answer": "We own the village hall and the land around it."
+  },
+  {
+   "id": "R5",
+   "text": "The board must have at least five trustees who are not related to each other.",
+   "context": "",
+   "page": 1,
+   "section": "2 Who can apply",
+   "chapter": "2 Who can apply",
+   "ref": "",
+   "mandatory": true,
+   "kind": "qualify",
+   "title": "Board must have five unrelated trustees",
+   "verdict": "partly",
+   "reason": "There are six trustees, but two of them are related by marriage.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "The board has six trustees: Amara Bell, Colin Drury, Hester Novak, Joan Drury, Samir Patel and Wyn Prosser.",
+     "file": "trustees_report.docx",
+     "page": null,
+     "section": "Trustees",
+     "header": ""
+    },
+    {
+     "text": "Colin and Joan Drury are married.",
+     "file": "trustees_report.docx",
+     "page": null,
+     "section": "Trustees",
+     "header": ""
+    }
+   ],
+   "answer": "We have six trustees: Amara Bell, Colin Drury, Hester Novak, Joan Drury, Samir Patel and Wyn Prosser."
+  },
+  {
+   "id": "R6",
+   "text": "The project must cut the building's energy use by at least 30%.",
+   "context": "",
+   "page": 1,
+   "section": "3 The project",
+   "chapter": "3 The project",
+   "ref": "3.1",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Project must cut building energy use by 30%",
+   "verdict": "met",
+   "reason": "The document states a saving of 42%, which is greater than the required 30%.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "That is a saving of 42%.",
+     "file": "energy_report.pdf",
+     "page": 1,
+     "section": "Result",
+     "header": ""
+    }
+   ],
+   "answer": "We achieve a saving of 42%."
+  },
+  {
+   "id": "R7",
+   "text": "An independent energy assessor must have confirmed the expected saving.",
+   "context": "",
+   "page": 1,
+   "section": "3 The project",
+   "chapter": "3 The project",
+   "ref": "3.1",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Independent assessor must confirm energy saving",
+   "verdict": "met",
+   "reason": "Sentence 4 shows the report was written by an accredited energy assessor.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "Written by Orla Keane, accredited energy assessor at Brightwell Surveys, on 3 February 2027.",
+     "file": "energy_report.pdf",
+     "page": 1,
+     "section": "Energy report: Fernside Village Hall",
+     "header": ""
+    }
+   ],
+   "answer": "Orla Keane, accredited energy assessor at Brightwell Surveys, wrote on 3 February 2027."
+  },
+  {
+   "id": "R8",
+   "text": "The applicant must pay at least 20% of the project cost from other sources.",
+   "context": "",
+   "page": 1,
+   "section": "3 The project",
+   "chapter": "3 The project",
+   "ref": "3.2",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Applicant must pay 20% of project cost",
+   "verdict": "conflict",
+   "reason": "The total project cost is £64,000, and the other sources contribute £9,600, which is less than 20%.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "Item | Cost",
+     "file": "project_plan.md",
+     "page": null,
+     "section": "Costs",
+     "header": ""
+    },
+    {
+     "text": "Total | £64,000",
+     "file": "project_plan.md",
+     "page": null,
+     "section": "Costs",
+     "header": "Item | Cost"
+    },
+    {
+     "text": "The Trust pays £9,600 from its savings.",
+     "file": "project_plan.md",
+     "page": null,
+     "section": "Costs",
+     "header": ""
+    }
+   ],
+   "answer": ""
+  },
+  {
+   "id": "R9",
+   "text": "The project must be finished within 12 months after it starts.",
+   "context": "",
+   "page": 1,
+   "section": "3 The project",
+   "chapter": "3 The project",
+   "ref": "3.3",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Project completion within 12 months",
+   "verdict": "met",
+   "reason": "The project is scheduled to end on 30 June 2028, which is less than 12 months from the start date of 6 September 2027.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "Work starts on 6 September 2027 and ends on 30 June 2028.",
+     "file": "project_plan.md",
+     "page": null,
+     "section": "What we will do",
+     "header": ""
+    }
+   ],
+   "answer": "We start work on 6 September 2027 and end on 30 June 2028."
+  },
+  {
+   "id": "R10",
+   "text": "The building must be open to the public on at least 200 days a year.",
+   "context": "",
+   "page": 1,
+   "section": "3 The project",
+   "chapter": "3 The project",
+   "ref": "3.4",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Building open to public 200 days",
+   "verdict": "met",
+   "reason": "The document states the hall was open for 264 days, which is more than the required 200 days.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "The hall was open to the public on 264 days in the year.",
+     "file": "trustees_report.docx",
+     "page": null,
+     "section": "Use of the hall",
+     "header": ""
+    }
+   ],
+   "answer": "We were open to the public on 264 days in the year."
+  },
+  {
+   "id": "R11",
+   "text": "The applicant should involve local volunteers in the project.",
+   "context": "",
+   "page": 1,
+   "section": "3 The project",
+   "chapter": "3 The project",
+   "ref": "3.5",
+   "mandatory": false,
+   "kind": "deliver",
+   "title": "Involve local volunteers in project",
+   "verdict": "met",
+   "reason": "The document explicitly states that twelve volunteers from the village will be involved.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "Twelve volunteers from the village will paint the hall and clear the roof space.",
+     "file": "project_plan.md",
+     "page": null,
+     "section": "Volunteers",
+     "header": ""
+    }
+   ],
+   "answer": "We will involve twelve volunteers from the village to paint the hall and clear the roof space."
+  },
+  {
+   "id": "R12",
+   "text": "The applicant must get at least three quotes for every purchase above £5,000.",
+   "context": "",
+   "page": 1,
+   "section": "4 Money and reports",
+   "chapter": "4 Money and reports",
+   "ref": "4.1",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Get three quotes for purchases over £5k",
+   "verdict": "partly",
+   "reason": "The documents show three quotes for the roof and windows, which are over £5,000, but only two quotes for the heat pump.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "We have three quotes for the roof, three quotes for the windows and two quotes for the heat pump.",
+     "file": "project_plan.md",
+     "page": null,
+     "section": "Buying",
+     "header": ""
+    },
+    {
+     "text": "Roof insulation | £18,500",
+     "file": "project_plan.md",
+     "page": null,
+     "section": "Costs",
+     "header": "Item | Cost"
+    },
+    {
+     "text": "Windows | £21,000",
+     "file": "project_plan.md",
+     "page": null,
+     "section": "Costs",
+     "header": "Item | Cost"
+    }
+   ],
+   "answer": "We have three quotes for the roof and three quotes for the windows."
+  },
+  {
+   "id": "R13",
+   "text": "The applicant must send a progress report every three months.",
+   "context": "",
+   "page": 1,
+   "section": "4 Money and reports",
+   "chapter": "4 Money and reports",
+   "ref": "4.2",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Send progress report every three months",
+   "verdict": "missing",
+   "reason": "The documents do not mention the submission frequency of a progress report.",
+   "warning": "",
+   "quotes": [],
+   "answer": ""
+  },
+  {
+   "id": "R14",
+   "text": "The applicant must keep all invoices for at least six years.",
+   "context": "",
+   "page": 1,
+   "section": "4 Money and reports",
+   "chapter": "4 Money and reports",
+   "ref": "4.3",
+   "mandatory": true,
+   "kind": "deliver",
+   "title": "Keep invoices for six years",
+   "verdict": "met",
+   "reason": "The document states invoices are kept for seven years, which is more than the required six years.",
+   "warning": "",
+   "quotes": [
+    {
+     "text": "The Trust keeps invoices and bank papers for seven years.",
+     "file": "trustees_report.docx",
+     "page": null,
+     "section": "Money",
+     "header": ""
+    }
+   ],
+   "answer": "We keep invoices and bank papers for seven years."
+  },
+  {
+   "id": "R15",
+   "text": "Applications must be sent by email before 30 April 2027.",
+   "context": "",
+   "page": 2,
+   "section": "5 How to apply",
+   "chapter": "5 How to apply",
+   "ref": "5.1",
+   "mandatory": true,
+   "kind": "submit",
+   "title": "Applications must be sent by 30 April 2027",
+   "verdict": "todo",
+   "reason": "",
+   "warning": "",
+   "quotes": [],
+   "answer": ""
+  },
+  {
+   "id": "R16",
+   "text": "The application must include the latest yearly accounts and a letter of support from the local council.",
+   "context": "",
+   "page": 2,
+   "section": "5 How to apply",
+   "chapter": "5 How to apply",
+   "ref": "5.1",
+   "mandatory": true,
+   "kind": "submit",
+   "title": "Application must include accounts and letter",
+   "verdict": "todo",
+   "reason": "",
+   "warning": "",
+   "quotes": [],
+   "answer": ""
+  }
+ ],
+ "rest": [
+  {
+   "id": "S1",
+   "text": "Funder Calder Reach Foundation",
+   "page": 1,
+   "section": "Community Energy Fund: call for",
+   "chapter": "Community Energy Fund: call for",
+   "ref": "",
+   "after": ""
+  },
+  {
+   "id": "S2",
+   "text": "Closing date 30 April 2027",
+   "page": 1,
+   "section": "Community Energy Fund: call for",
+   "chapter": "Community Energy Fund: call for",
+   "ref": "",
+   "after": ""
+  },
+  {
+   "id": "S3",
+   "text": "Projects start on 1 September 2027",
+   "page": 1,
+   "section": "Community Energy Fund: call for",
+   "chapter": "Community Energy Fund: call for",
+   "ref": "",
+   "after": ""
+  },
+  {
+   "id": "S4",
+   "text": "Grants £20,000 to £80,000",
+   "page": 1,
+   "section": "Community Energy Fund: call for",
+   "chapter": "Community Energy Fund: call for",
+   "ref": "",
+   "after": ""
+  },
+  {
+   "id": "S5",
+   "text": "The Foundation helps local groups to use less energy in buildings that are open to the public.",
+   "page": 1,
+   "section": "1 About the fund",
+   "chapter": "1 About the fund",
+   "ref": "1.1",
+   "after": ""
+  },
+  {
+   "id": "S6",
+   "text": "The Foundation will tell applicants about its decision in June 2027.",
+   "page": 1,
+   "section": "1 About the fund",
+   "chapter": "1 About the fund",
+   "ref": "1.1",
+   "after": ""
+  },
+  {
+   "id": "S7",
+   "text": "The Foundation rejects applications that do not meet these conditions.",
+   "page": 1,
+   "section": "2 Who can apply",
+   "chapter": "2 Who can apply",
+   "ref": "",
+   "after": ""
+  },
+  {
+   "id": "S8",
+   "text": "The Foundation pays the last 10% after it has received the final report.",
+   "page": 1,
+   "section": "4 Money and reports",
+   "chapter": "4 Money and reports",
+   "ref": "4.2",
+   "after": "R13"
+  }
+ ],
+ "expiries": [],
+ "dates": {
+  "deadline": "2027-04-30",
+  "start": "2027-09-01"
+ },
+ "finished": true
+}

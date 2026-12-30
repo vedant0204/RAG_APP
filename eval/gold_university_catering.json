@@ -1,0 +1,28 @@
+{
+  "about": "Answer key for examples/university_catering, which was used to choose the prompts.",
+  "requirements": [
+    {"text": "Proposals must reach", "kind": "submit"},
+    {"text": "sample menu for four weeks", "kind": "submit"},
+    {"text": "should not be longer than 30 pages", "kind": "submit", "mandatory": false},
+    {"text": "food hygiene rating of 5", "kind": "qualify", "verdict": ["conflict", "partly"], "quote": "Ashby High School"},
+    {"text": "public liability insurance", "kind": "qualify", "verdict": ["conflict"], "quote": "28 February 2027"},
+    {"text": "ISO 22000", "kind": "qualify", "verdict": ["met"], "quote": "ISO 22000"},
+    {"text": "five years of experience", "kind": "qualify", "verdict": ["met"], "quote": "since 2015"},
+    {"text": "1,500 meals a day", "kind": "qualify", "verdict": ["conflict"], "quote": "1,150 meals"},
+    {"text": "Level 4 Award in Food Safety", "kind": "qualify", "verdict": ["conflict", "partly"], "quote": "Level 3 Award"},
+    {"text": "Fairtrade licence", "kind": "qualify", "mandatory": false, "verdict": ["met"], "quote": "Fairtrade licence"},
+    {"text": "two vegan main dishes", "kind": "deliver", "verdict": ["met"], "quote": "three vegan"},
+    {"text": "30% of the ingredients", "kind": "deliver", "verdict": ["conflict"], "quote": "22%"},
+    {"text": "14 main allergens", "kind": "deliver", "verdict": ["met"], "quote": "14 main allergens"},
+    {"text": "eggs must be free-range", "kind": "deliver", "verdict": ["met"], "quote": "free-range"},
+    {"text": "halal dish", "kind": "deliver", "mandatory": false, "verdict": ["missing"]},
+    {"text": "open from 08:00 to 20:00", "kind": "deliver", "verdict": ["conflict"], "quote": "08:00 to 18:00"},
+    {"text": "Level 2 food hygiene certificate", "kind": "qualify", "kinds": ["qualify", "deliver"], "verdict": ["met"], "quote": "Level 2 food hygiene"},
+    {"text": "real Living Wage", "kind": "deliver", "kinds": ["qualify", "deliver"], "verdict": ["met"], "quote": "Living Wage"},
+    {"text": "single-use plastic cutlery or cups", "kind": "deliver", "verdict": ["conflict", "partly"], "quote": "plastic cups"},
+    {"text": "Food waste must be weighed", "kind": "deliver", "verdict": ["conflict", "partly"], "quote": "once a week"},
+    {"text": "used cooking oil", "kind": "deliver", "verdict": ["met"], "quote": "cooking oil"},
+    {"text": "contactless cards and the student card", "kind": "deliver", "verdict": ["partly"], "quote": "contactless cards"},
+    {"text": "answer complaints within two working days", "kind": "deliver", "verdict": ["met"], "quote": "one working day"}
+  ]
+}
