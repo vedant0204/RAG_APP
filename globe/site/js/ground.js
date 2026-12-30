@@ -33,13 +33,13 @@ void main(){
 const TILE_V = `attribute float h0,h1,drop; uniform vec3 at; uniform float morph,tall,skirt; uniform vec4 boxA,boxB; varying vec2 vA,vB; varying vec3 vN,vHaze,vThru; varying float vRim; uniform float low; ${AIR}
 void main(){ vec3 up=normalize(at+position); float h=mix(h0,h1,morph)*tall; vec4 e=modelViewMatrix*vec4(position+up*(h-drop*skirt),1.); vN=up; vA=boxA.xy+uv*boxA.zw; vB=boxB.xy+uv*boxB.zw; gl_Position=projectionMatrix*e;
   // the air between the camera and this point; what a straight look down crosses is already in the picture
-  float d=length(e.xyz)*796.4, y=h*796.4, dy=high-y, mean=abs(dy)<.002?exp(-high):(exp(-y)-exp(-high))/dy, through=max(0.,d*mean-1.6*max(dy,0.)*mean); vec3 k=1.-exp(-vec3(.115,.150,.200)*through); k*=low; vHaze=rimOf(e.xyz/max(length(e.xyz),1e-9))*k; vThru=1.-k; vRim=1.+dot(normalize((viewMatrix*vec4(up,0.)).xyz),e.xyz/max(length(e.xyz),1e-9)); }`;
+  float d=length(e.xyz)*796.4, y=h*796.4, dy=high-y, mean=abs(dy)<.002?exp(-high):(exp(-y)-exp(-high))/dy, through=max(0.,d*mean-1.6*max(dy,0.)*mean); vec3 k=1.-exp(-vec3(.150,.190,.245)*through); k*=low; vHaze=rimOf(e.xyz/max(length(e.xyz),1e-9))*k; vThru=1.-k; vRim=1.+dot(normalize((viewMatrix*vec4(up,0.)).xyz),e.xyz/max(length(e.xyz),1e-9)); }`;
 const TILE_F = `precision highp float; varying vec2 vA,vB; varying vec3 vN,vHaze,vThru; varying float vRim; uniform sampler2D a,b,whereT,stateT; uniform float fade,alpha,dark,low,lampK,wide; uniform vec3 sun;
 void main(){ vec4 t=texture2D(a,vA); if(fade<1.) t=mix(texture2D(b,vB),t,fade); vec3 n=normalize(vN), d=t.rgb; float s=dot(n,sun); s=mix(s,min(s,-.35),dark);
   float day=smoothstep(-.14,.10,s), lum=dot(d,vec3(.3,.59,.11));
   vec3 lit=d*mix(vec3(.84,.70,.60),vec3(1.),smoothstep(0.,.35,s))*(.62+.38*smoothstep(0.,.4,s)), dim=mix(vec3(lum),d,.45)*vec3(.13,.19,.335)+vec3(.0025,.005,.011);
-  if(day<1.&&lampK>0.){ float x=t.a, lamps=x*x*1.5+x*.85, keep=1.; vec2 g=vec2(atan(-n.z,n.x)/6.28318530718+.5,asin(n.y)/3.14159265359+.5); keep=texture2D(stateT,vec2((texture2D(whereT,g).r*255.+.5)/256.,.5)).r;
-    vec3 warm=mix(vec3(1.,.55,.22),vec3(1.,.90,.72),clamp(lamps*1.25,0.,1.)); warm=mix(warm,vec3(1.,.20,.07),smoothstep(1.,.35,keep)*.85); dim+=warm*(1.-exp(-(lamps*1.75+max(0.,x-.015)*.4)))*1.12*mix(.05,1.,keep)*lampK; }
+  if(day<1.){ float x=t.a, lamps=x*x*1.5+x*.85, keep=1.; vec2 g=vec2(atan(-n.z,n.x)/6.28318530718+.5,asin(n.y)/3.14159265359+.5); keep=texture2D(stateT,vec2((texture2D(whereT,g).r*255.+.5)/256.,.5)).r;
+    vec3 warm=mix(vec3(1.,.55,.22),vec3(1.,.90,.72),clamp(lamps*1.25,0.,1.)); warm=mix(warm,vec3(1.,.20,.07),smoothstep(1.,.35,keep)*.85); float shine=(1.-exp(-(lamps*1.75+max(0.,x-.015)*.4)))*mix(.05,1.,keep); dim+=warm*shine*1.12*lampK+d*vec3(1.,.74,.45)*shine*.62*(1.-lampK); } // from far the lamps are seen, from near what they light
   lit=mix(lit,mix(vec3(dot(lit,vec3(.3,.59,.11))),lit,1.12)*1.14,wide); vec3 c=mix(dim,lit,day); c=c*vThru+vHaze;
   float rim=pow(clamp(vRim,0.,1.),3.4)*(1.-low); c+=mix(vec3(.95,.42,.17),vec3(.36,.60,.95),smoothstep(-.02,.30,s))*rim*smoothstep(-.18,.22,s)*.5;
   gl_FragColor=vec4(c,alpha); }`;
@@ -58,7 +58,7 @@ class Node {
 
 export class Ground {
   constructor(globe, { live, close = "data/close.json" } = {}) {
-    this.G = globe; this.small = globe.small; this.live = false; this.force = live; this.closeUrl = close; this.epoch = 0; this.on = 0; this.year = null; this.day = null; this.past = null; this.back = null; this.own = null; this.credits = {}; this.credit = ""; this.dated = null; this.stats = { tiles: 0, loading: 0, ready: 0, pictures: 0, ms: 0 };
+    this.G = globe; this.small = globe.small; this.live = false; this.force = live; this.closeUrl = close; this.epoch = 0; this.on = 0; this.year = null; this.day = null; this.past = null; this.back = null; this.own = null; this.credits = {}; this.credit = ""; this.dated = null; this.ready = 0; this.stats = { tiles: 0, loading: 0, ready: 0, pictures: 0, ms: 0 };
     this.max = this.small ? 26 : 44; this.keepPics = this.small ? 44 : 120; this.jobs = this.small ? 3 : 4; this.N = this.small ? 32 : 64; this.step = this.small ? 3 : 2;
     this.high = new Heights(HEIGHTS.max); this.layers = []; this.layV = 0; this.places = []; this.roots = []; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) this.roots.push(new Node(2, x, y, null));
     this.slots = []; this.free = []; this.pool = []; this.have = new Set(); this.done = []; this.busy = 0; this.hbusy = 0; this.drawn = []; this.wants = []; this.flight = new Set(); this.tick = 0; this.aim = null;
@@ -87,7 +87,7 @@ export class Ground {
   /** Takes in the list of close-ups, or works out again which of them belong to the chosen year. */
   places_(list) {
     if (list) { this.places = list; if (list.length) fetch(here("data/credits.json")).then((r) => (r.ok ? r.json() : [])).then((c) => { for (const x of Array.isArray(c) ? c : Object.values(c)) if (x?.key) this.credits[x.key] = x.say || x.who; }).catch(() => {}); }
-    const all = []; for (const p of this.places) { if (p.when && !(this.year != null && this.year >= p.when[0] && this.year < p.when[1] + 1)) continue; let last = 1250; const L = [...(p.layers || [])].sort((a, b) => b.m - a.m); for (const [i, l] of L.entries()) { const lat = (l.box[1] + l.box[3]) / 2; l.X0 = mercX(l.box[0]); l.X1 = mercX(l.box[2]); l.Y0 = mercY(l.box[3]); l.Y1 = mercY(l.box[1]); l.z0 = Math.max(8, Math.round(levelOf(last, lat) + 1.5)); l.z1 = Math.ceil(levelOf(l.m, lat) + 0.3); l.id = p.id; l.old = !!p.when; l.under = i ? L[i - 1] : null; l.over = !!p.when || l.m < 0.45 || p.id === this.own; last = l.m; all.push(l); } }
+    const all = [], one = new Map(); for (const p of this.places) { if (p.when && !(this.year != null && this.year >= p.when[0] && this.year < p.when[1] + 1)) continue; let last = 1250; const L = [...(p.layers || [])].sort((a, b) => b.m - a.m); for (const [i, x] of L.entries()) { const l = one.get(x.f) || x; L[i] = l; if (l !== x) { if (x.h && !l.h) { l.h = true; l.id = p.id; } l.over ||= p.id === this.own; last = l.m; continue; } one.set(x.f, l); const lat = (l.box[1] + l.box[3]) / 2; l.X0 = mercX(l.box[0]); l.X1 = mercX(l.box[2]); l.Y0 = mercY(l.box[3]); l.Y1 = mercY(l.box[1]); l.z0 = Math.max(8, Math.round(levelOf(last, lat) + 1.5)); l.z1 = Math.ceil(levelOf(l.m, lat) + 0.3); l.id = p.id; l.old = !!p.when; l.under = i ? L[i - 1] : null; l.over = !!p.when || l.m < 0.45 || p.id === this.own; last = l.m; all.push(l); } }
     all.sort((a, b) => a.old - b.old || b.m - a.m); this.layers = all; this.layV++;
   }
   /** Starts loading what a flight will need when it arrives. */
@@ -138,7 +138,7 @@ export class Ground {
     if (l.state) { l.seen = this.now; return l; } l.state = 1; l.seen = this.now;
     (async () => {
       const b = await fetch(here(l.f)).then((r) => { if (!r.ok) throw 0; return r.blob(); }), o = { colorSpaceConversion: "none", premultiplyAlpha: "none" }; let m = await createImageBitmap(b, o); if (this.small && m.width > 1100) { const s = 1024 / Math.max(m.width, m.height); m = await createImageBitmap(b, { ...o, resizeWidth: Math.round(m.width * s), resizeHeight: Math.round(m.height * s), resizeQuality: "high" }); }
-      if (l.h && !this.live && !this.high.own.some((h) => h.id === l.id)) { const slot = { id: l.id, X0: l.X0, X1: l.X1, Y0: l.Y0, Y1: l.Y1 }; fetch(here(l.f.replace(/[^/]+$/, "h.png"))).then((r) => (r.ok ? r.blob() : null)).then((x) => x && createImageBitmap(x, o)).then((x) => { if (!x) return; slot.data = read(x, () => true); slot.w = x.width; slot.h = x.height; this.high.own.push(slot); this.high.version++; }).catch(() => {}); }
+      if (l.h && !this.live && !this.high.own.some((h) => h.id === l.id)) { const slot = { id: l.id, X0: l.X0, X1: l.X1, Y0: l.Y0, Y1: l.Y1 }; fetch(here(`close/${l.id}/h.png`)).then((r) => (r.ok ? r.blob() : null)).then((x) => x && createImageBitmap(x, o)).then((x) => { if (!x) return; slot.data = read(x, () => true); slot.w = x.width; slot.h = x.height; this.high.own.push(slot); this.high.version++; }).catch(() => {}); }
       await this.#match(l, m); const t = new T.Texture(m); t.flipY = false; t.colorSpace = T.NoColorSpace; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = 4; t.needsUpdate = true; l.tex = t; l.w = m.width; l.hh = m.height; l.state = 2;
     })().catch(() => { l.state = 3; }); return l;
   }
@@ -272,7 +272,7 @@ export class Ground {
   #light(P, high) {
     const G = this.G, u = this.u, deg = Math.asin(clamp((P.e[0] * G.u.sun.value.x + P.e[1] * G.u.sun.value.y + P.e[2] * G.u.sun.value.z) / P.E, -1, 1)) / RAD, eff = mix(deg, Math.min(deg, -17), G.dark), c = { zen: u.zen.value, hor: u.hor.value, sunny: u.sunny.value }; sky(eff, c);
     u.tall.value = 1 - smooth(0.05, 0.1, high); if (this.wasTall !== u.tall.value) { this.wasTall = u.tall.value; if (this.tick % 4 === 0 || u.tall.value === 0 || u.tall.value === 1) this.high.version++; }
-    u.high.value = high * 796.4; u.low.value = 1 - smooth(Math.log(0.02), Math.log(0.12), Math.log(Math.max(high, 1e-7))); u.lampK.value = mix(0.10, 1, smooth(Math.log(0.0007), Math.log(0.02), Math.log(Math.max(high, 1e-7)))); u.wide.value = smooth(Math.log(0.002), Math.log(0.03), Math.log(Math.max(high, 1e-7))); u.eyeN.value.set(P.e[0] / P.E, P.e[1] / P.E, P.e[2] / P.E);
+    u.high.value = high * 796.4; u.low.value = 1 - smooth(Math.log(0.02), Math.log(0.12), Math.log(Math.max(high, 1e-7))); u.lampK.value = mix(0, 1, smooth(Math.log(0.006), Math.log(0.07), Math.log(Math.max(high, 1e-7)))); u.wide.value = smooth(Math.log(0.002), Math.log(0.03), Math.log(Math.max(high, 1e-7))); u.eyeN.value.set(P.e[0] / P.E, P.e[1] / P.E, P.e[2] / P.E);
     const w = G.cam.matrixWorldInverse; u.sunV.value.copy(G.u.sun.value).transformDirection(w); u.upV.value.copy(u.eyeN.value).transformDirection(w); this.sky.frame(u.low.value, G.cam); this.skyDeg = eff;
   }
 }

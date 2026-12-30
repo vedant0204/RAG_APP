@@ -60,6 +60,85 @@ def airlines():
 def routes():
     for r in csv.DictReader(gzip.open(RAW / "vrs/routes.csv.gz", "rt", encoding="utf-8-sig")): yield r["Callsign"], r["AirlineCode"], r["AirportCodes"].split("-")
 
+# ---- who flies between which airports ----
+def links():
+    """Wikipedia lists for each airport which airline flies where today; the VRS data lists flight numbers people have seen, also old ones.
+    A link is kept when the lists of both airports name it, or one list and the VRS data. Where neither airport has a list, the VRS data alone counts, if the airline still exists."""
+    page, text, red = {}, {}, {}
+    for f in sorted((RAW / "wiki").glob("*.json")):
+        d = json.loads(f.read_text()); red |= {x["from"]: x["to"] for x in d["redirects"]}
+        for t, p in d["pages"].items(): text[t] = p["text"]
+    known = set()
+    for f in sorted((RAW / "redirects").glob("*.json")) if (RAW / "redirects").exists() else []:
+        d = json.loads(f.read_text()); red |= {x["from"]: x["to"] for x in d["redirects"]}; known |= set(d["asked"])
+    def end(t):
+        t = t.split("#")[0].replace("_", " ").strip(); t = t[:1].upper() + t[1:]
+        for _ in range(4):
+            if t not in red: break
+            t = red[t]
+        return t
+    icao = {}
+    for r in SERVED:
+        m = re.match(r"https?://en\.(?:m\.)?wikipedia\.org/wiki/([^#?]+)", r["wikipedia_link"]); code = r["iata_code"]
+        for c in {r["ident"], r["icao_code"], r["gps_code"]} - {""}: icao[c] = code
+        if m: page.setdefault(end(urllib.parse.unquote(m[1])), code)
+    line = airlines(); listed, wrote = collections.defaultdict(set), set(); unknown = collections.Counter()
+    LINK = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]*))?\]\]"); HEAD = re.compile(r"\n(=+[^=\n]+=+|;[^\n]+|'{3}[^'\n]+'{3}\s*\n)")
+    for t, x in text.items():
+        a = page.get(end(t))
+        if not a: continue
+        x = re.sub(r"<!--.*?-->", "", x, flags=re.S); x = re.sub(r"<ref[^>/]*/>|<ref.*?</ref>", "", x, flags=re.S)
+        for m in re.finditer(r"\{\{\s*[Aa]irport[- _][Dd]est[^|\n}]*", x):
+            head = HEAD.findall(x[:m.start()]); cargo = bool(head and re.search(r"(?i)cargo|freight", head[-1]))
+            if cargo: continue
+            i, deep = m.end(), 1 # to the end of the template
+            while i < len(x) and deep > 0:
+                two = x[i:i + 2]
+                if two == "{{": deep += 1; i += 2
+                elif two == "}}": deep -= 1; i += 2
+                else: i += 1
+            body = x[m.end():i - 2]; cells, cur, lvl, j = [], "", 0, 0
+            while j < len(body):
+                two = body[j:j + 2]
+                if two in ("[[", "{{"): lvl += 1; cur += two; j += 2; continue
+                if two in ("]]", "}}"): lvl -= 1; cur += two; j += 2; continue
+                if body[j] == "|" and lvl == 0: cells.append(cur); cur = ""
+                else: cur += body[j]
+                j += 1
+            cells.append(cur); cells = [c for c in cells[1:] if not re.match(r"\s*\w+\s*=", c)] # named settings are no cells
+            step = 3 if re.search(r"(?i)3rdcoltitle", body) else 2; rows = [(cells[k], cells[k + 1]) for k in range(0, len(cells) - step + 1, step)]
+            if rows: wrote.add(a)
+            for who, to in rows:
+                w = LINK.search(who); name = re.sub(r"\s*\(.*?\)$", "", (w[2] or w[1]) if w else re.sub(r"\{\{nowrap\||[\[\]{}']|<[^>]+>", "", who)).strip()
+                if not name or len(name) > 40 or re.search(r"(?i)cargo|freight|fedex|ups airlines|dhl", name): continue
+                for l in LINK.finditer(to):
+                    q = re.match(r"\s*\(([^)]*)\)", to[l.end():l.end() + 60])
+                    if q and re.search(r"(?i)begin|resum|start|from ", q[1]): continue # announced, not flying yet
+                    b = page.get(end(l[1]))
+                    if b and b != a: listed[(a, b)].add(name)
+                    elif not b: unknown[end(l[1])] += 1
+    seen = collections.defaultdict(set); gone = {c for c, a in line.items() if a["gone"]}
+    for cs, al, legs in routes():
+        for x, y in zip(legs, legs[1:]):
+            a, b = icao.get(x), icao.get(y)
+            if a and b and a != b: seen[tuple(sorted((a, b)))].add(al)
+    out = {}; why = collections.Counter(); pairs = {tuple(sorted(p)) for p in listed}
+    for p in pairs | set(seen):
+        a, b = p; A, B, V = listed.get((a, b), set()), listed.get((b, a), set()), seen.get(p, set())
+        if A and B: out[p] = (A & B) or (A | B); why["both lists"] += 1
+        elif A or B:
+            if V or (b if A else a) not in wrote: out[p] = A | B; why["one list and VRS" if V else "one list, the other airport has none"] += 1
+            else: why["dropped: only one of two lists"] += 1
+        elif a in wrote or b in wrote: why["dropped: VRS only, not on Wikipedia"] += 1
+        else:
+            live = {line[c]["name"] for c in V if c in line and c not in gone and not re.search(r"(?i)cargo|freight|fedex|ups |dhl|military|air force|navy|ambulance|netjets|charter|jet ?aviation", line[c]["name"])}
+            if live: out[p] = live; why["VRS only"] += 1
+            else: why["dropped: airline gone"] += 1
+    print(len(text), "articles,", len(wrote), "with a list;", len(out), "links", dict(why)); (RAW / "unknown.json").write_text(json.dumps([t for t, n in unknown.most_common() if t not in known and len(t) < 90][:1500])); print(len(unknown), "unknown", unknown.most_common(12))
+    count = collections.Counter(n for v in out.values() for n in v); names = [n for n, _ in count.most_common()]; at = {n: i for i, n in enumerate(names)}; row = collections.defaultdict(list)
+    for (a, b), v in sorted(out.items()): row[a].append([b, *sorted(at[n] for n in v)][:9])
+    save("links.json", dict(date="2026-12-30", note="Which airlines fly between two airports. From the VRS standing data (flight numbers seen by volunteers, CC0), checked against the destination lists in the airport articles on Wikipedia (CC BY-SA 4.0). Both were read on 30 December 2026. This is not a timetable: seasonal flights are included and mistakes are possible.", airlines=names, rows=[[a, *v] for a, v in sorted(row.items())]))
+
 # ---- flights in the air ----
 TYPE = {"A19N": "Airbus A319neo", "A20N": "Airbus A320neo", "A21N": "Airbus A321neo", "A318": "Airbus A318", "A319": "Airbus A319", "A320": "Airbus A320", "A321": "Airbus A321", "A306": "Airbus A300", "A30B": "Airbus A300", "A310": "Airbus A310", "A332": "Airbus A330-200", "A333": "Airbus A330-300", "A337": "Airbus Beluga XL", "A338": "Airbus A330-800", "A339": "Airbus A330-900", "A342": "Airbus A340-200", "A343": "Airbus A340-300", "A345": "Airbus A340-500", "A346": "Airbus A340-600", "A359": "Airbus A350-900", "A35K": "Airbus A350-1000", "A388": "Airbus A380", "A3ST": "Airbus Beluga",
   "B732": "Boeing 737-200", "B733": "Boeing 737-300", "B734": "Boeing 737-400", "B735": "Boeing 737-500", "B736": "Boeing 737-600", "B737": "Boeing 737-700", "B738": "Boeing 737-800", "B739": "Boeing 737-900", "B37M": "Boeing 737 MAX 7", "B38M": "Boeing 737 MAX 8", "B39M": "Boeing 737 MAX 9", "B3XM": "Boeing 737 MAX 10", "B712": "Boeing 717", "B742": "Boeing 747-200", "B744": "Boeing 747-400", "B748": "Boeing 747-8", "B752": "Boeing 757-200", "B753": "Boeing 757-300", "B762": "Boeing 767-200", "B763": "Boeing 767-300", "B764": "Boeing 767-400", "B772": "Boeing 777-200", "B773": "Boeing 777-300", "B77L": "Boeing 777-200LR", "B77W": "Boeing 777-300ER", "B778": "Boeing 777-8", "B779": "Boeing 777-9", "B788": "Boeing 787-8", "B789": "Boeing 787-9", "B78X": "Boeing 787-10",
@@ -139,6 +218,7 @@ def sea():
         c = p["cog"] if p["sog"] > 1 and p["cog"] < 360 else p["heading"] if p["heading"] < 360 else p["cog"] % 360; out.append([f["mmsi"], round(lat, 4), round(lon, 4), p["sog"], round(c), {8: 1, 6: 3}.get(k, 2), (v.get("name") or "").strip(), (v.get("destination") or "").strip()])
     print(len(out), "ships"); save("baltic.json", dict(time=int(T), note="Ships seen by the Finnish Transport Infrastructure Agency's AIS receivers. Fintraffic / digitraffic.fi, CC BY 4.0.", ships=out))
 
+if WHAT == "links": links()
 if WHAT == "sky": sky()
 if WHAT == "sea": sea()
 if WHAT == "ports": save("ports.json", dict(note="OurAirports, public domain. Row: code, ICAO, name, city, country, lat, lon, metres above sea, size 0-2, runways [lat, lon, lat, lon, length m, width m, name, name, height m, height m, hard surface]", rows=ports()))

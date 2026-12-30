@@ -1,6 +1,9 @@
 // The Earth: pictures, light, air, stars, sea lanes and ships. Everything you see behind the words.
 import * as T from "../vendor/three.module.js";
 import { RAD, clamp, mix, smooth, wrap, vec, place, km, sunAt, turn } from "./geo.js";
+import { Ground } from "./ground.js";
+import { EARTH } from "./ground-high.js";
+import { tint } from "./ground-air.js";
 
 const url = (f) => new URL(`../${f}`, import.meta.url).href;
 const HASH = `float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}`;
@@ -36,11 +39,11 @@ void main(){
   gl_FragColor=vec4(col+(hash(gl_FragCoord.xy)-.5)/255.,fade);
 }`;
 const AIR_V = `varying vec3 vP; void main(){ vP=(modelMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }`;
-const AIR_F = `precision highp float; ${HASH} uniform vec3 sun; uniform float dark; varying vec3 vP;
+const AIR_F = `precision highp float; ${HASH} uniform vec3 sun; uniform float dark,thin; varying vec3 vP;
 void main(){ vec3 o=cameraPosition,d=normalize(vP-o); float t=-dot(o,d); vec3 p=o+d*t; float b=length(p); vec3 n=p/b; float s=dot(n,sun), h=max(b-1.,0.);
   float a=exp(-h*70.)*.80+exp(-h*20.)*.13; a*=smoothstep(1.13,1.0,b); float lit=smoothstep(-.32,.30,s)*(1.-dark);
   vec3 c=mix(vec3(1.,.46,.20),vec3(.40,.65,.98),smoothstep(-.12,.26,s))*lit; float glow=exp(-h*85.)*.26; c=c*a+vec3(.16,.40,.42)*glow*(1.-lit);
-  gl_FragColor=vec4(c+(hash(gl_FragCoord.xy)-.5)/255.,1.); }`;
+  gl_FragColor=vec4((c+(hash(gl_FragCoord.xy)-.5)/255.)*thin,1.); }`;
 const LINE_V = `attribute vec3 p0,p1; attribute float w0,w1; uniform vec2 size; uniform float turnTo,wide,lift; varying float vSide,vW,vLost,vGain; varying vec3 vP;
 void main(){ vec4 a=projectionMatrix*viewMatrix*vec4(p0*lift,1.), b=projectionMatrix*viewMatrix*vec4(p1*lift,1.); vec2 A=a.xy/a.w*size, B=b.xy/b.w*size; vec2 d=B-A; float L=max(length(d),1e-4); d/=L;
   float w=mix(w0,w1,turnTo); vW=w; vLost=clamp((w0-w1)/max(w0,.02),0.,1.)*turnTo; vGain=clamp((w1-w0)/max(w1,.02),0.,1.)*turnTo; float px=(max(w,w0*vLost*.75)*wide+1.2);
@@ -55,28 +58,30 @@ const THIN_V = `varying vec3 vP; void main(){ vP=position; gl_Position=projectio
 const THIN_F = `precision mediump float; uniform vec3 ink; uniform float power; varying vec3 vP; void main(){ float e=smoothstep(.0,.35,dot(normalize(vP),normalize(cameraPosition-vP))); gl_FragColor=vec4(ink*power*e,1.); }`;
 
 export class Globe extends EventTarget {
-  constructor(canvas, { small = false, still = false } = {}) {
+  constructor(canvas, { small = false, still = false, live, close } = {}) {
     super(); this.canvas = canvas; this.small = small; this.still = still;
     this.gl = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance", alpha: false }); this.gl.outputColorSpace = T.LinearSRGBColorSpace; this.gl.setClearColor(0, 1); this.gl.autoClear = true;
     this.scene = new T.Scene(); this.cam = new T.PerspectiveCamera(32, 1, 0.01, 120);
-    this.at = { lat: 14, lon: 60, alt: 4.2 }; this.goal = null; this.spin = [0, 0]; this.zoomTo = null; this.shift = [0, 0]; this.shiftTo = [0, 0]; this.dark = 0; this.darkTo = 0; this.time = () => Date.now(); this.idle = !still;
-    this.max = 3.4; this.min = 0.075; this.tiles = new Map(); this.ships = []; this.day = 0; this.moved = true; this.extras = [];
+    this.at = { lat: 14, lon: 60, alt: 4.2, head: 0, pitch: null }; this.goal = null; this.spin = [0, 0]; this.zoomTo = null; this.shift = [0, 0]; this.shiftTo = [0, 0]; this.dark = 0; this.darkTo = 0; this.time = () => Date.now(); this.idle = !still;
+    this.max = 3.4; this.min = 120 / EARTH; this.low = false; this.lift = 0; this.raise = 0; this.high = 0; this.daylight = 1; this.rider = null; this.ease = 900; this.pics = new Map(); this.pose = null; this.turning = 0; this.tiles = new Map(); this.ships = []; this.day = 0; this.moved = true; this.extras = [];
     this.state = new Uint8Array(256 * 4).fill(0); for (let i = 0; i < 256; i++) this.state[4 * i] = 255; this.keep = new Float32Array(256).fill(1); this.keepTo = new Float32Array(256).fill(1); this.focus = new Float32Array(256); this.focusTo = new Float32Array(256);
-    this.#listen();
+    this.options = { live, close }; this.#listen();
   }
   async load() {
     const L = new T.TextureLoader(), s = this.small ? "_s" : "", aniso = Math.min(8, this.gl.capabilities.getMaxAnisotropy());
     const tex = async (f, near) => { const t = await L.loadAsync(url(f)); t.colorSpace = T.NoColorSpace; t.wrapS = T.RepeatWrapping; if (near) { t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; } else t.anisotropy = aniso; return t; };
     const [day, night, clouds, where, coast, border] = await Promise.all([tex(`img/day${s}.webp`), tex(`img/night${s}.webp`), tex(`img/clouds${s}.webp`), tex("img/where.png", true), this.#lines("coast.json"), this.#lines("border.json")]);
     const st = new T.DataTexture(this.state, 256, 1, T.RGBAFormat); st.needsUpdate = true; this.stateT = st;
-    this.u = { sun: { value: new T.Vector3(1, 0, 0) }, dark: { value: 0 }, cloud: { value: 1 }, near: { value: 0 }, seen: { value: 0 }, cloudT: { value: clouds }, whereT: { value: where }, stateT: { value: st }, nightT: { value: night } };
+    this.dayT = day; this.nightT = night; this.aniso = aniso;
+    this.u = { haze: { value: new T.Color() }, hazeK: { value: 0 }, tint: { value: new T.Color(1, 1, 1) }, thin: { value: 1 }, sun: { value: new T.Vector3(1, 0, 0) }, dark: { value: 0 }, cloud: { value: 1 }, near: { value: 0 }, seen: { value: 0 }, cloudT: { value: clouds }, whereT: { value: where }, stateT: { value: st }, nightT: { value: night } };
     const mat = (day, box, tile) => new T.ShaderMaterial({ vertexShader: EARTH_V, fragmentShader: EARTH_F, defines: tile ? { TILE: 1 } : {}, uniforms: { ...this.u, dayT: { value: day }, box: { value: box }, fade: { value: tile ? 0 : 1 } }, transparent: !!tile, depthWrite: !tile });
     this.mat = mat; this.earth = new T.Mesh(new T.SphereGeometry(1, 256, 128), mat(day, new T.Vector4(0, 0, 1, 1))); this.scene.add(this.earth);
     const air = new T.Mesh(new T.SphereGeometry(1.14, 128, 64), new T.ShaderMaterial({ vertexShader: AIR_V, fragmentShader: AIR_F, uniforms: this.u, side: T.BackSide, blending: T.AdditiveBlending, transparent: true, depthWrite: false })); air.renderOrder = -1; this.scene.add(air);
     const thin = (g, ink) => { const m = new T.LineSegments(g, new T.ShaderMaterial({ vertexShader: THIN_V, fragmentShader: THIN_F, uniforms: { ink: { value: new T.Color(...ink) }, power: { value: 0 } }, transparent: true, blending: T.AdditiveBlending, depthWrite: false })); m.renderOrder = 3; m.frustumCulled = false; this.scene.add(m); return m; };
     this.coast = thin(coast, [0.62, 0.80, 0.88]); this.border = thin(border, [0.86, 0.90, 0.95]);
     const c = document.createElement("canvas"); c.width = where.image.width; c.height = where.image.height; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(where.image, 0, 0); const px = x.getImageData(0, 0, c.width, c.height).data; this.map = { w: c.width, h: c.height, id: new Uint8Array(c.width * c.height) }; for (let i = 0; i < this.map.id.length; i++) this.map.id[i] = px[4 * i];
-    this.#stars(); fetch(url("data/sharp.json")).then((r) => r.json()).then((x) => (this.sharp = new Set(x))).catch(() => {}); return this;
+    this.#stars(); fetch(url("data/sharp.json")).then((r) => r.json()).then((x) => (this.sharp = new Set(x))).catch(() => {});
+    this.ground = new Ground(this, this.options); this.u.haze = this.ground.u.hor; this.ground.load(); return this;
   }
   countryAt(lat, lon) { const m = this.map; return m.id[clamp(Math.floor(((90 - lat) / 180) * m.h), 0, m.h - 1) * m.w + clamp(Math.floor(((wrap(lon) + 180) / 360) * m.w), 0, m.w - 1)] - 1; }
   async #lines(file) {
@@ -131,77 +136,187 @@ export class Globe extends EventTarget {
   pick(country) { this.focusTo.fill(0); if (country >= 0 && country < 254) this.focusTo[country + 1] = 1; }
   resize() {
     const w = this.canvas.clientWidth || innerWidth, h = this.canvas.clientHeight || innerHeight; this.w = w; this.h = h; this.dpr = Math.min(devicePixelRatio || 1, this.small ? 2 : 2); this.gl.setPixelRatio(this.dpr); this.gl.setSize(w, h, false); this.cam.aspect = w / h; this.web?.material.uniforms.size.value.set(w / 2, h / 2); for (const m of [this.sky, this.boats]) if (m) m.material.uniforms.dpr.value = this.dpr; this.moved = true;
-    this.home = 3.05 * Math.max(1, (0.98 * h) / w); this.max = this.home * 1.6;
+    this.home = 3.05 * Math.max(1, (0.98 * h) / w); this.max = this.home * 1.6; if (!this.pose) this.#place(0);
   }
-  #place() {
-    const { lat, lon, alt } = this.at, U = vec(lat, lon), a = lat * RAD, b = lon * RAD, N = [-Math.sin(a) * Math.cos(b), Math.cos(a), Math.sin(a) * Math.sin(b)], p = 40 * RAD * (1 - smooth(0.12, 0.62, alt)), c = this.cam; this.tilt = p;
-    c.position.set(...[0, 1, 2].map((i) => U[i] + alt * (Math.cos(p) * U[i] - Math.sin(p) * N[i]))); c.up.set(...N); c.lookAt(U[0], U[1], U[2]); c.near = clamp(alt * 0.12, 0.004, 1); c.far = 130; c.setViewOffset(this.w, this.h, this.shift[0], this.shift[1], this.w, this.h); c.updateMatrixWorld(); this.vp = new T.Matrix4().multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse).elements; this.eye = [c.position.x, c.position.y, c.position.z];
+  // ---- the camera ----
+  /** The tilt when nobody chose one: none from far away, 40 degrees over a country, 54 near the ground. */
+  #lean(alt) { return 40 * (1 - smooth(0.12, 0.62, alt)) + 14 * (1 - smooth(Math.log(4e-4), Math.log(0.012), Math.log(alt))); }
+  /** The most tilt that still makes a picture at this height. */
+  #most(alt) { const l = Math.log(alt); return mix(mix(mix(18, 42, 1 - smooth(Math.log(1.2), Math.log(3.2), l)), 62, 1 - smooth(Math.log(0.3), Math.log(1.2), l)), 86, 1 - smooth(Math.log(0.02), Math.log(0.3), l)); }
+  /** Degrees away from straight down, as the camera stands now. */
+  get tilt() { return this.at.pitch == null ? this.#lean(this.at.alt) : clamp(this.at.pitch, 0, this.#most(this.at.alt)); }
+  #lens(alt) { return mix(42, 32, smooth(Math.log(5e-4), Math.log(2e-2), Math.log(alt))); }
+  /** Where the camera stands for the place looked at: eye, right, up, forward, in doubles. */
+  #rig(raise = this.raise) {
+    const { lat, lon, alt } = this.at, a = lat * RAD, b = lon * RAD, h = (this.at.head || 0) * RAD, p = this.tilt * RAD, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), ch = Math.cos(h), sh = Math.sin(h), cp = Math.cos(p), sp = Math.sin(p), U = [ca * cb, sa, -ca * sb], N = [-sa * cb, ca, sa * sb], E = [-sb, 0, -cb], H = [0, 1, 2].map((i) => N[i] * ch + E[i] * sh), r = [0, 1, 2].map((i) => E[i] * ch - N[i] * sh);
+    const T0 = U.map((x) => x * (1 + this.lift)); let e = T0.map((x, i) => x + alt * (cp * U[i] - sp * H[i])), f = [0, 1, 2].map((i) => sp * H[i] - cp * U[i]);
+    if (raise > 0) { const L = Math.hypot(...e), k = 1 + raise / L; e = e.map((x) => x * k); f = T0.map((x, i) => x - e[i]); const l = Math.hypot(...f); f = f.map((x) => x / l); }
+    return { e, r, f, u: cross(r, f), U, H, fov: this.#lens(alt) };
   }
-  /** Where a place is on the screen, or null when it is behind the Earth. */
+  /** Puts the numbers of the picture's edges into a pose. */
+  #edges(q) { const t = Math.tan((q.fov * RAD) / 2), a = this.w / this.h, X = 2 / this.w, Y = 2 / this.h; q.tx = t * a; q.ty = t; q.x0 = (this.shift[0] * X - 1) * t * a; q.x1 = q.x0 + 2 * t * a; q.y1 = (1 - this.shift[1] * Y) * t; q.y0 = q.y1 - 2 * t; return q; }
+  #ray(q, x, y) { const X = mix(q.x0, q.x1, x / this.w), Y = mix(q.y1, q.y0, y / this.h), d = [0, 1, 2].map((i) => q.f[i] + q.r[i] * X + q.u[i] * Y), l = Math.hypot(...d); return d.map((v) => v / l); }
+  #ground(p) { if (!this.ground?.u.tall.value) return 0; const [la, lo] = place(p); return this.ground.heightAt(la, lo) / EARTH; }
+  #place(dt) {
+    const c = this.cam; let q = this.#edges(this.#rig(0)); const E0 = Math.hypot(...q.e);
+    // never into a hill: at least 25 metres above it, moved up softly, 12 metres without waiting
+    let need = -1, hard = -1; if (E0 - 1 < 0.003) { const g = this.#ground(q.e); need = 1 + g + 25 / EARTH - E0; hard = 1 + g + 12 / EARTH - E0; } const to = Math.max(0, need); this.raise = this.still ? to : Math.max(0, hard, mix(this.raise, to, 1 - Math.exp(-(to > this.raise ? 9 : 1.6) * dt))); if (this.raise < 1e-8) this.raise = 0; if (this.raise) q = this.#edges(this.#rig());
+    this.#set(q);
+  }
+  /** Gives a pose to the three.js camera. */
+  #set(q, near) {
+    const c = this.cam, was = this.pose; q.E = Math.hypot(...q.e); [q.lat, q.lon] = place(q.e); const over = Math.max(q.E - 1 - this.#ground(q.e), 1e-6); this.high = over * EARTH; this.pose = q; this.eye = q.e;
+    c.position.set(...q.e); c.up.set(...q.u); c.quaternion.setFromRotationMatrix(BASIS.makeBasis(V1.set(...q.r), V2.set(...q.u), V3.set(-q.f[0], -q.f[1], -q.f[2]))); c.fov = q.fov; c.near = near ? near / EARTH : clamp(Math.min(over, this.at.alt) * 0.05, 4e-7, 1); c.far = 130; c.setViewOffset(this.w, this.h, this.shift[0], this.shift[1], this.w, this.h); c.updateMatrixWorld(); this.vp = VP.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse).elements;
+    if (!was || was.fov !== q.fov || was.x0 !== q.x0 || was.y0 !== q.y0) this.moved = true; else for (let i = 0; i < 3; i++) if (was.e[i] !== q.e[i] || was.f[i] !== q.f[i] || was.r[i] !== q.r[i]) { this.moved = true; break; }
+  }
+  /** Where a point is on the screen, or null when it is behind the camera or behind the Earth. The point is taken as it is, with its own height. */
   spot(p) {
-    const e = this.eye, m = this.vp; if (p[0] * e[0] + p[1] * e[1] + p[2] * e[2] < 1.0) return null;
-    const w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; if (w <= 0) return null; return [((m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w + 1) * 0.5 * this.w, (1 - (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w) * 0.5 * this.h];
+    const q = this.pose, e = q.e, x = p[0] - e[0], y = p[1] - e[1], z = p[2] - e[2], w = x * q.f[0] + y * q.f[1] + z * q.f[2]; if (w <= 1e-9) return null;
+    if (p[0] * e[0] + p[1] * e[1] + p[2] * e[2] < 1) { const a = x * x + y * y + z * z, b = x * e[0] + y * e[1] + z * e[2], t = -b / a; if (t > 0 && t < 1 && q.E * q.E - (b * b) / a < 0.99999) return null; }
+    return [(((x * q.r[0] + y * q.r[1] + z * q.r[2]) / w - q.x0) / (q.x1 - q.x0)) * this.w, ((q.y1 - (x * q.u[0] + y * q.u[1] + z * q.u[2]) / w) / (q.y1 - q.y0)) * this.h];
+  }
+  /** A point on the ground as it is drawn, `up` metres above it. */
+  put(lat, lon, up = 0) { return vec(lat, lon, 1 + (this.heightAt(lat, lon) + up) / EARTH); }
+  /** Like spot, for things that lie on the ground: whatever height the point was given, it is set on the drawn ground first. */
+  spotOn(p, up = 0) { if (this.high > 6e5) return this.spot(p); const l = Math.hypot(p[0], p[1], p[2]), k = (1 + this.#ground(p) + up / EARTH) / l; return this.spot([p[0] * k, p[1] * k, p[2] * k]); }
+  heightAt(lat, lon) { return this.ground ? this.ground.heightAt(lat, lon) : 0; }
+  /** First point of the ground along a ray, hills included. */
+  #hit(e, d) {
+    const E2 = dot(e, e), b = dot(e, d), ball = (R) => { const c = E2 - R * R, D = b * b - c; if (D < 0) return -1; const s = Math.sqrt(D); return c >= 0 ? (b < 0 ? c / (-b + s) : -1) : -b + s; }, at = (t) => [e[0] + d[0] * t, e[1] + d[1] * t, e[2] + d[2] * t], tall = this.ground?.u.tall.value > 0;
+    if (!tall) { const t = ball(1); return t < 0 ? null : at(t); }
+    const top = 1 + 9000 / EARTH, E = Math.sqrt(E2); let t = E > top ? ball(top) : 0; if (t < 0) return null; let last = t;
+    for (let i = 0; i < 260; i++) { const p = at(t), r = Math.hypot(...p), c = r - 1 - this.#ground(p); if (c <= 0) { let lo = last, hi = t; for (let k = 0; k < 40 && hi - lo > 1e-12; k++) { const m = (lo + hi) / 2, q = at(m); if (Math.hypot(...q) - 1 - this.#ground(q) > 0) lo = m; else hi = m; } return at(hi); } if (r > top && dot(p, d) > 0) return null; last = t; t += Math.max(c * 0.6, 2e-7 + t * 0.002); } return null;
   }
   /** The place under a point of the screen, or null when it is sky. */
-  under(x, y) {
-    const r = new T.Vector3((x / this.w) * 2 - 1, 1 - (y / this.h) * 2, 0.5).unproject(this.cam).sub(this.cam.position).normalize(), o = this.cam.position, b = o.dot(r), c = o.lengthSq() - 1, d = b * b - c; if (d < 0) return null; const t = -b - Math.sqrt(d); if (t < 0) return null; return place([o.x + r.x * t, o.y + r.y * t, o.z + r.z * t]);
+  under(x, y) { const p = this.#under(x, y); return p && place(p); }
+  #under(x, y) { const q = this.pose; return this.#hit(q.e, this.#ray(q, x, y)); }
+  /** Moves the place looked at until point P of the ground lies under (x, y) again. */
+  #keep(P, x, y) {
+    const R = Math.hypot(...P); for (let i = 0; i < 14; i++) {
+      const q = this.#edges(this.#rig()), d = this.#ray(q, x, y), e = q.e, b = dot(e, d), c = dot(e, e) - R * R, D = b * b - c; let t = D < 0 ? Math.max(0, -b) : c >= 0 ? (b < 0 ? c / (-b + Math.sqrt(D)) : 0) : -b + Math.sqrt(D), Q = [e[0] + d[0] * t, e[1] + d[1] * t, e[2] + d[2] * t]; const l = Math.hypot(...Q), k = cross(Q, P), s = Math.hypot(...k), co = dot(Q, P); let a = Math.atan2(s, co); if (a < 1e-13 || s === 0) break; a = Math.min(a, 0.4); if (D < 0) a = Math.min(a, 0.12); if (!(l > 0)) break;
+      const n = k.map((v) => v / s), U = q.U, m = cross(n, U), g = dot(n, U) * (1 - Math.cos(a)), V = U.map((v, j) => v * Math.cos(a) + m[j] * Math.sin(a) + n[j] * g), [la, lo] = place(V); this.at.lat = clamp(la, -84, 84); this.at.lon = lo; if (a < this.at.alt * 1e-7) break;
+    } this.moved = true;
   }
-  fly(lat, lon, alt, ms) {
-    this.idle = false; this.spin = [0, 0]; this.zoomTo = null; const from = { ...this.at }, dist = km([from.lat, from.lon], [lat, lon]) / 6371; if (this.still) { Object.assign(this.at, { lat, lon, alt }); this.goal = null; this.moved = true; return Promise.resolve(); }
-    const T0 = performance.now(), D = ms || 850 + dist * 700 + Math.abs(Math.log(from.alt / alt)) * 260, hop = Math.max(0, Math.min(1.5, dist * 0.85) - Math.max(from.alt, alt) * 0.75), A = vec(from.lat, from.lon), B = vec(lat, lon), w = Math.max(dist, 1e-4), s = Math.sin(w);
-    return new Promise((ok) => { this.goal = (now) => { const t = clamp((now - T0) / D, 0, 1), k = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2; const u = Math.sin((1 - k) * w) / s, v = Math.sin(k * w) / s, q = place([0, 1, 2].map((i) => A[i] * u + B[i] * v)); this.at.lat = clamp(q[0], -84, 84); this.at.lon = q[1]; this.at.alt = Math.exp(mix(Math.log(from.alt), Math.log(alt), k)) + hop * Math.sin(Math.PI * k); if (t >= 1) { this.goal = null; ok(); } }; });
+  /** Moves over the ground by dots of the screen, whatever the heading. */
+  #slide(dx, dy, reach = 1) { const q = this.#rig(), k = (this.at.alt * Math.tan((q.fov * RAD) / 2) * 2 * reach) / this.h, a = -dx * k, b = (dy * k) / Math.max(0.35, Math.cos(this.tilt * RAD)), V = q.U.map((v, i) => v + q.r[i] * a + q.H[i] * b), [la, lo] = place(V); this.at.lat = clamp(la, -84, 84); this.at.lon = lo; this.moved = true; }
+  /** Turns the view (degrees). Used by right-drag, two fingers and Shift with the arrow keys. */
+  turn(head, pitch) { const a = this.at; a.head = wrap((a.head || 0) + head); if (pitch) a.pitch = clamp(this.tilt + pitch, 0, this.#most(a.alt)); this.moved = true; }
+  /** Slow turning around the place looked at. on: true, false or degrees per second. */
+  orbit(on = true) { this.turning = this.still ? 0 : on === true ? 4 : +on || 0; if (this.turning) this.idle = false; }
+  /** Flies to a place: up, across, down, and comes to rest softly. Resolves with true on arrival, false when something else took over. */
+  fly(lat, lon, alt, ms, { head = 0, pitch = null } = {}) {
+    const a = this.at; alt = clamp(alt ?? a.alt, this.min, this.max); lat = clamp(lat, -84, 84); lon = wrap(lon); this.idle = false; this.handled = false; this.turning = 0; this.spin = [0, 0]; this.zoomTo = null; this.#end(false); this.ground?.ahead(lat, lon, alt); if (this.still) { Object.assign(a, { lat, lon, alt, head, pitch }); this.goal = null; this.moved = true; return Promise.resolve(true); }
+    // the way that feels shortest to the eye (van Wijk and Nuij, 2003): w = how much is seen, u = way over the ground
+    const from = { ...a, head: a.head || 0 }, tilt0 = this.tilt - this.#lean(from.alt), tilt1 = pitch == null ? 0 : pitch - this.#lean(alt), dist = km([from.lat, from.lon], [lat, lon]) / 6371, A = vec(from.lat, from.lon), B = vec(lat, lon), sin = Math.sin(dist), K = 0.75, rho = 1.3, w0 = from.alt * K, w1 = alt * K, r2 = rho * rho, top = Math.max(from.alt, alt, Math.min(2.4, this.home * 0.85)); let S, way;
+    if (dist > 1e-7 * 1 && dist > Math.min(w0, w1) * 1e-3) { const b0 = (w1 * w1 - w0 * w0 + r2 * r2 * dist * dist) / (2 * w0 * r2 * dist), b1 = (w1 * w1 - w0 * w0 - r2 * r2 * dist * dist) / (2 * w1 * r2 * dist), q0 = -Math.asinh(b0), q1 = -Math.asinh(b1); S = (q1 - q0) / rho; way = (s) => [(w0 * (Math.cosh(q0) * Math.tanh(rho * s + q0) - Math.sinh(q0))) / r2 / dist, (w0 * Math.cosh(q0)) / Math.cosh(rho * s + q0) / K]; }
+    else { S = Math.abs(Math.log(w1 / w0)) / rho; const g = Math.sign(w1 - w0) * rho; way = (s) => [S ? s / S : 1, from.alt * Math.exp(g * s)]; }
+    const D = ms || clamp(850 + S * 470, 900, 9000), T0 = performance.now(), dh = wrap(head - from.head);
+    return new Promise((ok) => {
+      this.landed = ok; this.goal = (now) => {
+        const t = clamp((now - T0) / D, 0, 1), k = glide(t); let [u, h] = way(S * k); u = clamp(u, 0, 1); if (t >= 1) { u = 1; h = alt; } else if (h > top * 0.7) h = top * (0.7 + 0.3 * Math.tanh((h / top - 0.7) / 0.3)); if (t < 1) h = mix(h, alt, smooth(0.985, 1, k)); // very long ways: do not leave the Earth behind
+        if (u >= 1) { a.lat = lat; a.lon = lon; } else if (sin < 1e-9) { a.lat = mix(from.lat, lat, u); a.lon = wrap(from.lon + wrap(lon - from.lon) * u); } else { const x = Math.sin((1 - u) * dist) / sin, y = Math.sin(u * dist) / sin, q = place([0, 1, 2].map((i) => A[i] * x + B[i] * y)); a.lat = clamp(q[0], -84, 84); a.lon = q[1]; } a.alt = h;
+        a.head = wrap(from.head + dh * smooth(0.1, 1, t)); a.pitch = clamp(this.#lean(h) + tilt0 * (1 - smooth(0, 0.35, k)) + tilt1 * smooth(0.55, 1, t), 0, this.#most(h)); if (t >= 1) { a.head = wrap(head); a.pitch = pitch; this.goal = null; this.#end(true); }
+      };
+    });
   }
-  stop() { this.goal = null; this.idle = false; }
-  zoom(f, x, y) { this.stop(); const to = clamp((this.zoomTo ?? this.at.alt) * f, this.min, this.max); this.zoomTo = to; this.zoomAt = x === undefined ? null : [x, y]; }
+  #end(ok) { const f = this.landed; this.landed = null; f?.(ok); }
+  stop() { this.goal = null; this.idle = false; this.turning = 0; this.#end(false); }
+  /** The closest view that still shows something here. `low = true` lifts the limit, for places where things are built in 3D. */
+  least() { if (this.low || !this.ground || this.ground.live) return this.min; return clamp((this.ground.dots(this.at.lat, this.at.lon) * 280) / EARTH, this.min, 0.055); }
+  zoom(f, x, y) {
+    if (this.rider) { this.dispatchEvent(new CustomEvent("zoom", { detail: f })); return; } this.stop(); this.handled = true; const a = this.at.alt; this.zoomTo = clamp((this.zoomTo ?? a) * f, Math.min(a, this.least()), this.max);
+    if (x === undefined) this.zoomAt = null; else if (!this.zoomAt || Math.hypot(this.zoomAt.x - x, this.zoomAt.y - y) > 3) this.zoomAt = { x, y, P: this.#under(x, y) };
+  }
   #listen() {
-    const c = this.canvas, on = new Map(); let last = null, travel = 0, pinch = 0, t0 = 0, vel = [0, 0], tv = 0;
-    const per = () => (2 * this.at.alt * Math.tan((this.cam.fov * RAD) / 2)) / this.h / RAD;
-    c.addEventListener("pointerdown", (e) => { c.setPointerCapture(e.pointerId); on.set(e.pointerId, [e.offsetX, e.offsetY]); this.stop(); this.spin = [0, 0]; this.zoomTo = null; last = [e.offsetX, e.offsetY]; travel = on.size > 1 ? 99 : 0; t0 = performance.now(); vel = [0, 0]; tv = t0; if (on.size === 2) { const [a, b] = [...on.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+    const c = this.canvas, on = new Map(); let last = null, first = null, travel = 0, two = null, t0 = 0, vel = [0, 0], tv = 0, how = "";
+    const pair = () => { const [a, b] = [...on.values()]; return { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, d: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])), a: Math.atan2(b[1] - a[1], b[0] - a[0]) / RAD }; };
+    const grab = (x, y) => { const P = this.#under(x, y), e = this.pose.e, D = P ? Math.hypot(P[0] - e[0], P[1] - e[1], P[2] - e[2]) : Infinity; this.held = P && D < this.at.alt * 7 ? { P, x, y } : null; this.reach = Math.min(4, D / this.at.alt); };
+    c.addEventListener("contextmenu", (e) => e.preventDefault());
+    c.addEventListener("pointerdown", (e) => {
+      c.setPointerCapture(e.pointerId); on.set(e.pointerId, [e.offsetX, e.offsetY]); if (!this.rider) this.stop(); this.handled = true; this.spin = [0, 0]; this.zoomTo = null; this.zoomAt = null; last = first = [e.offsetX, e.offsetY]; travel = on.size > 1 ? 99 : 0; t0 = performance.now(); vel = [0, 0]; tv = t0; how = e.button === 2 || e.ctrlKey ? "turn" : "move"; this.held = null;
+      if (this.rider) return; if (on.size === 2) { two = { ...pair(), s: pair(), how: "" }; grab(two.x, two.y); } else if (how === "move" && on.size === 1) grab(e.offsetX, e.offsetY);
+    });
     c.addEventListener("pointermove", (e) => {
       if (!on.has(e.pointerId)) { this.dispatchEvent(new CustomEvent("hover", { detail: [e.offsetX, e.offsetY] })); return; }
-      on.set(e.pointerId, [e.offsetX, e.offsetY]);
-      if (on.size === 2) { const [a, b] = [...on.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) { this.at.alt = clamp((this.at.alt * pinch) / d, this.min, this.max); this.moved = true; } pinch = d; last = null; return; }
-      if (!last) { last = [e.offsetX, e.offsetY]; return; } const dx = e.offsetX - last[0], dy = e.offsetY - last[1], k = per(), now = performance.now(), dt = Math.max(8, now - tv); travel += Math.abs(dx) + Math.abs(dy); last = [e.offsetX, e.offsetY]; tv = now;
-      const lo = (-dx * k) / Math.max(0.3, Math.cos(this.at.lat * RAD)), la = dy * k * (1 + 0.35 * Math.sin(this.tilt || 0)); this.at.lon = wrap(this.at.lon + lo); this.at.lat = clamp(this.at.lat + la, -84, 84); vel = [mix(vel[0], (lo / dt) * 1000, 0.4), mix(vel[1], (la / dt) * 1000, 0.4)]; this.moved = true;
+      on.set(e.pointerId, [e.offsetX, e.offsetY]); if (this.rider) { if (last) { travel += Math.abs(e.offsetX - last[0]) + Math.abs(e.offsetY - last[1]); this.dispatchEvent(new CustomEvent("turn", { detail: [e.offsetX - last[0], e.offsetY - last[1]] })); } last = [e.offsetX, e.offsetY]; return; }
+      if (on.size === 2 && two) {
+        const p = pair(), s = two.s, da = wrap(p.a - s.a); if (!two.how) { const up = Math.abs(p.y - s.y), wide = Math.abs(p.d - s.d); if (up > 14 && wide < up * 0.5 && Math.abs(da) < 7) { two.how = "tilt"; two.p = this.tilt + (p.y - s.y) * 0.3; } else if (wide > 10 || Math.abs(da) > 7 || Math.abs(p.x - s.x) > 14) { two.how = "zoom"; if (Math.abs(da) < 7) two.flat = s.a; } }
+        if (two.how === "tilt") this.turn(0, -(p.y - two.y) * 0.3); else if (two.how === "zoom") { this.at.alt = clamp((this.at.alt * two.d) / p.d, Math.min(this.at.alt, this.least()), this.max); if (two.flat === undefined || Math.abs(da) > 9) { two.flat = undefined; this.at.head = wrap((this.at.head || 0) - wrap(p.a - two.a)); } if (this.held) { this.held.x = p.x; this.held.y = p.y; this.#keep(this.held.P, p.x, p.y); } else this.#slide(p.x - two.x, p.y - two.y, this.reach); }
+        Object.assign(two, p); last = null; return;
+      }
+      if (!last) { last = [e.offsetX, e.offsetY]; if (on.size === 1 && how === "move") grab(...last); return; } const dx = e.offsetX - last[0], dy = e.offsetY - last[1], now = performance.now(), dt = Math.max(8, now - tv); travel += Math.abs(dx) + Math.abs(dy); last = [e.offsetX, e.offsetY]; tv = now;
+      if (how === "turn") { this.turn(dx * 0.3, -dy * 0.25); return; } const a = this.at, la = a.lat, lo = a.lon; if (this.held) { this.held.x = e.offsetX; this.held.y = e.offsetY; this.#keep(this.held.P, e.offsetX, e.offsetY); } else this.#slide(dx, dy, this.reach);
+      vel = [mix(vel[0], (wrap(a.lon - lo) / dt) * 1000, 0.4), mix(vel[1], ((a.lat - la) / dt) * 1000, 0.4)];
     });
-    const up = (e) => { if (!on.delete(e.pointerId)) return; pinch = 0; last = null; const now = performance.now(); if (e.type === "pointerup" && travel < 7 && now - t0 < 600) this.dispatchEvent(new CustomEvent("tap", { detail: [e.offsetX, e.offsetY, e.pointerType] })); else if (now - tv < 70 && !this.still && on.size === 0) this.spin = vel; };
+    const up = (e) => { if (!on.delete(e.pointerId)) return; two = null; last = null; this.held = null; const now = performance.now(); if (e.type === "pointerup" && travel < 7 && now - t0 < 600 && e.button !== 2) this.dispatchEvent(new CustomEvent("tap", { detail: [e.offsetX, e.offsetY, e.pointerType] })); else if (now - tv < 70 && !this.still && on.size === 0 && how === "move" && !this.rider) this.spin = vel; };
     c.addEventListener("pointerup", up); c.addEventListener("pointercancel", up); c.addEventListener("pointerleave", () => this.dispatchEvent(new CustomEvent("hover", { detail: null })));
-    c.addEventListener("wheel", (e) => { e.preventDefault(); this.zoom(Math.exp(clamp(e.deltaY * (e.deltaMode ? 24 : 1), -160, 160) * (e.ctrlKey ? 0.009 : 0.0022)), e.offsetX, e.offsetY); }, { passive: false });
+    c.addEventListener("wheel", (e) => { e.preventDefault(); this.zoom(Math.exp(clamp(e.deltaY * (e.deltaMode ? 24 : 1), -160, 160) * (e.ctrlKey ? 0.009 : 0.0026)), e.offsetX, e.offsetY); }, { passive: false });
     c.addEventListener("dblclick", (e) => { this.zoom(0.5, e.offsetX, e.offsetY); });
-    c.addEventListener("keydown", (e) => { const k = this.at.alt * 7, m = { ArrowLeft: [0, -k], ArrowRight: [0, k], ArrowUp: [k, 0], ArrowDown: [-k, 0] }[e.key]; if (m) { e.preventDefault(); this.stop(); this.at.lat = clamp(this.at.lat + m[0], -84, 84); this.at.lon = wrap(this.at.lon + m[1]); this.moved = true; } else if (e.key === "+" || e.key === "=") this.zoom(0.7); else if (e.key === "-") this.zoom(1.4); });
+    c.addEventListener("keydown", (e) => { if (this.rider) return; const m = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (m) { e.preventDefault(); this.stop(); this.handled = true; if (e.shiftKey) this.turn(-m[0] * 6, m[1] * 5); else this.#slide(m[0] * this.h * 0.2, m[1] * this.h * 0.2); } else if (e.key === "+" || e.key === "=") this.zoom(0.7); else if (e.key === "-") this.zoom(1.4); });
+  }
+  /** One of the globe's own finer pictures (day above, night below in one file). state: 1 loading, 2 there, 3 failed. */
+  pic(id) {
+    let p = this.pics.get(id); const now = performance.now(); if (p) { p.seen = now; return p; } p = { state: 1, tex: null, seen: now }; this.pics.set(id, p);
+    new T.TextureLoader().loadAsync(url(`img/${id}.webp`)).then((x) => { x.colorSpace = T.NoColorSpace; x.anisotropy = 4; p.tex = x; p.state = 2; }).catch(() => { p.state = 3; }); return p;
   }
   /** Sharper pictures for what is on the screen: 22.5 degree squares first, then 11.25 degree ones where people live. */
   #tiles() {
-    const c = this.cam, want = [], px = (0.5 * this.h * this.dpr) / Math.tan((c.fov * RAD) / 2) / this.at.alt; // screen dots for one Earth radius at the middle
+    const c = this.cam, want = [], now = performance.now(), alt = this.at.alt, hide = this.ground?.on > 0.999, px = (0.5 * this.h * this.dpr) / Math.tan((c.fov * RAD) / 2) / alt; // screen dots for one Earth radius at the middle
     const seek = (dir, S) => { const w = [], my = Math.floor((90 - this.at.lat) / S), mx = Math.floor((wrap(this.at.lon) + 180) / S); for (let r = 0; r < 180 / S; r++) for (let q = 0; q < 360 / S; q++) { const id = `${dir}/${q}_${r}`; if (dir === "u" && !this.sharp?.has(`${q}_${r}`)) continue; let hit = r === my && q === mx ? 9 : 0; for (const i of [0.03, 0.35, 0.65, 0.97]) for (const j of [0.03, 0.35, 0.65, 0.97]) { const s = this.spot(vec(90 - (r + j) * S, -180 + (q + i) * S)); if (s && s[0] > -40 && s[0] < this.w + 40 && s[1] > -40 && s[1] < this.h + 40) hit++; } if (hit) w.push([hit, id, q, r, S]); } return w.sort((a, b) => b[0] - a[0]); };
-    if (px > (this.small ? 1700 : 1150)) want.push(...seek("t", 22.5).slice(0, this.small ? 8 : 22)); if (px > 3100) want.push(...seek("u", 11.25).slice(0, this.small ? 5 : 12));
-    const now = performance.now(), on = new Set(want.map((w) => w[1])); for (const [, id, q, r, S] of want) { let t = this.tiles.get(id); if (!t) { t = {}; this.tiles.set(id, t); this.#tile(id, q, r, S, t); } t.seen = now; }
-    for (const [id, t] of this.tiles) if (!on.has(id) && t.mesh && now - t.seen > (this.small ? 1500 : 7000)) { this.scene.remove(t.mesh); t.mesh.geometry.dispose(); t.mesh.material.uniforms.dayT.value.dispose(); t.mesh.material.dispose(); this.tiles.delete(id); }
+    if (!(hide && alt < 0.06)) { if (px > (this.small ? 1700 : 1150)) want.push(...seek("t", 22.5).slice(0, this.small ? 8 : 22)); if (px > 3100) want.push(...seek("u", 11.25).slice(0, this.small ? 5 : 12)); }
+    const on = new Set(want.map((w) => w[1])); for (const [, id, q, r, S] of want) { let t = this.tiles.get(id); const p = this.pic(id); if (!t) { t = {}; this.tiles.set(id, t); } if (!t.mesh && p.state === 2) this.#tile(p.tex, q, r, S, t); t.seen = now; }
+    const old = this.small ? 1500 : 7000; for (const [id, t] of this.tiles) if (!on.has(id) && now - t.seen > old) { if (t.mesh) { this.scene.remove(t.mesh); t.mesh.geometry.dispose(); t.mesh.material.dispose(); } this.tiles.delete(id); }
+    for (const [id, p] of this.pics) if (now - p.seen > old + 4000 && p.state > 1) { p.tex?.dispose(); this.pics.delete(id); }
   }
-  async #tile(id, q, r, S, t) {
-    try {
-      const x = await new T.TextureLoader().loadAsync(url(`img/${id}.webp`)); x.colorSpace = T.NoColorSpace; x.anisotropy = 4; const w = S / 360, h = S / 180, up = S < 20, g = new T.SphereGeometry(up ? 1.0002 : 1.0001, 40, 40, q * w * Math.PI * 2, w * Math.PI * 2, r * h * Math.PI, h * Math.PI), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, q * w + uv.getX(i) * w, 1 - (r + 1) * h + uv.getY(i) * h);
-      t.mesh = new T.Mesh(g, this.mat(x, new T.Vector4(q * w, 1 - (r + 1) * h, w, h), true)); t.mesh.renderOrder = up ? 2 : 1; this.scene.add(t.mesh);
-    } catch { this.tiles.delete(id); }
+  #tile(x, q, r, S, t) {
+    const w = S / 360, h = S / 180, up = S < 20, g = new T.SphereGeometry(up ? 1.0002 : 1.0001, 40, 40, q * w * Math.PI * 2, w * Math.PI * 2, r * h * Math.PI, h * Math.PI), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, q * w + uv.getX(i) * w, 1 - (r + 1) * h + uv.getY(i) * h);
+    t.mesh = new T.Mesh(g, this.mat(x, new T.Vector4(q * w, 1 - (r + 1) * h, w, h), true)); t.mesh.renderOrder = up ? 2 : 1; this.scene.add(t.mesh);
+  }
+  /** Hands the camera to whoever rides, and takes it back softly. */
+  #ride(now, dt) {
+    if (!!this.rider !== !!this.riding) { this.riding = !!this.rider; const p = this.pose; if (this.rider) { this.goal = null; this.#end(false); this.zoomTo = null; this.held = null; } else this.#home(p); if (p && !this.still && this.ease > 0) this.blend = { e: p.e, q: new T.Quaternion().copy(this.cam.quaternion), fov: p.fov, t: now, ms: this.ease }; } if (!this.rider) return false;
+    const w = this.rider(now, dt); if (!w) return false; const { eye, look, up } = w, f = unit([look[0] - eye[0], look[1] - eye[1], look[2] - eye[2]]), r = unit(cross(f, up || eye)), q = this.#edges({ e: [...eye], f, r, u: cross(r, f), fov: w.fov || 42 }); this.#set(this.#soft(q, now), w.near || 3); this.raise = 0;
+    const p = this.#under(this.w / 2, this.h / 2), a = this.at; [a.lat, a.lon] = p ? place(p) : [this.pose.lat, this.pose.lon]; a.lat = clamp(a.lat, -84, 84); a.alt = clamp(p ? Math.min(Math.hypot(p[0] - eye[0], p[1] - eye[1], p[2] - eye[2]), (this.high * 6) / EARTH) : (this.high * 2) / EARTH, this.min, this.max); return true;
+  }
+  #soft(q, now) { // from the pose before to this one
+    const b = this.blend; if (!b) return q; const t = (now - b.t) / b.ms, d = Math.hypot(q.e[0] - b.e[0], q.e[1] - b.e[1], q.e[2] - b.e[2]); if (t >= 1 || d > 0.25) { this.blend = null; return q; } const k = smooth(0, 1, t), Q = new T.Quaternion().setFromRotationMatrix(BASIS.makeBasis(V1.set(...q.r), V2.set(...q.u), V3.set(-q.f[0], -q.f[1], -q.f[2]))), S = b.q.clone().slerp(Q, k), g = (x, y, z) => { V1.set(x, y, z).applyQuaternion(S); return [V1.x, V1.y, V1.z]; }; return this.#edges({ ...q, e: q.e.map((v, i) => mix(b.e[i], v, k)), r: g(1, 0, 0), u: g(0, 1, 0), f: g(0, 0, -1), fov: mix(b.fov, q.fov, k) });
+  }
+  /** Sets the place looked at, heading and pitch so that they match a free camera as well as they can. */
+  #home(p) {
+    if (!p) return; const a = this.at, U = unit(p.e); let hit = this.#hit(p.e, p.f), over = Math.max(this.high / EARTH, 2e-5); if (hit && Math.hypot(hit[0] - p.e[0], hit[1] - p.e[1], hit[2] - p.e[2]) > over * 9) hit = null; const g = unit(p.f.map((v, i) => v - U[i] * dot(p.f, U))); if (!hit) { const q = unit(p.e.map((v, i) => v + g[i] * over * 6)); hit = this.put(...place(q)); }
+    const V = unit(hit), back = [0, 1, 2].map((i) => p.e[i] - hit[i]), L = Math.hypot(...back), [la, lo] = place(hit), A = la * RAD, B = lo * RAD, N = [-Math.sin(A) * Math.cos(B), Math.cos(A), Math.sin(A) * Math.sin(B)], E = [-Math.sin(B), 0, -Math.cos(B)]; a.lat = clamp(la, -84, 84); a.lon = lo; a.alt = clamp(L, this.min, this.max); a.pitch = clamp(Math.acos(clamp(dot(back, V) / L, -1, 1)) / RAD, 0, 86); a.head = Math.atan2(-dot(back, E), -dot(back, N)) / RAD; this.lift = this.#ground(hit);
   }
   // ---- one picture ----
   frame(now) {
-    const dt = Math.min(0.08, (now - (this.last || now)) / 1000), a = this.at, before = [a.lat, a.lon, a.alt, this.shift[0], this.shift[1]]; this.last = now;
-    if (this.goal) this.goal(now); else {
-      if (Math.abs(this.spin[0]) + Math.abs(this.spin[1]) > 0.02) { a.lon = wrap(a.lon + this.spin[0] * dt); a.lat = clamp(a.lat + this.spin[1] * dt, -84, 84); const f = Math.exp(-2.6 * dt); this.spin[0] *= f; this.spin[1] *= f; } else if (this.idle) a.lon = wrap(a.lon + 1.1 * dt);
-      if (this.zoomTo !== null) { const was = a.alt, u = this.zoomAt && this.under(...this.zoomAt); a.alt = Math.exp(mix(Math.log(a.alt), Math.log(this.zoomTo), 1 - Math.exp(-11 * dt))); if (u && a.alt < was) { const k = (1 - a.alt / was) * 0.9; a.lat = clamp(mix(a.lat, u[0], k), -84, 84); a.lon = wrap(a.lon + wrap(u[1] - a.lon) * k); } if (Math.abs(a.alt / this.zoomTo - 1) < 0.002) this.zoomTo = null; }
+    const dt = Math.min(0.08, (now - (this.last || now)) / 1000), a = this.at; this.last = now; const e = 1 - Math.exp(-5 * dt);
+    for (const i of [0, 1]) this.shift[i] = this.still ? this.shiftTo[i] : Math.abs(this.shiftTo[i] - this.shift[i]) < 0.3 ? this.shiftTo[i] : mix(this.shift[i], this.shiftTo[i], e);
+    if (!this.#ride(now, dt)) {
+      const lift = this.#ground(vec(a.lat, a.lon)); this.lift = this.still || Math.abs(lift - this.lift) < 5e-8 ? lift : mix(this.lift, lift, 1 - Math.exp(-6 * dt));
+      if (this.goal) this.goal(now); else {
+        if (Math.abs(this.spin[0]) + Math.abs(this.spin[1]) > 0.02 * Math.min(1, a.alt)) { a.lon = wrap(a.lon + this.spin[0] * dt); a.lat = clamp(a.lat + this.spin[1] * dt, -84, 84); const f = Math.exp(-2.6 * dt); this.spin[0] *= f; this.spin[1] *= f; } else if (this.idle && !this.handled) a.lon = wrap(a.lon + 1.1 * dt);
+        if (this.turning) a.head = wrap((a.head || 0) + this.turning * dt);
+        if (this.zoomTo !== null) { const was = a.alt, z = this.zoomAt; a.alt = this.still ? this.zoomTo : Math.exp(mix(Math.log(a.alt), Math.log(this.zoomTo), 1 - Math.exp(-11 * dt))); if (Math.abs(a.alt / this.zoomTo - 1) < 0.002) { a.alt = this.zoomTo; this.zoomTo = null; } if (z?.P && (a.alt < was || a.alt < 0.5)) this.#keep(z.P, z.x, z.y); if (this.zoomTo === null) this.zoomAt = null; if (a.alt > was && a.alt > 0.5) { const k = 1 - Math.exp(-3 * dt); a.head = (a.head || 0) * (1 - k); if (a.pitch != null) { a.pitch = mix(a.pitch, this.#lean(a.alt), k); if (Math.abs(a.pitch - this.#lean(a.alt)) < 0.5) a.pitch = null; } } }
+        else if (this.held) this.#keep(this.held.P, this.held.x, this.held.y);
+      }
+      this.#place(dt); if (this.blend) this.#set(this.#soft(this.pose, now));
     }
-    const e = 1 - Math.exp(-5 * dt); for (const i of [0, 1]) this.shift[i] = this.still ? this.shiftTo[i] : Math.abs(this.shiftTo[i] - this.shift[i]) < 0.3 ? this.shiftTo[i] : mix(this.shift[i], this.shiftTo[i], e);
-    this.#place(); this.moved = this.moved || before.some((x, i) => x !== [a.lat, a.lon, a.alt, this.shift[0], this.shift[1]][i]);
-    if (!this.earth) return; const t = this.time(); this.u.sun.value.set(...vec(...sunAt(t))); if (this.sky) this.sky.rotation.y = (-turn(t)) * RAD;
-    this.dark = this.still ? this.darkTo : Math.abs(this.darkTo - this.dark) < 0.002 ? this.darkTo : mix(this.dark, this.darkTo, 1 - Math.exp(-2.4 * dt)); this.u.dark.value = this.dark; const close = 1 - smooth(0.16, 0.95, a.alt); this.u.cloud.value = (1 - 0.94 * close) * (1 - this.dark); this.u.near.value = close;
+    if (!this.earth) return; const t = this.time(); this.u.sun.value.set(...vec(...sunAt(t))); if (this.sky) this.sky.rotation.y = (-turn(t)) * RAD; const far = this.pose.E - 1;
+    this.dark = this.still ? this.darkTo : Math.abs(this.darkTo - this.dark) < 0.002 ? this.darkTo : mix(this.dark, this.darkTo, 1 - Math.exp(-2.4 * dt)); this.u.dark.value = this.dark; const close = 1 - smooth(0.16, 0.95, a.alt); this.u.cloud.value = (1 - 0.94 * close) * (1 - this.dark) * smooth(0.01, 0.06, far); this.u.near.value = close;
+    const s = dot(vec(a.lat, a.lon), [this.u.sun.value.x, this.u.sun.value.y, this.u.sun.value.z]); this.daylight = smooth(-0.14, 0.1, s) * (1 - this.dark); this.u.tint.value.setRGB(...tint(mix(s, Math.min(s, -0.35), this.dark)));
     let dirty = false; const f = this.still ? 1 : 1 - Math.exp(-3.2 * dt); for (let i = 0; i < 256; i++) { this.keep[i] = mix(this.keep[i], this.keepTo[i], f); this.focus[i] = mix(this.focus[i], this.focusTo[i], this.still ? 1 : 1 - Math.exp(-9 * dt)); const k = Math.round(this.keep[i] * 255), g = Math.round(this.focus[i] * 255); if (this.state[4 * i] !== k || this.state[4 * i + 1] !== g) { this.state[4 * i] = k; this.state[4 * i + 1] = g; dirty = true; } } if (dirty) this.stateT.needsUpdate = true;
-    this.coast.material.uniforms.power.value = mix(0.05, 0.34, close) + this.dark * 0.12; this.border.material.uniforms.power.value = mix(0.09, 0.30, close) + this.dark * 0.06;
+    // glowing lines belong to the view from space: gone below 60 km
+    const glow = smooth(Math.log(60e3 / EARTH), Math.log(170e3 / EARTH), Math.log(far)); this.glow = glow;
+    this.coast.material.uniforms.power.value = (mix(0.05, 0.34, close) + this.dark * 0.12) * (this.ground?.live ? smooth(Math.log(0.05), Math.log(0.13), Math.log(far)) : glow); this.border.material.uniforms.power.value = (mix(0.09, 0.30, close) + this.dark * 0.06) * glow; this.coast.visible = this.border.visible = glow > 0.004;
     if (close > 0.55 && !this.small && !this.fine) { this.fine = true; for (const [k, file] of [["coast", "coast_fine.json"], ["border", "border_fine.json"]]) this.#lines(file).then((g) => { this[k].geometry.dispose(); this[k].geometry = g; }).catch(() => {}); }
-    if (this.web) { const u = this.web.material.uniforms, w = this.webTo ?? 0; u.power.value = mix(u.power.value, w * mix(1, 0.75, this.dark ? 0 : 1), this.still ? 1 : e); if (this.blocked) u.turnTo.value = this.still ? 1 : mix(u.turnTo.value, 1, 1 - Math.exp(-1.3 * dt)); else u.turnTo.value = mix(u.turnTo.value, 0, e); this.web.visible = u.power.value > 0.004; }
-    if (this.boats) { this.boats.material.uniforms.scale.value = mix(1.5, 2.3, close) * (this.small ? 0.85 : 1); this.#sail(this.still ? 0 : dt * (this.pace ?? 0.35)); }
-    if (now - (this.tiled || 0) > 220) { this.tiled = now; this.#tiles(); } for (const t of this.tiles.values()) if (t.mesh) { const u = t.mesh.material.uniforms.fade; u.value = Math.min(1, u.value + dt * 3.2); }
+    if (this.web) { const u = this.web.material.uniforms, w = this.webTo ?? 0; this.webNow = mix(this.webNow ?? 0, w * mix(1, 0.75, this.dark ? 0 : 1), this.still ? 1 : e); u.power.value = this.webNow * glow; if (this.blocked) u.turnTo.value = this.still ? 1 : mix(u.turnTo.value, 1, 1 - Math.exp(-1.3 * dt)); else u.turnTo.value = mix(u.turnTo.value, 0, e); this.web.visible = u.power.value > 0.004; }
+    if (this.boats) { this.boats.material.uniforms.scale.value = mix(1.5, 2.3, close) * (this.small ? 0.85 : 1) * Math.min(1, glow * 1.4); this.boats.visible = glow > 0.02; this.#sail(this.still ? 0 : dt * (this.pace ?? 0.35)); }
+    if (this.ground) { this.ground.frame(now, dt); this.u.thin.value = 1 - this.ground.u.low.value; const y = this.high / 8000; this.u.hazeK.value = 119 * (y < 0.01 ? 1 : (1 - Math.exp(-y)) / y) * this.ground.u.low.value; }
+    if (now - (this.tiled || 0) > 220) { this.tiled = now; this.#tiles(); } const seen = !(this.ground?.on > 0.999); for (const t of this.tiles.values()) if (t.mesh) { const u = t.mesh.material.uniforms.fade; u.value = Math.min(1, u.value + dt * 3.2); t.mesh.visible = seen; }
     for (const x of this.extras) x.frame(now, dt);
     this.gl.render(this.scene, this.cam);
   }
 }
+const BASIS = new T.Matrix4(), VP = new T.Matrix4(), V1 = new T.Vector3(), V2 = new T.Vector3(), V3 = new T.Vector3();
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+/** Pace of a flight: picks up quickly, runs evenly, then takes the last two fifths to settle. */
+const glide = (() => { const a = 0.22, b = 0.55, ramp = (x) => x * x * x - (x * x * x * x) / 2, all = a / 2 + (b - a) + (1 - b) / 2; return (t) => (t < a ? a * ramp(t / a) : t < b ? a / 2 + (t - a) : a / 2 + (b - a) + (1 - b) * (0.5 - ramp((1 - t) / (1 - b)))) / all; })();

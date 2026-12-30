@@ -166,7 +166,7 @@ class Town {
   frame(now, dt, want) {
     const G = this.G, u = this.u; this.rise = G.still ? want : clamp(this.rise + Math.sign(want - this.rise) * dt * (want ? 0.42 : 0.9), 0, 1); if (Math.abs(this.rise - want) < 0.012) this.rise = want; this.group.visible = this.rise > 0; if (!this.group.visible) return;
     this.spot.dir(G.u.sun.value, this.sun); this.spot.point(G.cam.position, this.eye); const s = this.sun.y; u.day.value = smooth(-0.12, 0.16, s) * (1 - (G.dark || 0)); u.power.value = 0.05 + 1.05 * Math.pow(Math.max(s, 0), 0.72); u.lamps.value = 1 - smooth(0.02, 0.12, s) * (1 - (G.dark || 0));
-    u.rise.value = this.rise; u.dpr.value = G.dpr || 1; u.high.value = (G.h || 900) / (2 * Math.tan((G.cam.fov * RAD) / 2)); u.now.value = G.still ? 0 : (now / 1000) % 36000; if (G.u.haze) { u.air.value.copy(G.u.haze.value); u.airK.value = (G.u.hazeK?.value || 0) / R; }
+    u.rise.value = this.rise; u.dpr.value = G.dpr || 1; u.high.value = (G.h || 900) / (2 * Math.tan((G.cam.fov * RAD) / 2)); u.now.value = G.still ? 0 : (now / 1000) % 36000; if (G.u.haze) { u.air.value.set(G.u.haze.value.r, G.u.haze.value.g, G.u.haze.value.b); u.airK.value = (G.u.hazeK?.value || 0) / R; }
     if (this.rise !== this.drawn && (this.rise === 1 || Math.abs(this.rise - (this.drawn || 0)) > 0.08)) { this.shade.stale = true; this.drawn = this.rise; } if (u.day.value > 0.01) this.shade.draw(this.sun);
     this.lights.visible = this.traffic.visible = u.day.value < 0.98; if (now - (this.looked || 0) > 700) { this.looked = now; this.settle(); }
   }

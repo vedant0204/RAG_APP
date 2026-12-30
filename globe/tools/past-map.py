@@ -166,7 +166,7 @@ if job == "pack":
         else: print("relation not understood", t)
     # true dates where Wikidata agrees with the map: the maps jump from year to year, a real date lies inside the jump
     fix = json.load(open(work / "dates.json")) if (work / "dates.json").exists() else {}
-    OUT.mkdir(parents=True, exist_ok=True); [f.unlink() for f in OUT.glob("*.webp")]; size = 0
+    OUT.mkdir(parents=True, exist_ok=True); [f.unlink() for f in OUT.glob("*.webp") if f.stem != "land"]; size = 0
     for y in years: b = (work / f"best_{y}.webp"); b = b if b.exists() else work / f"id_{y}.webp"; (OUT / f"{y}.webp").write_bytes(b.read_bytes()); size += b.stat().st_size
     json.dump({"years": years, "inks": INK, "states": S, "rows": rows, "wholes": wholes, "relations": rel, "short": short, "dates": fix}, open(OUT / "index.json", "w"), ensure_ascii=False, separators=(",", ":"))
     print(len(S), "states", len(rows), "rows", len(years), "pictures", size // 1024, "KB; index", (OUT / "index.json").stat().st_size // 1024, "KB; most at once", max(sum(1 for r in rows if r[1] <= y <= r[2]) for y in years))

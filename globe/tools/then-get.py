@@ -1,5 +1,5 @@
 """Downloads what the past needs: events from Wikidata (CC0) and their first sentences from English Wikipedia (CC BY-SA 4.0).
-Steps, run in this order:  harvest  details  places  wiki  (each keeps what it already has, so it can be stopped and started again)
+Steps, run in this order:  harvest  more  details  wikitext  latest  places  (each keeps what it already has, so it can be stopped and started again)
 Raw files go to the folder given by THEN_RAW. Nothing here is shipped; then-build.py makes the small files the page loads."""
 import csv, io, json, os, pathlib, re, sys, time
 import requests
@@ -94,4 +94,112 @@ def more():
         save("titles.json", got); time.sleep(1)
     print("no article:", [t for t in sorted(names) if got[t]["missing"]]); print("many meanings:", [t for t in sorted(names) if got[t]["dis"]]); print("no number:", [t for t in sorted(names) if not got[t]["id"] and not got[t]["missing"]])
     save("extra.json", sorted({g["id"] for g in got.values() if g["id"]}))
+# single kinds of thing that are let in from the wide questions ("placed", "located"): most of those answers are tennis and film prizes
+ALSO = {q: n for n, qs in {3: "Q3002150 Q750215 Q12890393 Q180684 Q24871403 Q1309431 Q3149875 Q171558 Q208383 Q1464916 Q135010 Q3002772 Q1227249 Q5791104 Q766875 Q154278 Q486775 Q2406205 Q61039291 Q109217482 Q2252077 Q473853 Q175331 Q837556 Q1174599 Q5510053 Q207628", 8: "Q13418847 Q1190554 Q3030513 Q88178910 Q81672 Q17164849 Q8081 Q7884274 Q2727213 Q130192067 Q27889498 Q60186 Q3010369 Q321839", 15: "Q132821 Q149086 Q16738832 Q4 Q201676 Q934744 Q192909 Q110288240 Q111161 Q49773 Q3240715",
+    20: "Q32096 Q12708896 Q80716240 Q59658968 Q135976384 Q137592217 Q3327913 Q121909180 Q106043413 Q107540719 Q178750 Q3241045 Q2761147"}.items() for q in qs.split()}
+WIDE = ("placed", "placed2", "located", "located2", "history"); BUILT = ("made", "opened"); PLACES = ("city", "capital", "ancient")
+def classes():
+    """All kinds of building, and the kinds that are too common to be history."""
+    got = {k: [q_(r["c"]) for r in sparql(f"SELECT DISTINCT ?c WHERE {{ ?c wdt:P279* wd:{q} }}")] for k, q in dict(structure="Q811979", settlement="Q486972", stop="Q719456", stadium="Q483110", port="Q1248784", road="Q34442", school="Q2385804", ship="Q11446", site="Q839954", prison="Q40357").items()}; print({k: len(v) for k, v in got.items()}); save("classes.json", got); return got
+def chosen():
+    """Every candidate worth asking more about, with the groups it was found in."""
+    h = load("harvest.json", {}); d = load("details.json", {}); extra = set(load("extra.json", [])); C = {k: set(v) for k, v in (load("classes.json", None) or classes()).items()}; of = {}
+    for k, v in h.items():
+        for e in v: of.setdefault(e, []).append(k)
+    out = {}
+    for e in set(of) | extra:
+        x = d.get(e, {}); g = of.get(e, []); kinds = set(x.get("is", [])); s = x.get("s", 0)
+        if e in extra: out[e] = g; continue
+        if not (x.get("when") or {"sunk", "shipwreck"} & set(g)) or "Q13406463" in kinds or not (x.get("name") or x.get("wiki")): continue
+        wide = [k for k in g if k in WIDE]; own = [k for k in g if k not in WIDE + BUILT + PLACES]
+        if own: out[e] = g; continue
+        if any(k in PLACES for k in g): out[e] = g; continue
+        if any(s >= ALSO[k] for k in kinds if k in ALSO): out[e] = g; continue
+        if any(k in BUILT for k in g) and kinds & (C["structure"] | C["site"]) and not kinds & (C["settlement"] | C["stop"] | C["school"]) and s >= (55 if kinds & (C["stadium"] | C["port"]) else 40 if "opened" not in g else 28): out[e] = g
+    return out
+def places():
+    c = chosen(); ids = sorted(c, key=lambda e: int(e[1:])); print(len(ids), "chosen")
+    def ask(part, new):
+        v = " ".join("wd:" + i for i in part)
+        for r in sparql(f"SELECT ?e ?a ?b ?r WHERE {{ VALUES ?e {{ {v} }} ?e p:P625 ?x. ?x psv:P625 ?n; wikibase:rank ?r. ?n wikibase:geoLatitude ?a; wikibase:geoLongitude ?b; wikibase:geoGlobe wd:Q2 }}"):
+            if not r["r"].endswith("DeprecatedRank"): new[q_(r["e"])].setdefault("at", []).append([round(float(r["a"]), 4), round(float(r["b"]), 4), int(r["r"].endswith("PreferredRank"))])
+        u = " ".join(f'(wdt:{p} "{p}")' for p in ("P276", "P131", "P17", "P361", "P710", "P1427", "P1444", "P4155"))
+        for r in sparql(f"SELECT ?e ?k ?o WHERE {{ VALUES ?e {{ {v} }} VALUES (?p ?k) {{ {u} }} ?e ?p ?o }}"):
+            if "/Q" in r["o"]: new[q_(r["e"])].setdefault(r["k"], []).append(q_(r["o"]))
+        for r in sparql(f'SELECT ?e ?l WHERE {{ VALUES ?e {{ {v} }} ?e skos:altLabel ?l FILTER(LANG(?l)="en") }}'): new[q_(r["e"])].setdefault("also", []).append(r["l"])
+        for r in sparql(f'SELECT ?e ?l WHERE {{ VALUES ?e {{ {v} }} ?e schema:description ?l FILTER(LANG(?l)="en") }}'): new[q_(r["e"])]["say"] = r["l"]
+    got = batches("places.json", ids, 500, ask)
+    ships = [e for e in ids if set(c[e]) & {"sunk", "shipwreck"}]
+    def lost(part, new):
+        v = " ".join("wd:" + i for i in part)
+        for r in sparql(f"SELECT ?e ?v ?t ?p ?m ?a ?o WHERE {{ VALUES ?e {{ {v} }} ?e p:P793 ?x. ?x ps:P793 ?v. OPTIONAL {{ ?x pqv:P585 ?n. ?n wikibase:timeValue ?t; wikibase:timePrecision ?p; wikibase:timeCalendarModel ?m }} OPTIONAL {{ ?x pq:P625 ?a }} OPTIONAL {{ ?x pq:P276 ?o }} }}"): new[q_(r["e"])].setdefault("did", []).append([q_(r["v"]), r["t"], r["p"], "j" if r["m"].endswith("Q1985786") else "g", r["a"], q_(r["o"]) if r["o"] else ""])
+    batches("ships.json", ships, 400, lost)
+    where = sorted({p for e in ids for k in ("P276", "P131", "P17", "P1427", "P1444") for p in got[e].get(k, [])} | {s[5] for v in load("ships.json", {}).values() for s in v.get("did", []) if s[5]} | {t["id"] for t in load("titles.json", {}).values() if t["id"]})
+    def spot(part, new):
+        v = " ".join("wd:" + i for i in part)
+        for r in sparql(f"SELECT ?e ?l ?a ?b ?s WHERE {{ VALUES ?e {{ {v} }} OPTIONAL {{ ?e rdfs:label ?l FILTER(LANG(?l)='en') }} OPTIONAL {{ ?e p:P625/psv:P625 ?n. ?n wikibase:geoLatitude ?a; wikibase:geoLongitude ?b; wikibase:geoGlobe wd:Q2 }} ?e wikibase:sitelinks ?s }}"):
+            x = new[q_(r["e"])]; x["name"] = r["l"]; x["s"] = int(r["s"])
+            if r["a"] and "at" not in x: x["at"] = [round(float(r["a"]), 4), round(float(r["b"]), 4)]
+        for r in sparql(f"SELECT ?e ?k ?o WHERE {{ VALUES ?e {{ {v} }} VALUES (?p ?k) {{ (wdt:P17 'P17') (wdt:P31 'is') (wdt:P36 'P36') (wdt:P131 'P131') }} ?e ?p ?o }}"):
+            if "/Q" in r["o"]: new[q_(r["e"])].setdefault(r["k"], []).append(q_(r["o"]))
+    w = batches("where.json", where, 400, spot); caps = sorted({c for v in w.values() for c in v.get("P36", [])}); batches("where.json", caps, 400, spot)
+HF = "https://huggingface.co/datasets/wikimedia/structured-wikipedia/resolve/main/enwiki/data/enwiki_namespace_0_{}.parquet"
+def ranged(url, a, b):
+    for n in range(10):
+        try:
+            r = requests.get(url, headers={"Range": f"bytes={a}-{b - 1}", "User-Agent": "globe-build/1.0"}, timeout=120)
+            if r.status_code == 206: return r
+            if r.status_code in (401, 403): return None  # the signed address has run out
+            wait = int(r.headers.get("retry-after") or 0) or 10 * (n + 1)
+        except requests.RequestException: wait = 5 * (n + 1)
+        time.sleep(min(wait, 90))
+    raise SystemExit("no answer")
+def flatbox(b, out, deep=0):
+    """An infobox as plain lines: name: value."""
+    for x in b or []:
+        if x.get("name") and x.get("value"): out.append(f'{x["name"]}: {x["value"]}'[:300])
+        elif x.get("type") == "section" and x.get("name"): out.append("# " + x["name"][:80])
+        if deep < 6: flatbox(x.get("has_parts"), out, deep + 1)
+    return out
+def shard(n):
+    """The first paragraph, short description and infobox of every candidate, from one file of Wikimedia's own dataset (13 May 2026).
+    Only the columns that are needed are read: about 65 MB of 440."""
+    import pyarrow as pa, pyarrow.parquet as pq
+    f = RAW / "wiki" / f"{n}.jsonl"
+    if f.exists(): return
+    f.parent.mkdir(exist_ok=True); want = {e for v in load("harvest.json", {}).values() for e in v} | set(load("extra.json", [])); url = HF.format(n); real = None; COL = ["abstract", "description", "infoboxes", "main_entity", "name"]; rows = []; blobs = {}
+    def part(a, b):
+        nonlocal real
+        for _ in range(4):
+            r = ranged(real or url, a, b)
+            if r is not None: real = r.url; return r
+            real = None
+        raise SystemExit("no answer")
+    size = int(part(0, 1).headers["Content-Range"].split("/")[1]); tail = part(size - 3_000_000, size).content; blobs[size - 3_000_000] = tail
+    class View(io.RawIOBase):
+        pos = 0
+        def readable(s): return True
+        def seekable(s): return True
+        def tell(s): return s.pos
+        def seek(s, o, w=0): s.pos = o if w == 0 else s.pos + o if w == 1 else size + o; return s.pos
+        def read(s, k=-1):
+            k = size - s.pos if k < 0 else k
+            for a, d in blobs.items():
+                if a <= s.pos and s.pos + k <= a + len(d): out = d[s.pos - a:s.pos - a + k]; s.pos += k; return out
+            out = part(s.pos, s.pos + k).content; s.pos += k; return out
+    pf = pq.ParquetFile(pa.PythonFile(View(), "r"), pre_buffer=False)
+    for g in range(pf.metadata.num_row_groups):
+        m = pf.metadata.row_group(g); at = [(m.column(i).dictionary_page_offset or m.column(i).data_page_offset, m.column(i).total_compressed_size) for i in range(m.num_columns) if m.column(i).path_in_schema.split(".")[0] in COL]; a, b = min(x for x, _ in at), max(x + y for x, y in at)
+        for k in [k for k in blobs if k != size - 3_000_000]: del blobs[k]
+        if a < size - 3_000_000: blobs[a] = part(a, b).content
+        ids = pf.read_row_group(g, columns=["main_entity"]).column(0).to_pylist(); hit = [i for i, x in enumerate(ids) if x and x.get("identifier") in want]
+        if not hit: continue
+        t = pf.read_row_group(g, columns=COL).take(hit)
+        for r in t.to_pylist():
+            box = r["infoboxes"]; box = json.loads(box) if isinstance(box, str) else box
+            rows.append({"id": r["main_entity"]["identifier"], "wiki": r["name"], "about": r["description"], "text": (r["abstract"] or "")[:1500], "box": flatbox(box, [])[:60]})
+    f.with_suffix(".new").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)); f.with_suffix(".new").replace(f); print(n, len(rows), flush=True)
+def wikitext():
+    import concurrent.futures as cf
+    with cf.ProcessPoolExecutor(3) as p: list(p.map(shard, range(86)))
 if __name__ == "__main__": globals()[sys.argv[1]](*sys.argv[2:])

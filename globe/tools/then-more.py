@@ -2,13 +2,12 @@
 One per line:  Article | t=title to show ; d=date ; p=article of the place ; k=kind ; w=more search words
 Without d and p the date and place come from Wikidata. Every d is checked against the text of the article by then-build.py, which prints what it cannot find.
 Dates: 1853-04-16, 1928, -261, 1632/1653. A year with ~ in front is about right only."""
+import re
 SOUTH_ASIA = """
 Mohenjo-daro | t=Mohenjo-daro is built ; d=~-2500 ; k=founding ; w=indus valley civilisation harappa
 Harappa | d=~-2600 ; k=founding ; t=Harappa grows into a city ; w=indus valley civilisation
 Battle of the Hydaspes | w=alexander porus jhelum
 Kalinga War | w=ashoka odisha
-First Buddhist council
-Third Buddhist council
 Sanchi | t=The Great Stupa of Sanchi ; d=~-250 ; k=building ; w=ashoka
 Ajanta Caves | k=building
 Ellora Caves | k=building
@@ -20,7 +19,7 @@ Second Battle of Tarain
 Siege of Chittorgarh (1303)
 Siege of Chittorgarh (1535)
 Siege of Chittorgarh (1567–1568)
-Capture of Delhi by Timur
+Timur | t=Timur sacks Delhi ; d=1398-12 ; p=Delhi ; k=siege ; w=tamerlane sultanate
 First Battle of Panipat
 Second Battle of Panipat
 Third Battle of Panipat
@@ -62,7 +61,7 @@ Indian Rebellion of 1857 | w=sepoy mutiny 1857 first war of independence
 Siege of Cawnpore
 Siege of Lucknow
 Siege of Delhi
-Capture of Jhansi | p=Jhansi Fort
+Siege of Jhansi
 Battle of Saragarhi
 Orissa famine of 1866
 Great Famine of 1876–1878
@@ -94,7 +93,6 @@ Annexation of Hyderabad | w=operation polo
 Annexation of Junagadh
 Annexation of Goa | w=operation vijay
 Constitution of India | t=India becomes a republic ; d=1950-01-26 ; p=New Delhi ; k=politics ; w=republic day constitution
-Republic Day (India)
 1951–52 Indian general election | p=New Delhi
 Indo-Pakistani war of 1947–1948
 Indo-Pakistani war of 1965
@@ -103,7 +101,6 @@ Kargil War | w=operation vijay tiger hill
 Battle of Tololing
 Battle of Tiger Hill
 2025 India–Pakistan conflict | w=operation sindoor
-2025 India–Pakistan strikes
 2025 Pahalgam attack
 Battle of Longewala
 Battle of Asal Uttar
@@ -140,7 +137,7 @@ Economic liberalisation in India | p=New Delhi ; k=politics
 Demolition of the Babri Masjid | w=ayodhya
 Bombay riots
 1993 Bombay bombings | w=mumbai blasts
-1995 Purulia arms drop
+Purulia arms drop case
 Charkhi Dadri mid-air collision
 1999 Odisha cyclone
 Indian Airlines Flight 814 | w=ic 814 kandahar
@@ -189,13 +186,11 @@ Kumbh Mela
 Air India Flight 171 | w=ahmedabad crash
 2025 Bengaluru crowd crush
 2025 Delhi car explosion
-1996 Air India
 Air India Flight 101
 Air India Express Flight 812
 Air India Express Flight 1344
 1995 Firozabad rail collision
 Gaisal train collision
-1981 Bihar train derailment
 Gyaneshwari Express train derailment
 1983 Cricket World Cup | w=kapil dev
 1983 Cricket World Cup final | w=kapil dev lords
@@ -210,7 +205,7 @@ Gyaneshwari Express train derailment
 2025 Women's Cricket World Cup final
 1951 Asian Games
 1982 Asian Games
-Mumbai to Thane railway
+Rail transport in India | t=India's first passenger train, Bombay to Thane ; d=1853-04-16 ; p=Chhatrapati Shivaji Terminus ; k=science ; w=mumbai railway first train
 Chandrayaan-1
 Chandrayaan-2
 Chandrayaan-3 | w=vikram moon
@@ -235,7 +230,6 @@ Gateway of India
 Chhatrapati Shivaji Terminus | w=victoria terminus cst vt
 Brihadisvara Temple, Thanjavur
 Konark Sun Temple
-Hampi
 Fatehpur Sikri
 Harmandir Sahib | w=golden temple
 Lotus Temple
@@ -245,7 +239,6 @@ Bandra–Worli Sea Link
 Bhakra Dam
 Sardar Sarovar Dam
 Navi Mumbai International Airport
-Salim-Javed
 Sri Lankan Civil War
 Black July
 Battle of Mullaitivu (1996)
@@ -403,8 +396,8 @@ Battle of Iwo Jima
 Battle of Okinawa
 Bombing of Tokyo
 Atomic bombings of Hiroshima and Nagasaki
-Bombing of Nagasaki
-Bombing of Hiroshima
+Atomic bombings of Hiroshima and Nagasaki | t=Atomic bombing of Hiroshima ; d=1945-08-06 ; p=Hiroshima ; k=attack ; w=nuclear bomb little boy enola gay world war 2
+Atomic bombings of Hiroshima and Nagasaki | t=Atomic bombing of Nagasaki ; d=1945-08-09 ; p=Nagasaki ; k=attack ; w=nuclear bomb fat man bockscar world war 2
 Surrender of Japan
 1964 Summer Olympics
 Expo '70
@@ -439,7 +432,7 @@ Korean Air Lines Flight 007
 2018 Winter Olympics
 Battle of Bạch Đằng (938)
 Battle of Bạch Đằng (1288)
-Battle of Ngọc Hồi–Đống Đa
+Battle of Ngọc Hồi-Đống Đa
 Battle of Dien Bien Phu
 Vietnam War
 Tet Offensive
@@ -449,7 +442,6 @@ Gulf of Tonkin incident
 Battle of Khe Sanh
 Battle of Huế
 Operation Rolling Thunder
-Hanoi Citadel
 Trưng sisters' rebellion
 Proclamation of Independence of the Democratic Republic of Vietnam
 Angkor Wat
@@ -478,12 +470,11 @@ Indonesian invasion of East Timor
 Fall of Singapore
 Malayan Emergency
 Malayan campaign
-Fall of Malacca
 Proclamation of Singapore
 Capture of Malacca (1511)
 Petronas Towers
 Malaysia Airlines Flight 370
-Independence of Malaya
+Malayan Declaration of Independence | p=Kuala Lumpur ; k=independence
 Battle of Mactan
 Philippine–American War
 Philippine Revolution
@@ -497,7 +488,6 @@ Typhoon Haiyan
 Battle of Marawi
 MV Doña Paz
 Battle of Manila Bay
-Sri Vijaya
 """
 MIDDLE = """
 Uruk | t=Uruk grows into a city ; d=~-4000 ; k=founding
@@ -537,7 +527,7 @@ Siege of Acre (1189–1191)
 Fall of Acre
 Siege of Antioch
 Siege of Baghdad (1258)
-Siege of Aleppo (1400)
+Sack of Aleppo (1400)
 Battle of Ankara
 Fall of Constantinople
 Battle of Chaldiran
@@ -586,7 +576,7 @@ Kuwaiti oil fires
 Highway of Death
 2003 invasion of Iraq
 Iraq War
-Fall of Baghdad (2003)
+Battle of Baghdad (2003)
 Execution of Saddam Hussein
 Capture of Saddam Hussein
 2006 Lebanon War
@@ -600,7 +590,7 @@ Gaza war
 October 7 attacks
 Battle of Raqqa (2017)
 Yemeni civil war (2014–present)
-Battle of Aden
+Battle of Aden (2015)
 2003 Bam earthquake
 1990 Manjil–Rudbar earthquake
 1978 Tabas earthquake
@@ -622,39 +612,33 @@ Suez Canal
 2021 Suez Canal obstruction
 526 Antioch earthquake
 1138 Aleppo earthquake
-Persepolis
+Persepolis | k=building
 Göbekli Tepe
 Hagia Sophia
 Blue Mosque, Istanbul
 Dome of the Rock
-Timur
 Battle of the Kondurcha River
-Siege of Isfahan (1722)
+Siege of Isfahan
 Nader Shah's invasion of India
 1948 Ashgabat earthquake
 Battle of Geok Tepe
 Dissolution of the Soviet Union
-Aral Sea
-Baikonur Cosmodrome
-Samarkand
 First Nagorno-Karabakh War
 Second Nagorno-Karabakh War
 1988 Armenian earthquake
 Russo-Georgian War
 """
 AFRICA = """
-Unification of Upper and Lower Egypt
+Narmer | t=Egypt becomes one kingdom ; d=~-3100 ; p=Memphis, Egypt ; k=founding ; w=first pharaoh unification
 Battle of Actium
 Battle of the Nile
 Library of Alexandria
 Lighthouse of Alexandria
-Founding of Alexandria
 Alexandria | t=Alexandria is founded ; d=-331 ; k=founding
 Battle of Zama
 Third Punic War
 Siege of Carthage (Third Punic War)
 Carthage | t=Carthage is founded ; d=~-814 ; k=founding
-Kingdom of Aksum
 Obelisk of Axum
 Church of Saint George, Lalibela
 Great Zimbabwe | k=building
@@ -666,8 +650,6 @@ Battle of Wayna Daga
 Battle of Mbwila
 Battle of Alcácer Quibir
 Elmina Castle
-Gorée
-Atlantic slave trade
 Battle of Isandlwana
 Battle of Rorke's Drift
 Battle of Ulundi
@@ -690,7 +672,7 @@ Fashoda Incident
 Berlin Conference
 Herero and Nama genocide
 Maji Maji Rebellion
-Anglo-Asante wars
+Anglo-Ashanti wars
 War of the Golden Stool
 Anglo-Zanzibar War
 Benin Expedition of 1897
@@ -709,10 +691,8 @@ Mau Mau rebellion
 Sharpeville massacre
 Soweto uprising
 Rivonia Trial
-Release of Nelson Mandela
 Nelson Mandela | t=Nelson Mandela walks free ; d=1990-02-11 ; p=Drakenstein Correctional Centre ; k=politics ; w=apartheid prison release
 1994 South African general election
-Inauguration of Nelson Mandela
 1995 Rugby World Cup final
 2010 FIFA World Cup
 2010 FIFA World Cup final
@@ -723,7 +703,7 @@ Assassination of Patrice Lumumba
 First Congo War
 Second Congo War
 The Rumble in the Jungle | w=ali foreman kinshasa
-1976 Ebola outbreak
+1976 Zaire Ebola virus outbreak
 Western African Ebola epidemic
 Nigerian Civil War
 Nigerian Civil War | w=biafra
@@ -731,11 +711,9 @@ Nigerian Civil War | w=biafra
 Chibok schoolgirls kidnapping
 Boko Haram insurgency
 End SARS
-Independence of Ghana
-Gold Coast (British colony)
 Rwandan genocide
 Assassination of Juvénal Habyarimana and Cyprien Ntaryamira
-Burundian genocide
+Ikiza
 Uganda–Tanzania War
 Operation Entebbe
 Zanzibar Revolution
@@ -766,17 +744,15 @@ Egyptian revolution of 1952
 Assassination of Anwar Sadat
 Luxor massacre
 Tunisian revolution
-First Libyan Civil War
 Killing of Muammar Gaddafi
 Battle of Tripoli (2011)
 Storm Daniel
 2023 Marrakesh–Safi earthquake
 1960 Agadir earthquake
 Green March
-2013 In Amenas hostage crisis
+In Amenas hostage crisis
 Mali War
 Battle of Timbuktu
-Liberian Civil War
 First Liberian Civil War
 Sierra Leone Civil War
 Guinea-Bissau War of Independence
@@ -821,10 +797,10 @@ Cholula massacre
 Battle of Otumba
 Battle of Cajamarca
 Siege of Cusco
-Execution of Atahualpa
+Atahualpa | t=Execution of Atahualpa ; d=1533 ; p=Cajamarca ; k=event ; w=inca pizarro
 Spanish conquest of the Inca Empire
 Magellan expedition | w=around the world first circumnavigation elcano
-Founding of Mexico-Tenochtitlan
+Tenochtitlan | t=Tenochtitlan is founded ; d=1325 ; k=founding ; w=aztec mexico city
 Roanoke Colony
 Jamestown, Virginia | t=Jamestown is founded ; d=1607 ; k=founding
 Mayflower
@@ -832,7 +808,6 @@ Pequot War
 King Philip's War
 Salem witch trials
 Battle of Cartagena de Indias
-Siege of Cartagena de Indias
 Haitian Revolution
 Battle of Vertières
 French and Indian War
@@ -863,7 +838,6 @@ Battle of Junín
 May Revolution
 Argentine Declaration of Independence
 Independence of Brazil
-Cry of Ipiranga
 Battle of the Alamo
 Battle of San Jacinto
 Trail of Tears
@@ -906,7 +880,6 @@ Galveston hurricane
 1902 eruption of Mount Pelée
 Triangle Shirtwaist Factory fire
 Halifax Explosion
-1919 Boston Molasses Flood
 Great Molasses Flood
 Tulsa race massacre
 Wall Street crash of 1929
@@ -981,7 +954,6 @@ Armero tragedy
 La Violencia
 Bogotazo
 Killing of Pablo Escobar
-Pablo Escobar
 Tenerife airport disaster
 Jonestown
 Falklands War
@@ -1014,7 +986,7 @@ Nicaraguan Revolution
 1972 Nicaragua earthquake
 Salvadoran Civil War
 El Mozote massacre
-Assassination of Óscar Romero
+Óscar Romero | t=Assassination of Óscar Romero ; d=1980-03-24 ; p=San Salvador ; k=assassination
 Guatemalan Civil War
 1954 Guatemalan coup d'état
 Hurricane Mitch
@@ -1023,20 +995,15 @@ United States invasion of Panama
 United States invasion of Grenada
 2026 United States strikes in Venezuela
 2024 Venezuelan presidential election
-Death of Che Guevara
-Execution of Che Guevara
-Tupac Amaru rebellion
+Che Guevara | t=Che Guevara is killed ; d=1967-10-09 ; p=La Higuera ; k=event ; w=bolivia death execution
 Rebellion of Túpac Amaru II
-Nazca lines
 Battle of Vuelta de Obligado
-Cepeda
 2026 FIFA World Cup
 2026 FIFA World Cup final
 Expo 67
 1976 Summer Olympics
 2010 Winter Olympics
 CN Tower
-Hawaii overthrow
 Overthrow of the Hawaiian Kingdom
 """
 EUROPE = """
@@ -1048,7 +1015,6 @@ Battle of Salamis
 Battle of Plataea
 Parthenon
 Peloponnesian War
-Ancient Olympic Games
 Battle of Chaeronea (338 BC)
 Founding of Rome
 Rome | t=The founding of Rome, by tradition ; d=-753 ; k=founding ; w=romulus
@@ -1070,9 +1036,8 @@ Sack of Rome (410)
 Battle of the Catalaunian Plains
 Fall of the Western Roman Empire
 Battle of Tours
-Coronation of Charlemagne
+Charlemagne | t=Charlemagne is crowned emperor ; d=800-12-25 ; p=St. Peter's Basilica ; k=politics ; w=coronation
 Battle of Hastings
-Battle of Clermont
 Council of Clermont
 First Crusade
 Third Crusade
@@ -1088,14 +1053,12 @@ Black Death
 Hundred Years' War
 Battle of Crécy
 Battle of Agincourt
-Siege of Orléans
-Execution of Joan of Arc
-Joan of Arc
+Siege of Orléans (1428–1429)
+Joan of Arc | t=Joan of Arc is burned at the stake ; d=1431-05-30 ; p=Rouen ; k=event ; w=execution
 Battle of Grunwald
 Battle of Kosovo
 Battle of Bosworth Field
 Printing press | t=Gutenberg's printing press ; d=~1450 ; p=Mainz ; k=science ; w=gutenberg printing book
-Fall of Granada
 Granada War
 Ninety-five Theses | w=luther reformation wittenberg
 Diet of Worms (1521)
@@ -1117,7 +1080,7 @@ Great Plague of London
 Glorious Revolution
 Battle of the Boyne
 Battle of Poltava
-Founding of Saint Petersburg
+Saint Petersburg | t=Saint Petersburg is founded ; d=1703-05-27 ; k=founding ; w=peter the great
 1755 Lisbon earthquake
 Partitions of Poland
 Storming of the Bastille
@@ -1153,7 +1116,6 @@ Eiffel Tower
 Sinking of the Titanic | w=iceberg ship rms titanic
 Assassination of Archduke Franz Ferdinand | w=sarajevo
 World War I
-Battle of the Marne
 First Battle of the Marne
 Battle of Tannenberg
 Second Battle of Ypres
@@ -1195,7 +1157,6 @@ Battle of Moscow
 Battle of Stalingrad
 Battle of Kursk
 The Holocaust
-Auschwitz concentration camp
 Babi Yar
 Warsaw Ghetto Uprising
 Warsaw Uprising
@@ -1234,7 +1195,6 @@ Heysel Stadium disaster
 Hillsborough disaster
 Romanian revolution
 Velvet Revolution
-Solidarity (Polish trade union)
 Bosnian War
 Siege of Sarajevo
 Srebrenica massacre
@@ -1334,14 +1294,11 @@ Bougainville conflict
 1998 Papua New Guinea earthquake
 2009 Samoa earthquake and tsunami
 Easter Island | t=Europeans reach Easter Island ; d=1722-04-05 ; k=expedition ; w=rapa nui roggeveen moai
-Pitcairn Islands
-Ballarat
 2025 Bondi Beach shooting
 Amundsen's South Pole expedition | w=first south pole
 Terra Nova Expedition | w=scott south pole
 Imperial Trans-Antarctic Expedition | w=shackleton endurance
 Antarctic Treaty System
-Christmas Island
 """
 SCIENCE = """
 Apollo 11 | t=Apollo 11, first people on the Moon ; k=space ; w=moon landing neil armstrong buzz aldrin
@@ -1402,7 +1359,7 @@ Stockton and Darlington Railway | t=The first public railway with steam trains o
 Metropolitan Railway | t=The first underground railway opens ; d=1863-01-10 ; p=London Paddington station ; k=science ; w=london tube metro
 Alexander Graham Bell | t=The first telephone call ; d=1876-03-10 ; p=Boston ; k=science ; w=bell telephone watson phone
 Samuel Morse | t=The first long telegraph message in the United States ; d=1844-05-24 ; p=Washington, D.C. ; k=science ; w=morse telegraph
-Transatlantic telegraph cable | t=The first telegraph cable across the Atlantic ; d=1858 ; p=Telegraph Field, Valentia Island ; k=science
+Transatlantic telegraph cable | t=The first telegraph cable across the Atlantic ; d=1858 ; p=Valentia Island ; k=science
 Guglielmo Marconi | t=First radio signal across the Atlantic ; d=1901-12-12 ; p=Signal Hill, St. John's ; k=science ; w=marconi radio wireless
 Incandescent light bulb | t=Edison's light bulb ; d=1879 ; p=Menlo Park, New Jersey ; k=science ; w=edison electric lamp
 Benz Patent-Motorwagen | t=The first car ; d=1886 ; p=Mannheim ; k=science ; w=benz automobile car
@@ -1431,7 +1388,6 @@ Rutherford model | t=Rutherford finds the nucleus of the atom ; d=1911 ; p=Unive
 Watt steam engine | t=James Watt's steam engine ; d=1776 ; p=Birmingham ; k=science ; w=industrial revolution
 Gregor Mendel | t=Mendel's peas and the rules of heredity ; d=1865 ; p=Brno ; k=science ; w=genetics
 Louis Pasteur | t=The first rabies vaccine ; d=1885-07-06 ; p=Paris ; k=science ; w=pasteur rabies
-First flight of the Wright brothers
 Human Genome Project | t=The Human Genome Project is declared complete ; d=2003-04-14 ; p=Bethesda, Maryland ; k=science ; w=dna gene
 Smallpox | t=Smallpox is declared gone ; d=1980 ; p=Geneva ; k=science ; w=eradicated who
 Polio vaccine | t=Polio vaccine is declared safe and effective ; d=1955-04-12 ; p=Ann Arbor, Michigan ; k=science ; w=salk polio
@@ -1440,7 +1396,6 @@ AlphaGo versus Lee Sedol | k=science ; w=go ai deepmind
 iPhone (1st generation) | t=The first iPhone is shown ; d=2007-01-09 ; p=Moscone Center ; k=science ; w=apple steve jobs smartphone
 Google | t=Google is founded ; d=1998-09-04 ; p=Menlo Park, California ; k=science ; w=search larry page sergey brin
 Bitcoin | t=The first Bitcoin block ; d=2009-01-03 ; p=World ; k=science
-Titanic (wreck)
 Wreck of the Titanic | k=science
 Trieste (bathyscaphe) | t=First dive to the deepest point of the sea ; d=1960-01-23 ; p=Challenger Deep ; k=expedition ; w=mariana trench piccard
 Hiram Bingham III | t=Hiram Bingham shows Machu Picchu to the world ; d=1911-07-24 ; p=Machu Picchu ; k=expedition
@@ -1456,9 +1411,7 @@ Franklin's lost expedition | k=expedition
 Robert Peary | t=Peary says he has reached the North Pole ; d=1909-04-06 ; p=North Pole ; k=expedition
 David Livingstone | t=Stanley finds Livingstone ; d=1871 ; p=Ujiji ; k=expedition ; w=dr livingstone i presume
 Victoria Falls | t=Livingstone sees Victoria Falls ; d=1855-11 ; k=expedition
-Beatles
 The Beatles on The Ed Sullivan Show | t=The Beatles on The Ed Sullivan Show ; k=culture ; p=New York City
-Premiere of The Rite of Spring
 The Rite of Spring | t=First night of The Rite of Spring ; d=1913-05-29 ; p=Théâtre des Champs-Élysées ; k=culture ; w=stravinsky riot ballet
 Auguste and Louis Lumière | t=The first public film show with paid seats ; d=1895-12-28 ; p=Paris ; k=culture ; w=lumiere cinema movie
 Symphony No. 9 (Beethoven) | t=First night of Beethoven's Ninth Symphony ; d=1824-05-07 ; p=Vienna ; k=culture ; w=beethoven ninth
@@ -1467,12 +1420,20 @@ Monterey International Pop Festival
 Altamont Free Concert
 Isle of Wight Festival 1970
 Glastonbury Festival | t=The first Glastonbury Festival ; d=1970-09-19 ; k=culture
-Tomorrowland (festival)
-Coachella
-Theft of the Mona Lisa
 Mona Lisa | t=The Mona Lisa is stolen ; d=1911-08-21 ; p=Louvre ; k=culture ; w=theft louvre
 2025 Louvre heist
 """
-PARTS = (SOUTH_ASIA, ASIA, MIDDLE, AFRICA, AMERICAS, EUROPE, OCEANIA, SCIENCE)
+PARTS = [SOUTH_ASIA, ASIA, MIDDLE, AFRICA, AMERICAS, EUROPE, OCEANIA, SCIENCE]
+INDEPENDENCE = """
+Ghana:Accra:1957-03-06; Nigeria:Abuja>Lagos:1960-10-01; Kenya:Nairobi:1963-12-12; Tanzania>Tanganyika (1961–1964):Dar es Salaam:1961-12-09; Uganda:Kampala:1962-10-09; Zambia:Lusaka:1964-10-24; Zimbabwe:Harare:1980-04-18; Malawi:Lilongwe>Zomba, Malawi:1964-07-06; Botswana:Gaborone:1966-09-30; Lesotho:Maseru:1966-10-04; Eswatini:Mbabane:1968-09-06; Namibia:Windhoek:1990-03-21; Angola:Luanda:1975-11-11; Mozambique:Maputo:1975-06-25; Madagascar:Antananarivo:1960-06-26; Mauritius:Port Louis:1968-03-12; Seychelles:Victoria, Seychelles:1976-06-29; Comoros:Moroni, Comoros:1975-07-06; Djibouti:Djibouti (city):1977-06-27; Somalia:Mogadishu:1960-07-01; Eritrea:Asmara:1993-05-24; South Sudan:Juba:2011-07-09; Sudan:Khartoum:1956-01-01; Libya:Tripoli, Libya:1951-12-24; Tunisia:Tunis:1956-03-20; Algeria:Algiers:1962-07-05; Morocco:Rabat:1956; Mauritania:Nouakchott:1960-11-28; Mali:Bamako:1960-09-22; Niger:Niamey:1960-08-03; Chad:N'Djamena:1960-08-11; Senegal:Dakar:1960; The Gambia:Banjul:1965-02-18; Guinea:Conakry:1958-10-02; Guinea-Bissau:Bissau:1973-09-24; Sierra Leone:Freetown:1961-04-27; Liberia:Monrovia:1847-07-26; Ivory Coast:Abidjan:1960-08-07; Burkina Faso:Ouagadougou:1960-08-05; Togo:Lomé:1960-04-27; Benin:Porto-Novo:1960-08-01; Cameroon:Yaoundé:1960-01-01; Gabon:Libreville:1960-08; Republic of the Congo:Brazzaville:1960-08-15; Democratic Republic of the Congo:Kinshasa:1960-06-30; Central African Republic:Bangui:1960-08-13; Equatorial Guinea:Malabo:1968-10-12; Rwanda:Kigali:1962-07-01; Burundi:Bujumbura:1962-07-01; Cape Verde:Praia:1975-07-05; São Tomé and Príncipe:São Tomé:1975-07-12;
+Pakistan:Karachi:1947-08-14; Sri Lanka:Colombo:1948-02-04; Myanmar:Yangon:1948-01-04; Maldives:Malé:1965-07-26; Singapore:Singapore:1965-08-09; Brunei:Bandar Seri Begawan:1984; Timor-Leste:Dili:2002-05-20; Philippines:Manila:1946-07-04; Cambodia:Phnom Penh:1953-11-09; Laos:Vientiane:1953-10-22; Mongolia:Ulaanbaatar:1921; Jordan:Amman:1946-05-25; Syria:Damascus:1946-04-17; Lebanon:Beirut:1943-11-22; Iraq:Baghdad:1932-10-03; Kuwait:Kuwait City:1961-06-19; Bahrain:Manama:1971; Qatar:Doha:1971-09-03; United Arab Emirates:Abu Dhabi:1971-12-02; Cyprus:Nicosia:1960; Kazakhstan:Almaty:1991-12-16; Uzbekistan:Tashkent:1991; Turkmenistan:Ashgabat:1991-10-27; Kyrgyzstan:Bishkek:1991-08-31; Tajikistan:Dushanbe:1991-09-09; Armenia:Yerevan:1991-09-21; Azerbaijan:Baku:1991; Georgia (country):Tbilisi:1991-04-09;
+Fiji:Suva:1970-10-10; Papua New Guinea:Port Moresby:1975-09-16; Solomon Islands:Honiara:1978-07-07; Vanuatu:Port Vila:1980-07-30; Samoa:Apia:1962-01-01; Tonga:Nukuʻalofa:1970-06-04; Kiribati:South Tarawa:1979-07-12; Tuvalu:Funafuti:1978-10-01; Nauru:Yaren District:1968-01-31; Palau:Ngerulmud:1994-10-01;
+Haiti:Gonaïves:1804-01-01; Jamaica:Kingston, Jamaica:1962-08-06; Trinidad and Tobago:Port of Spain:1962-08-31; Barbados:Bridgetown:1966-11-30; Guyana:Georgetown, Guyana:1966-05-26; Suriname:Paramaribo:1975-11-25; The Bahamas:Nassau, Bahamas:1973-07-10; Belize:Belmopan:1981-09-21; Paraguay:Asunción:1811; Uruguay:Montevideo:1825-08-25; Venezuela:Caracas:1811-07-05; Colombia:Bogotá:1810-07-20; Chile:Santiago:1818-02-12; Peru:Lima:1821-07-28; Ecuador:Quito:1822-05-24; Bolivia:Sucre:1825-08-06; Panama:Panama City:1903-11-03; Costa Rica:San José, Costa Rica:1821-09-15; Dominican Republic:Santo Domingo:1844-02-27;
+Finland:Helsinki:1917-12-06; Estonia:Tallinn:1918-02-24; Latvia:Riga:1918-11-18; Lithuania:Vilnius:1918-02-16; Ukraine:Kyiv:1991-08-24; Belarus:Minsk:1991; Moldova:Chișinău:1991-08-27; Croatia:Zagreb:1991-06-25; Slovenia:Ljubljana:1991-06-25; North Macedonia:Skopje:1991; Montenegro:Podgorica:2006-06-03; Kosovo:Pristina:2008-02-17; Slovakia:Bratislava:1993-01-01; Czech Republic:Prague:1993-01-01; Malta:Valletta:1964-09-21; Iceland:Reykjavík:1944-06-17; Norway:Oslo:1905; Belgium:Brussels:1830; Bulgaria:Sofia>Veliko Tarnovo:1908-09-22; Albania:Vlorë:1912-11-28
+"""
+FREE = []
+for x in INDEPENDENCE.replace("\n", " ").strip().split(";"):  # country (or its older article) : the city : day of independence
+    a, b, c = x.strip().split(":"); name, _, page = a.partition(">"); FREE.append(f"{page or name} | t={re.sub(r' .country.$', '', name)} becomes independent ; d={c} ; p={b.split('>')[-1]} ; k=independence ; w=independence day freedom {name.lower()}")
+PARTS.append("\n".join(FREE))
 if __name__ == "__main__":
     rows = [l for part in PARTS for l in part.strip().split("\n")]; print(len(rows), "lines,", len({l.split(" | ")[0] for l in rows}), "articles")

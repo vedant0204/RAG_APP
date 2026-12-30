@@ -42,20 +42,29 @@ def draw(L, p, under):
     """one layer -> picture, box"""
     b = S.box(L.get("lat", p["lat"]), L.get("lon", p["lon"]), L["km"], L.get("hkm")); W = L["px"]; H = round(W * (b[3] - b[1]) / (b[2] - b[0])); s = L["src"]; info = ""
     if s == "sentinel":
-        a, m, ids = S.sentinel(b, W, H, L["date"], L.get("only")); info = ids; a = fill(a, m) if m.mean() > .5 else a; a = S.tone(a, m, **L.get("tone", {})); L["_m"] = 10; own = L["km"] * 1000 / W   # own = metres in one picture dot
+        a, m, ids = S.sentinel(b, W, H, L["date"], L.get("only")); info = ids
+        for d in L.get("fill", []):   # the pass of that day does not reach the edge: another clear day goes on there
+            if m.all(): break
+            c, n, i2 = S.sentinel(b, W, H, d); info = info + i2; both = m & n
+            if both.sum() > 3000: c = (c - c[both].mean(0)) * np.clip(a[both].std(0) / c[both].std(0), .7, 1.4) + a[both].mean(0)
+            t = np.clip(ndimage.distance_transform_edt(m) / 40, 0, 1)[..., None]; a = np.where(both[..., None], a * t + c * (1 - t), np.where((n & ~m)[..., None], c, a)).astype(np.float32); m = m | n
+        if not m.all(): print("   empty share", round(float(1 - m.mean()), 4))
+        a = fill(a, m) if m.mean() > .5 else a; a = S.tone(a, m, **L.get("tone", {})); L["_m"] = 10; own = L["km"] * 1000 / W   # own = metres in one picture dot
         if own < 9: a = sharpen(a, 8.5 / own, .75)
         elif own < 14: a = sharpen(a, 1.0, .35)
         else: a = sharpen(a, .8, .25)
     else:
         if s in S.TILES: a, m, info = S.tiles(s, b, W, H, L.get("z"))
-        elif s in ("pdok", "naip", "eox"): a, m, info = S.wms({"pdok": S.PDOK.replace("{L}", L.get("layer", "Actueel_orthoHR")), "naip": S.NAIP, "eox": S.EOX}[s], b, W, H, *({"naip": (512, 2, 280)}.get(s, (1024, 3, 90))))
+        elif s in ("pdok", "naip", "eox"): a, m, info = S.wms({"pdok": S.PDOK.replace("{L}", L.get("layer", "Actueel_orthoHR")), "naip": S.NAIP, "eox": S.EOX}[s], b, W, H, *({"naip": (1024, 3, 170)}.get(s, (1024, 3, 90))))
         elif s == "spacenet": a, m, info = S.spacenet(L["urls"], b, W, H); a = stretch(a, m, L.get("gamma", 1.35), wb=L.get("wb", 0))
         elif s == "satellogic": a, m, info = S.satellogic(b, W, H, L["days"]); a = stretch(a, m, L.get("gamma", 1.35), wb=.5)
-        if m.mean() < .999: print("   share with picture", round(float(m.mean()), 4)); L["_gap"] = round(float(1 - m.mean()), 4); a = fill(a, m)
+        gap = None
+        if m.mean() < .99999: print("   share with picture", round(float(m.mean()), 4)); L["_gap"] = round(float(1 - m.mean()), 4); gap = m if m.mean() < .9995 else None; a = fill(a, m)
         if L.get("grey"): g = a @ LUM; v = g[m]; lo, hi = np.percentile(v, [.5, 99.5]); g = np.clip((g - lo) / (hi - lo), 0, 1) ** L.get("ggamma", 1); a = np.repeat((g * .94 + .02)[..., None], 3, -1).astype(np.float32)
         r = under and next((x for x in (at(u, b, W, H) for u in reversed(under)) if x is not None), None)
         if r is not None and not L.get("grey") and L.get("k", .7): a = match(a, m, r, L.get("k", .7), L.get("local", .35), L.get("chroma"))
         if L.get("sharp"): a = sharpen(a, 1, L["sharp"])
+        if gap is not None and r is not None: t = ndimage.distance_transform_edt(ndimage.binary_opening(np.pad(gap, 1, mode="edge"), iterations=2))[1:-1, 1:-1]; t = np.clip(t / (W / 40), 0, 1)[..., None]; a = (a * t + r * (1 - t)).astype(np.float32)   # where the sharp photo ends, the wider one goes on
     if L.get("sat"): g = (a @ LUM)[..., None]; a = np.clip(g + (a - g) * L["sat"], 0, 1)
     if L.get("bright"): a = np.clip(a, 0, 1) ** (1 / L["bright"])
     print("  ", s, L.get("date", ""), info if len(str(info)) < 300 else str(info)[:300], a.shape); return a, b

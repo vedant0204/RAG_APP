@@ -17,7 +17,7 @@ export class Film extends EventTarget {
   close() { if (!this.on) return; this.turn++; this.player.close(); this.el.hidden = true; this.el.innerHTML = ""; document.body.classList.remove("film"); this.dispatchEvent(new Event("close")); }
   toggle() { const p = this.player; if (!p.scene) return; if (p.playing) p.pause(); else if (p.step >= p.scene.steps.length - 1 && p.t >= 1) { p.go(0); p.play(); } else p.play(); }
   #step() {
-    const s = this.scene, n = this.player.step, x = s?.steps[n]; if (!x) return; const cap = $(".cap", this.el); if (!cap) return; $(".date", cap).textContent = x.date || ""; $("h2", cap).textContent = n === 0 && !x.title ? s.title : x.title || ""; $(".say", cap).textContent = x.say || ""; cap.style.animation = "none"; void cap.offsetWidth; cap.style.animation = "";
+    const s = this.scene, n = this.player.step, x = s?.steps[n]; if (!x) return; const cap = $(".cap", this.el); if (!cap?.querySelector("h2")) return; $(".date", cap).textContent = x.date || ""; $("h2", cap).textContent = n === 0 && !x.title ? s.title : x.title || ""; $(".say", cap).textContent = x.say || ""; cap.style.animation = "none"; void cap.offsetWidth; cap.style.animation = "";
     this.bars?.forEach((b, i) => { b.className = i < n ? "done" : i === n ? "on" : ""; }); this.dispatchEvent(new CustomEvent("step", { detail: { step: n, year: this.player.year } }));
   }
   #state() { const b = $("[data-f=play]", this.el); if (!b) return; const on = this.player.playing; b.classList.toggle("off", !on); b.setAttribute("aria-label", on ? "Pause" : "Play"); }
