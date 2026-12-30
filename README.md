@@ -8,8 +8,6 @@ Tenders, customer security reviews, grant calls and supplier codes are all the s
 
 It costs nothing to run. The quick check works inside the browser without any AI. The full check uses Gemma 4, an open model, on your own computer, so confidential files stay there.
 
-This repository also holds [Anywhen](globe/README.md), a separate project: a globe that goes to any place and any time, from old empires to a stadium seen from above.
-
 ## What it does
 
 | | |
