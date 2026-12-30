@@ -50,8 +50,8 @@ const pins = () => stories.filter((s) => (s.shape === "news" ? s.age < 7 && s.su
 
 // ---- cards ----
 const card = $("#card");
-function show(html, { keep } = {}) { const top = keep ? card.scrollTop : 0; if (!keep) { card.style.animation = "none"; void card.offsetWidth; card.style.animation = ""; } card.innerHTML = `<button type="button" class="x" data-do="close" aria-label="Close">${ICON.x}</button>${html}`; card.hidden = false; card.scrollTop = top; document.body.classList.add("carded", "busy"); centre(); }
-function hide() { clearInterval(tick); tick = null; card.hidden = true; card.innerHTML = ""; document.body.classList.remove("carded"); if (!mode) document.body.classList.remove("busy"); if (!mode) { G.pick(-1); L.picked = -1; L.hot = null; hash(""); } L.dirty = true; centre(); }
+function show(html, { keep } = {}) { if (!keep) L.city = -1; const top = keep ? card.scrollTop : 0; if (!keep) { card.style.animation = "none"; void card.offsetWidth; card.style.animation = ""; } card.innerHTML = `<button type="button" class="x" data-do="close" aria-label="Close">${ICON.x}</button>${html}`; card.hidden = false; card.scrollTop = top; document.body.classList.add("carded", "busy"); centre(); }
+function hide() { L.city = -1; clearInterval(tick); tick = null; card.hidden = true; card.innerHTML = ""; document.body.classList.remove("carded"); if (!mode) document.body.classList.remove("busy"); if (!mode) { G.pick(-1); L.picked = -1; L.hot = null; hash(""); } L.dirty = true; centre(); }
 /** Moves the middle of the globe to the middle of the free part of the screen. */
 function centre() { const c = !card.hidden; L.quiet = !c && !mode; setTimeout(cover, 60); setTimeout(cover, 500); G.shiftTo = phone() ? [0, c ? innerHeight * (mode ? 0.225 : 0.24) : 0] : [c ? 207 : 0, mode ? 22 : 0]; }
 const cover = () => { L.covers = ["#top h1", "#find", "#starts", "#card", "#clock", "#tools", "#foot"].map((q) => $(q)).filter((e) => e && !e.hidden && getComputedStyle(e).visibility !== "hidden" && getComputedStyle(e).opacity !== "0").map((e) => { const r = e.getBoundingClientRect(); return [r.left - 4, r.top - 4, r.right + 4, r.bottom + 4]; }); L.dirty = true; };
@@ -65,7 +65,7 @@ const nearby = (lat, lon, r) => stories.filter((s) => s.sure !== 0 && s.age < 45
 function city(i, quiet) {
   if (mode) leave(true); const c = D.cities, lat = c.lat[i] / 1e3, lon = c.lon[i] / 1e3, k = F.country(i), C = D.countries[k], near = nearby(lat, lon, 400).slice(0, 4), port = D.ports.filter((p) => p[4] > 200).map((p, n) => [km([lat, lon], [p[2], p[3]]), p, n]).sort((a, b) => a[0] - b[0])[0]; seen = 0;
   L.hot = null; G.pick(k); L.picked = k; if (!quiet) G.fly(lat, lon, view(0.2)); hash(slug(c.name[i]));
-  show(`<h2>${esc(c.name[i])}</h2><p>${esc(C?.name || "")}${c.other[i] ? `. Also called ${esc(c.other[i])}` : ""}</p><div class="time" id="lt"></div><p id="ld"></p><dl><dt>People</dt><dd>${people(c.pop[i])}</dd><dt>Nearest port</dt><dd>${esc(port[1][0])}, ${num(port[0])} km</dd></dl><h3>Close by, in the last six weeks</h3>${near.length ? near.map((s) => line(s, true)).join("") : "<p>No story, strong earthquake or storm within 400 km.</p>"}<div id="needs"></div>`); clockOf(lat, lon); needs(k);
+  show(`<h2>${esc(c.name[i])}</h2><p>${esc(C?.name || "")}${c.other[i] ? `. Also called ${esc(c.other[i])}` : ""}</p><div class="time" id="lt"></div><p id="ld"></p><dl><dt>People</dt><dd>${people(c.pop[i])}</dd><dt>Nearest port</dt><dd>${esc(port[1][0])}, ${num(port[0])} km</dd></dl><h3>Close by, in the last six weeks</h3>${near.length ? near.map((s) => line(s, true)).join("") : "<p>No story, strong earthquake or storm within 400 km.</p>"}<div id="needs"></div>`); L.city = i; clockOf(lat, lon); needs(k);
 }
 function country(k, quiet) {
   if (mode) return focus(k); const c = D.countries[k]; G.pick(k); L.picked = k; L.hot = null; hash(slug(c.name)); if (!quiet) G.fly(c.at[0], c.at[1], view(clamp(c.size / 26, 0.3, 2)));

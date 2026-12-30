@@ -67,7 +67,7 @@ export class Globe extends EventTarget {
   async load() {
     const L = new T.TextureLoader(), s = this.small ? "_s" : "", aniso = Math.min(8, this.gl.capabilities.getMaxAnisotropy());
     const tex = async (f, near) => { const t = await L.loadAsync(url(f)); t.colorSpace = T.NoColorSpace; t.wrapS = T.RepeatWrapping; if (near) { t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; } else t.anisotropy = aniso; return t; };
-    const [day, night, clouds, where, coast, border] = await Promise.all([tex(`img/day${s}.webp`), tex(`img/night${s}.webp`), tex(`img/clouds${s}.webp`), tex("img/where.png", true), this.#lines("coast.bin"), this.#lines("border.bin")]);
+    const [day, night, clouds, where, coast, border] = await Promise.all([tex(`img/day${s}.webp`), tex(`img/night${s}.webp`), tex(`img/clouds${s}.webp`), tex("img/where.png", true), this.#lines("coast.json"), this.#lines("border.json")]);
     const st = new T.DataTexture(this.state, 256, 1, T.RGBAFormat); st.needsUpdate = true; this.stateT = st;
     this.u = { sun: { value: new T.Vector3(1, 0, 0) }, dark: { value: 0 }, cloud: { value: 1 }, near: { value: 0 }, seen: { value: 0 }, cloudT: { value: clouds }, whereT: { value: where }, stateT: { value: st }, nightT: { value: night } };
     const mat = (day, box, tile) => new T.ShaderMaterial({ vertexShader: EARTH_V, fragmentShader: EARTH_F, defines: tile ? { TILE: 1 } : {}, uniforms: { ...this.u, dayT: { value: day }, box: { value: box }, fade: { value: tile ? 0 : 1 } }, transparent: !!tile, depthWrite: !tile });
@@ -80,7 +80,7 @@ export class Globe extends EventTarget {
   }
   countryAt(lat, lon) { const m = this.map; return m.id[clamp(Math.floor(((90 - lat) / 180) * m.h), 0, m.h - 1) * m.w + clamp(Math.floor(((wrap(lon) + 180) / 360) * m.w), 0, m.w - 1)] - 1; }
   async #lines(file) {
-    const b = await fetch(url(`data/${file}`)).then((r) => r.arrayBuffer()), [n, m] = new Int32Array(b, 0, 2), head = new Int32Array(b, 8, n * 3), step = new Int16Array(b, 8 + n * 12, m); const out = []; let k = 0;
+    const { packed } = await fetch(url(`data/${file}`)).then((r) => r.json()), b = Uint8Array.from(atob(packed), (c) => c.charCodeAt(0)).buffer, [n, m] = new Int32Array(b, 0, 2), head = new Int32Array(b, 8, n * 3), step = new Int16Array(b, 8 + n * 12, m); const out = []; let k = 0;
     for (let i = 0; i < n; i++) { let x = head[3 * i + 1], y = head[3 * i + 2], p = vec(y / 500, x / 500, 1.0006); for (let j = 1; j < head[3 * i]; j++) { x += step[k++]; y += step[k++]; const q = vec(y / 500, x / 500, 1.0006); out.push(...p, ...q); p = q; } }
     const g = new T.BufferGeometry(); g.setAttribute("position", new T.BufferAttribute(new Float32Array(out), 3)); return g;
   }
@@ -197,7 +197,7 @@ export class Globe extends EventTarget {
     this.dark = this.still ? this.darkTo : Math.abs(this.darkTo - this.dark) < 0.002 ? this.darkTo : mix(this.dark, this.darkTo, 1 - Math.exp(-2.4 * dt)); this.u.dark.value = this.dark; const close = 1 - smooth(0.16, 0.95, a.alt); this.u.cloud.value = (1 - 0.94 * close) * (1 - this.dark); this.u.near.value = close;
     let dirty = false; const f = this.still ? 1 : 1 - Math.exp(-3.2 * dt); for (let i = 0; i < 256; i++) { this.keep[i] = mix(this.keep[i], this.keepTo[i], f); this.focus[i] = mix(this.focus[i], this.focusTo[i], this.still ? 1 : 1 - Math.exp(-9 * dt)); const k = Math.round(this.keep[i] * 255), g = Math.round(this.focus[i] * 255); if (this.state[4 * i] !== k || this.state[4 * i + 1] !== g) { this.state[4 * i] = k; this.state[4 * i + 1] = g; dirty = true; } } if (dirty) this.stateT.needsUpdate = true;
     this.coast.material.uniforms.power.value = mix(0.05, 0.34, close) + this.dark * 0.12; this.border.material.uniforms.power.value = mix(0.09, 0.30, close) + this.dark * 0.06;
-    if (close > 0.55 && !this.small && !this.fine) { this.fine = true; for (const [k, file] of [["coast", "coast_fine.bin"], ["border", "border_fine.bin"]]) this.#lines(file).then((g) => { this[k].geometry.dispose(); this[k].geometry = g; }).catch(() => {}); }
+    if (close > 0.55 && !this.small && !this.fine) { this.fine = true; for (const [k, file] of [["coast", "coast_fine.json"], ["border", "border_fine.json"]]) this.#lines(file).then((g) => { this[k].geometry.dispose(); this[k].geometry = g; }).catch(() => {}); }
     if (this.web) { const u = this.web.material.uniforms, w = this.webTo ?? 0; u.power.value = mix(u.power.value, w * mix(1, 0.75, this.dark ? 0 : 1), this.still ? 1 : e); if (this.blocked) u.turnTo.value = this.still ? 1 : mix(u.turnTo.value, 1, 1 - Math.exp(-1.3 * dt)); else u.turnTo.value = mix(u.turnTo.value, 0, e); this.web.visible = u.power.value > 0.004; }
     if (this.boats) { this.boats.material.uniforms.scale.value = mix(1.5, 2.3, close) * (this.small ? 0.85 : 1); this.#sail(this.still ? 0 : dt * (this.pace ?? 0.35)); }
     if (now - (this.tiled || 0) > 220) { this.tiled = now; this.#tiles(); } for (const t of this.tiles.values()) if (t.mesh) { const u = t.mesh.material.uniforms.fade; u.value = Math.min(1, u.value + dt * 3.2); }

@@ -1,6 +1,6 @@
 """Countries, coasts, borders, sea names, and the ports each country uses for each kind of ship.
 Borders: Natural Earth 5.1.2, the version drawn from India's point of view."""
-import array, collections, json, math, pathlib, struct
+import base64, array, collections, json, math, pathlib, struct
 import pyarrow.parquet as pq, shapely
 from PIL import Image, ImageDraw
 D = pathlib.Path(__file__).parent.parent / "dl"; OUT = D.parent / "site/data"
@@ -52,9 +52,9 @@ def write(name, L, tol):  # each line: how many points, first point (0.002 degre
         if len(q) < 2 or (tol and len(q) < 4 and max(abs(q[0][0] - q[-1][0]), abs(q[0][1] - q[-1][1])) < 40): continue
         head.extend((len(q), *q[0])); n += len(q)
         for a, b in zip(q, q[1:]): step.extend((b[0] - a[0], b[1] - a[1]))
-    (OUT / name).write_bytes(struct.pack("<2i", len(head) // 3, len(step)) + head.tobytes() + step.tobytes()); print(name, len(head) // 3, "lines", n, "points", (OUT / name).stat().st_size)
+    (OUT / name).write_text(json.dumps({"packed": base64.b64encode(struct.pack("<2i", len(head) // 3, len(step)) + head.tobytes() + step.tobytes()).decode()})); print(name, len(head) // 3, "lines", n, "points", (OUT / name).stat().st_size)
 co, bo = lines(False), lines(True)
-write("coast.bin", co, .04); write("border.bin", bo, .02); write("coast_fine.bin", co, 0); write("border_fine.bin", bo, 0)
+write("coast.json", co, .04); write("border.json", bo, .02); write("coast_fine.json", co, 0); write("border_fine.json", bo, 0)
 # --- names of oceans and seas
 sea = []
 for r in pq.read_table(D / "ne/ne_10m_geography_marine_polys.parquet", columns=["name", "name_en", "featurecla", "scalerank", "min_label", "geometry"]).to_pylist():
