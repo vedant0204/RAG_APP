@@ -8,6 +8,8 @@ Tenders, customer security reviews, grant calls and supplier codes are all the s
 
 It costs nothing to run. The quick check works inside the browser without any AI. The full check uses Gemma 4, an open model, on your own computer, so confidential files stay there.
 
+This repository also holds [Downstream](globe/README.md), a separate project: a globe where you close a sea route and see what every country loses.
+
 ## What it does
 
 | | |

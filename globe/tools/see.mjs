@@ -1,0 +1,11 @@
+// Opens the real page and takes pictures: name|size|step;step   steps: hash:x wait:ms click:sel type:text key:Enter eval:js
+import { launch } from "./browser.mjs"; import { serve } from "./serve.mjs"; import { mkdirSync } from "node:fs"; mkdirSync(new URL("../dl", import.meta.url), { recursive: true });
+const s = await serve(), b = await launch();
+await Promise.all(process.argv.slice(2).map(async (a) => {
+  const [name, size, steps = ""] = a.split("|"), [w, h] = (size || "1440x860").split("x").map(Number), c = await b.newContext({ viewport: { width: w, height: h }, timezoneId: "Asia/Kolkata", reducedMotion: steps.includes("still") ? "reduce" : "no-preference", hasTouch: w < 800, isMobile: w < 800 }), p = await c.newPage(); let n = 0;
+  p.on("console", (m) => ["error", "warning"].includes(m.type()) && !/GL Driver|404/.test(m.text()) && console.log(name, m.text().slice(0, 700))); p.on("pageerror", (e) => console.log(name, "ERR", e.stack.slice(0, 500)));
+  const st = steps.split(";").map((x) => x.trim()).filter(Boolean), hash = st.find((x) => x.startsWith("hash:")); await p.goto(s.url + (hash ? "#" + hash.slice(5) : "")); await p.waitForFunction(() => document.documentElement.dataset.ready, null, { timeout: 60000 }).catch((e) => console.log(name, e.message.slice(0, 100)));
+  const shot = () => p.screenshot({ path: new URL(`../dl/p_${name}${n++ || ""}.png`, import.meta.url).pathname }).catch((e) => console.log(name, e.message.slice(0, 120)));
+  for (const x of st) { const [k, ...r] = x.split(":"), v = r.join(":"); try { if (k === "wait") await p.waitForTimeout(+v); if (k === "click") await p.click(v, { timeout: 5000 }); if (k === "type") await p.fill("#q", v); if (k === "key") await p.keyboard.press(v); if (k === "shot") await shot(); if (k === "tap") await p.mouse.click(...v.split(",").map(Number)); if (k === "scroll") await p.evaluate((y) => { document.querySelector("#card").scrollTop = +y; }, v); if (k === "eval") console.log(name, await p.evaluate(async (c) => { const u = URL.createObjectURL(new Blob([`export default async()=>{${c}}`], { type: "text/javascript" })); return JSON.stringify(await (await import(u)).default()); }, v)); } catch (e) { console.log(name, x, e.message.slice(0, 160)); } }
+  await shot(); }));
+await b.close(); s.close();

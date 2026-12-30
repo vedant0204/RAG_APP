@@ -3,6 +3,7 @@
 
 # Uploaded documents and vector databases
 data/
+!/globe/site/data/
 chroma/
 
 # Virtual environments
